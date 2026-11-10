@@ -2,6 +2,45 @@ import { NoteEntry } from '../types/workout';
 
 export const INITIAL_NOTES: NoteEntry[] = [
   {
+    id: 'note_2026_11_10_lunedi',
+    title: 'Aggiornamento Lunedì: PEC Fly, Shoulder Press, French Press, Push Down, Crunch & Tapis Roulant',
+    date: '10/11/2026',
+    time: '12:15',
+    timestamp: new Date('2026-11-10T12:15:00').getTime(),
+    dayId: 1,
+    dayName: 'Lunedì',
+    category: 'workout_update',
+    badge: 'Aggiornamento Lunedì',
+    monthKey: '2026-11',
+    content: `PEC fly
+1º serie 18 kg 
+2º serie 23 kg 
+3º serie 23 kg
+
+Shoulder Press 9 kg 
+13 rip
+12 rip
+14 e cedimento 
+
+French Press 5 kg:
+10 rip
+Poi fatti bene 6 e 6 e infine 
+9 rip
+
+Push Down Sbarra Diritta 18 kg:
+12 rip
+12 però cedimento 
+E poi 16 non so perché questo sblocco 
+
+Crunch alla torretta (forse perché alta o perché era da tanto che non lo facevo o tutti e due): 4 serie da 15
+Prima va bene 
+2 stanco 
+3 cedimento
+
+Tapiluran:
+10 minuti pendenza 9 velocità 7 camminando però tenendomi`
+  },
+  {
     id: 'note_2026_11_04',
     title: 'Aggiornamento Lunedì: Tapis Roulant, Cyclette, Alzate & French Press',
     date: '04/11/2026',
@@ -9,7 +48,9 @@ export const INITIAL_NOTES: NoteEntry[] = [
     timestamp: new Date('2026-11-04T12:30:00').getTime(),
     dayId: 1,
     dayName: 'Lunedì',
+    category: 'workout_update',
     badge: 'Inizio Mese & Cardio',
+    monthKey: '2026-11',
     content: `Parametri e carichi aggiornati per Lunedì:
 • Tapis Roulant (Tapiluran): 10 min • Pendenza 4 • Velocità 8.5 (fine resistenza a 7:30 per ora, poi leggero rallentamento e ripartenza fino a 10:30).
 • Defaticamento Cyclette: 10:30 min a Livello 3 e negli ultimi minuti salita a Livello 4.
@@ -26,7 +67,9 @@ Tutti gli esercizi sono stati integrati anche nel monitoraggio "Un Mese Dopo" pe
     timestamp: new Date('2026-11-03T12:24:00').getTime(),
     dayId: 1,
     dayName: 'Lunedì',
-    badge: 'Nuova Nota',
+    category: 'scientific',
+    badge: 'Approfondimento Scientifico',
+    monthKey: '2026-11',
     content: `Ecco qui il riassunto completo di tutto quello di cui abbiamo parlato, pronto per essere letto o salvato dove preferisci:
 📋 Resoconto Allenamento e Crescita Muscolare
 1. I nostri esercizi e i muscoli coinvolti
@@ -50,7 +93,9 @@ Stai facendo un ottimo lavoro in palestra: continua così, con la testa e con la
     timestamp: new Date('2026-10-26T18:45:00').getTime(),
     dayId: 1,
     dayName: 'Lunedì',
+    category: 'workout_update',
     badge: 'Miglioramenti 26/10',
+    monthKey: '2026-10',
     content: `Fatto! Sostituito il cavo singolo con le dips su panca.
 Ecco la scheda aggiornata:
 Allenamento del 26/10

@@ -64,6 +64,8 @@ export interface NoteEntry {
   content: string;
   badge?: string;
   isCustom?: boolean;
+  category?: 'scientific' | 'workout_update'; // 'scientific' = Note Scientifiche, 'workout_update' = Aggiornamenti Allenamenti
+  monthKey?: string; // e.g. "2026-11"
 }
 
 export interface DayMonthlyAnnotation {

@@ -104,15 +104,30 @@ export default function App() {
       const saved = localStorage.getItem(NOTES_STORAGE_KEY);
       if (saved) {
         const parsed: NoteEntry[] = JSON.parse(saved);
-        // Refresh note_2026_11_03 with latest content
+        // Refresh notes with latest content and categories
         const resocontoNote = INITIAL_NOTES.find((n) => n.id === 'note_2026_11_03')!;
         const nov04Note = INITIAL_NOTES.find((n) => n.id === 'note_2026_11_04')!;
+        const nov10Note = INITIAL_NOTES.find((n) => n.id === 'note_2026_11_10_lunedi')!;
+        const oct26Note = INITIAL_NOTES.find((n) => n.id === 'note_2026_10_26')!;
         
         let currentList = parsed.map((n) => {
           if (n.id === 'note_2026_11_03') return resocontoNote;
           if (n.id === 'note_2026_11_04') return nov04Note;
-          return n;
+          if (n.id === 'note_2026_10_26') return oct26Note;
+          if (n.id === 'note_2026_11_10_lunedi') return nov10Note;
+
+          const parts = n.date ? n.date.split('/') : [];
+          const mKey = parts.length === 3 ? `${parts[2].trim()}-${parts[1].trim().padStart(2, '0')}` : '2026-11';
+          return {
+            ...n,
+            category: n.category || (n.id.includes('resoconto') || n.title.includes('Resoconto') ? 'scientific' : 'workout_update'),
+            monthKey: n.monthKey || mKey,
+          };
         });
+
+        if (!currentList.some((n) => n.id === 'note_2026_11_10_lunedi')) {
+          currentList = [nov10Note, ...currentList];
+        }
         if (!currentList.some((n) => n.id === 'note_2026_11_04')) {
           currentList = [nov04Note, ...currentList];
         }
