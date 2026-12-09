@@ -12,7 +12,8 @@ import {
   NoteEntry,
   ActiveViewMode,
   WorkoutCustomizations,
-  WorkoutDay
+  WorkoutDay,
+  GymSubscriptionState
 } from './types/workout';
 import { INITIAL_NOTES } from './data/notesData';
 import { Header } from './components/Header';
@@ -21,6 +22,7 @@ import { HistoryModal } from './components/HistoryModal';
 import { FullPageNotesView } from './components/FullPageNotesView';
 import { MonthAfterView } from './components/MonthAfterView';
 import { FullPageWeightView } from './components/FullPageWeightView';
+import { FullPageSubscriptionView } from './components/FullPageSubscriptionView';
 import { BackupModal } from './components/BackupModal';
 import { InlineEditable } from './components/InlineEditable';
 import { DaySelector } from './components/DaySelector';
@@ -171,6 +173,35 @@ export default function App() {
   // App Words & Workout Customizations (Persisted across sessions and backups)
   const WORKOUT_CUSTOMIZATIONS_STORAGE_KEY = 'ironroutine_workout_customizations_v1';
   const REST_TIMER_STORAGE_KEY = 'ironroutine_custom_rest_seconds';
+  const GYM_SUBSCRIPTION_STORAGE_KEY = 'ironroutine_gym_subscription_v1';
+
+  const [gymSubscription, setGymSubscription] = useState<GymSubscriptionState>(() => {
+    try {
+      const saved = localStorage.getItem(GYM_SUBSCRIPTION_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && parsed.expiryDate) {
+          return {
+            expiryDate: parsed.expiryDate,
+            activePlanLabel: parsed.activePlanLabel || 'Abbonamento Palestra',
+            history: Array.isArray(parsed.history) ? parsed.history : [],
+          };
+        }
+      }
+    } catch {}
+    return {
+      expiryDate: '2026-12-28',
+      activePlanLabel: 'Abbonamento Palestra',
+      history: [],
+    };
+  });
+
+  const handleUpdateGymSubscription = (next: GymSubscriptionState) => {
+    setGymSubscription(next);
+    try {
+      localStorage.setItem(GYM_SUBSCRIPTION_STORAGE_KEY, JSON.stringify(next));
+    } catch {}
+  };
 
   const [workoutCustomizations, setWorkoutCustomizations] = useState<WorkoutCustomizations>(() => {
     try {
@@ -302,6 +333,7 @@ export default function App() {
     workoutCustomizations?: WorkoutCustomizations;
     workoutPeriods?: any;
     weightPeriods?: any;
+    gymSubscription?: GymSubscriptionState;
   }) => {
     if (restored.logs) {
       setLogs(restored.logs);
@@ -351,6 +383,9 @@ export default function App() {
       try {
         localStorage.setItem('ironroutine_weight_periods_v1', JSON.stringify(restored.weightPeriods));
       } catch {}
+    }
+    if (restored.gymSubscription && restored.gymSubscription.expiryDate) {
+      handleUpdateGymSubscription(restored.gymSubscription);
     }
   };
 
@@ -517,6 +552,17 @@ export default function App() {
     );
   }
 
+  // 3.5 FULL-SCREEN GYM SUBSCRIPTION & RENEWAL VIEW
+  if (viewMode === 'subscription') {
+    return (
+      <FullPageSubscriptionView
+        subscription={gymSubscription}
+        onUpdateSubscription={handleUpdateGymSubscription}
+        onBackToWorkout={() => setViewMode('workout')}
+      />
+    );
+  }
+
   // 4. STANDARD WORKOUT VIEW
   return (
     <div className="min-h-screen bg-[#09090b] text-zinc-100 flex flex-col selection:bg-red-600 selection:text-white">
@@ -539,6 +585,8 @@ export default function App() {
         appSubtitle={workoutCustomizations.appSubtitle}
         onUpdateAppTitle={(val) => setWorkoutCustomizations((p) => ({ ...p, appTitle: val }))}
         onUpdateAppSubtitle={(val) => setWorkoutCustomizations((p) => ({ ...p, appSubtitle: val }))}
+        subscriptionExpiryDate={gymSubscription.expiryDate}
+        onOpenSubscription={() => setViewMode('subscription')}
       />
 
       {/* Sticky Banner when Inline Editing is Active */}
@@ -740,6 +788,7 @@ export default function App() {
         bodyWeight={bodyWeight}
         notes={notes}
         workoutCustomizations={workoutCustomizations}
+        gymSubscription={gymSubscription}
         onRestoreData={handleRestoreData}
       />
 

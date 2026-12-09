@@ -86,7 +86,7 @@ export interface MonthlyProgressSnapshot {
   annotations: DayMonthlyAnnotation[];
 }
 
-export type ActiveViewMode = 'workout' | 'notes' | 'month-after' | 'weight';
+export type ActiveViewMode = 'workout' | 'notes' | 'month-after' | 'weight' | 'subscription';
 
 export interface WorkoutCustomizations {
   appTitle?: string;
@@ -148,5 +148,22 @@ export interface WeightPeriodRecord {
   endDate: string; // e.g. "13/11/2026"
   notes?: string;
   createdAt: number;
+}
+
+export interface GymRenewalRecord {
+  id: string;
+  planMonths: number;
+  planLabel: string;
+  renewedDate: string; // "YYYY-MM-DD"
+  previousExpiryDate: string; // "YYYY-MM-DD"
+  newExpiryDate: string; // "YYYY-MM-DD"
+  notes?: string;
+  createdAt: number;
+}
+
+export interface GymSubscriptionState {
+  expiryDate: string; // "YYYY-MM-DD", default "2026-12-28"
+  activePlanLabel?: string;
+  history: GymRenewalRecord[];
 }
 

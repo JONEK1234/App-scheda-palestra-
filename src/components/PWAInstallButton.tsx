@@ -33,10 +33,11 @@ export const PWAInstallButton: React.FC = () => {
       <button
         onClick={handleInstallClick}
         aria-label="Installa applicazione PWA"
-        className="group relative inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white text-xs font-bold tracking-wide shadow-md shadow-red-950/40 border border-red-500/30 transition-all active:scale-95 cursor-pointer"
+        className="group relative inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white text-[11px] sm:text-xs font-bold tracking-wide shadow-md shadow-red-950/40 border border-red-500/30 transition-all active:scale-95 cursor-pointer whitespace-nowrap shrink-0"
       >
-        <Download className="w-3.5 h-3.5 group-hover:animate-bounce" />
-        <span>Installa App</span>
+        <Download className="w-3.5 h-3.5 shrink-0 group-hover:animate-bounce" />
+        <span className="sm:hidden">Installa</span>
+        <span className="hidden sm:inline">Installa App</span>
       </button>
 
       {/* Install modal for iOS and general instructions */}

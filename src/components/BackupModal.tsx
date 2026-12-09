@@ -13,7 +13,7 @@ import {
   Share2,
   HardDrive
 } from 'lucide-react';
-import { NoteEntry, WorkoutSessionLogs, WorkoutCustomizations } from '../types/workout';
+import { NoteEntry, WorkoutSessionLogs, WorkoutCustomizations, GymSubscriptionState } from '../types/workout';
 
 interface BackupModalProps {
   isOpen: boolean;
@@ -22,6 +22,7 @@ interface BackupModalProps {
   bodyWeight: string;
   notes: NoteEntry[];
   workoutCustomizations?: WorkoutCustomizations;
+  gymSubscription?: GymSubscriptionState;
   onRestoreData: (restoredData: {
     logs?: WorkoutSessionLogs;
     bodyWeight?: string;
@@ -32,6 +33,7 @@ interface BackupModalProps {
     workoutCustomizations?: WorkoutCustomizations;
     workoutPeriods?: any;
     weightPeriods?: any;
+    gymSubscription?: GymSubscriptionState;
   }) => void;
 }
 
@@ -42,6 +44,7 @@ export const BackupModal: React.FC<BackupModalProps> = ({
   bodyWeight,
   notes,
   workoutCustomizations,
+  gymSubscription,
   onRestoreData,
 }) => {
   const [copied, setCopied] = useState(false);
@@ -59,6 +62,7 @@ export const BackupModal: React.FC<BackupModalProps> = ({
     let activeCustomizations = workoutCustomizations || {};
     let workoutPeriods = [];
     let weightPeriods = [];
+    let activeSubscription = gymSubscription;
 
     try {
       const snapRaw = localStorage.getItem('ironroutine_monthly_snapshots_v2');
@@ -90,6 +94,11 @@ export const BackupModal: React.FC<BackupModalProps> = ({
       if (weightPRaw) weightPeriods = JSON.parse(weightPRaw);
     } catch {}
 
+    try {
+      const subRaw = localStorage.getItem('ironroutine_gym_subscription_v1');
+      if (subRaw) activeSubscription = JSON.parse(subRaw);
+    } catch {}
+
     return {
       appName: 'IronRoutine PRO',
       version: '2.1',
@@ -105,6 +114,7 @@ export const BackupModal: React.FC<BackupModalProps> = ({
         workoutCustomizations: activeCustomizations,
         workoutPeriods,
         weightPeriods,
+        gymSubscription: activeSubscription,
       }
     };
   };
@@ -208,6 +218,7 @@ export const BackupModal: React.FC<BackupModalProps> = ({
       workoutCustomizations: data.workoutCustomizations,
       workoutPeriods: data.workoutPeriods,
       weightPeriods: data.weightPeriods,
+      gymSubscription: data.gymSubscription,
     });
 
     setStatusMessage({
