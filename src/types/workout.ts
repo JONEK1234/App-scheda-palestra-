@@ -31,6 +31,10 @@ export interface Exercise {
   commonMistakes: string[];
   videoTutorialUrl: string; // YouTube embed URL
   videoTitle: string;
+  extraVideos?: { title: string; url: string }[];
+  referenceImages?: { url: string; label?: string }[];
+  progressionImages?: { url: string; stepLabel: string }[];
+  detailedSections?: { title: string; items: string[] }[];
   illustrationKey: string;
 }
 

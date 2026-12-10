@@ -308,17 +308,89 @@ export const WORKOUT_DAYS: WorkoutDay[] = [
         defaultReps: '10 + 8',
         defaultWeightKg: '18',
         defaultRestSeconds: 90,
-        gripType: '1) Presa prona larga (poco oltre le spalle). 2) Presa supina inversa (palmi verso di te, larghezza spalle).',
-        setupDescription: 'Blocca saldamente le cosce sotto i cuscinetti della lat machine. Mantieni il petto leggermente aperto con una leggera inclinazione del busto indietro (circa 15°).',
+        gripType: '1) Presa Larga (Prona - palmi in avanti): poco più larga delle spalle (~1,5x). 2) Presa Inversa (Supina - palmi verso di te): larghezza spalle (o un filo più stretta per proteggere i polsi).',
+        setupDescription: 'Il trucco mentale è lo stesso per entrambi: non pensare di tirare la sbarra con le mani, ma usa le mani come semplici ganci e pensa a spingere i gomiti verso il basso (verso le tasche dei pantaloni). Blocca le cosce sotto i cuscinetti e abbassa sempre le spalle lontano dalle orecchie prima di piegare le braccia.',
         executionSteps: [
-          'PARTE 1 (Presa Larga x10): Tira la sbarra verso la parte alta dello sterno, guidando con i gomiti verso il basso e indietro. Deprimi le scapole e strizza il dorso.',
-          'CAMBIO IMMEDIATO (Presa Inversa x8): Inverti la presa (palmi verso di te, larghezza spalle). Tira verso il petto concentrandoti sulla contrazione della parte bassa del gran dorsale e dei bicipiti.',
-          'Risali sempre in modo controllato allungando completamente il dorso prima della ripetizione successiva.'
+          '1. LAT MACHINE PRESA LARGA (Prona - ampiezza a "V"): Mani ~1,5x larghezza spalle. Busto leggermente inclinato indietro (10-15°), petto ben aperto in fuori senza dondolare. Abbassa le spalle e spingi i gomiti verso i fianchi / tasche laterali (leggermente in avanti rispetto al busto), portando la sbarra fino alle clavicole / parte alta del petto.',
+          '2. LAT MACHINE PRESA INVERSA (Supina - spessore dorsale basso + bicipite): Mani alla larghezza delle spalle (palmi verso di te). Busto quasi dritto (inclinazione minima), addome contratto e petto alto. Fai scivolare i gomiti stretti lungo i fianchi puntando dritti verso le tasche davanti/laterali.',
+          'ARRIVO & CONTRAZIONE: Scendi sempre fino alle clavicole / petto alto (non fino allo stomaco, altrimenti i gomiti vanno dietro e il dorsale perde tensione). Spremi bene i dorsali in basso per 1 secondo prima di risalire lentamente in ~2 secondi.'
         ],
-        keyTips: ['Non tirare dietro la nuca: sempre al petto per proteggere le spalle.', 'La forza deve partire dalla retrazione scapolare e dai gomiti, non dalle mani.'],
-        commonMistakes: ['Dondolare con la schiena come se fosse un vogatore.', 'Spalle incassate nelle orecchie nella fase di risalita.'],
-        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/CAwf7n6Luuc',
-        videoTitle: 'Lat Machine Form: Wide Grip vs Reverse Grip',
+        keyTips: [
+          'Non tirare con i bicipiti: usa le mani come ganci (prova anche il pollice sopra la sbarra / presa falsa) e guida coi gomiti verso il basso.',
+          'Spalle sempre basse: non incassare mai il collo nelle spalle, né quando tiri né quando risali.',
+          'Controlla la risalita (fase negativa): accompagna il peso su per ~2 secondi fino a stendere quasi completamente le braccia senza "staccare" le spalle.'
+        ],
+        commonMistakes: [
+          'Esagerare con l\'apertura nella presa larga accorciando il movimento e stressando le spalle, oppure tenere la presa inversa troppo larga facendo male ai polsi.',
+          'Dondolare col busto per darsi slancio o portare i gomiti indietro dietro la schiena.',
+          'Scendere fino allo stomaco nella presa inversa o lasciare che il peso ti strappi su di colpo.'
+        ],
+        detailedSections: [
+          {
+            title: '1. Lat Machine Presa Larga (Prona - palmi in avanti)',
+            items: [
+              'Obiettivo: ampiezza alla schiena (effetto a "V", gran dorsale e grande rotondo).',
+              'Larghezza mani: poco più larghe delle spalle (circa 1,5 volte). Non esagerare con l\'apertura.',
+              'Gomiti: verso i fianchi / tasche laterali, leggermente in avanti rispetto al busto (non dietro la schiena).',
+              'Busto: inclinato 10-15° indietro, petto aperto che va incontro alla sbarra senza dondolare.',
+              'Arrivo e Focus: fino alle clavicole / parte alta del petto; prima abbassa le spalle lontano dalle orecchie, poi tira giù i gomiti.'
+            ]
+          },
+          {
+            title: '2. Lat Machine Presa Inversa (Supina - palmi verso di te)',
+            items: [
+              'Obiettivo: allungamento e contrazione bassa del dorsale (spessore e profondità parte bassa schiena + bicipite).',
+              'Larghezza mani: esattamente larghezza spalle (o un filo più stretta per non stressare i polsi).',
+              'Gomiti: scivolano stretti lungo i fianchi puntando dritti verso le tasche davanti/laterali.',
+              'Busto e Arrivo: quasi dritto (inclinazione minima), arrivo sempre alle clavicole / petto alto (mai allo stomaco).',
+              'Focus: tieni i gomiti stretti vicini al corpo e spremi i dorsali in basso per 1 secondo prima di risalire lentamente.'
+            ]
+          },
+          {
+            title: 'Le 3 Regole d\'Oro valide per TUTTI E DUE',
+            items: [
+              '1. Non tirare con i bicipiti: mani come ganci (eventualmente pollice sopra la sbarra / presa falsa), spingi i gomiti in basso.',
+              '2. Spalle sempre basse: mai incassare il collo né in tirata né in risalita.',
+              '3. Controlla la risalita (~2 sec): non farti trascinare dal peso e non "staccare" le spalle in alto.'
+            ]
+          }
+        ],
+        referenceImages: [
+          {
+            url: '/assets/exercises/lat_guide_1.webp',
+            label: 'Presa Larga — Coinvolgimento Muscolare'
+          },
+          {
+            url: '/assets/exercises/lat_guide_2.webp',
+            label: 'Presa Inversa — Coinvolgimento Muscolare'
+          }
+        ],
+        progressionImages: [
+          {
+            url: '/assets/exercises/lat_prog_1.jpg',
+            stepLabel: '1. Vista Laterale & Setup'
+          },
+          {
+            url: '/assets/exercises/lat_prog_2.jpg',
+            stepLabel: '2. Posizione in Basso'
+          },
+          {
+            url: '/assets/exercises/lat_prog_3.jpg',
+            stepLabel: '3. Traiettoria & Contrazione'
+          }
+        ],
+        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/jcGOUltPfmQ',
+        videoTitle: 'Lat Machine Presa Larga vs Presa Inversa',
+        extraVideos: [
+          {
+            title: 'Video 1 • Lat Machine & Tecnica',
+            url: 'https://www.youtube-nocookie.com/embed/jcGOUltPfmQ'
+          },
+          {
+            title: 'Video 2 • Presa Inversa & Dettagli',
+            url: 'https://www.youtube-nocookie.com/embed/oAIbP1-e1xE'
+          }
+        ],
         illustrationKey: 'lat_machine'
       },
       {
@@ -331,18 +403,42 @@ export const WORKOUT_DAYS: WorkoutDay[] = [
         defaultReps: 12,
         defaultWeightKg: '20',
         defaultRestSeconds: 75,
-        gripType: 'Presa a triangolo / neutra stretta, pollici chiusi.',
-        setupDescription: 'Siediti alla panca del pulley con i piedi sulle pedane, ginocchia leggermente flesse (non iperestese). Busto eretto perpendicolare al suolo con curva lombare neutra.',
+        gripType: 'Maniglia triangolare stretta (presa neutra, palmi che si guardano), tenuta salda senza stritolarla con i polsi.',
+        setupDescription: 'Piedi sulle pedane con ginocchia leggermente flesse (mai completamente bloccate o tese, per non stressare la bassa schiena). Busto verticale, schiena dritta con le sue curve naturali, addome contratto, petto ben aperto in fuori (inclinazione max 5-10° indietro senza dondolare). Braccia tese, spalle basse e lontane dalle orecchie.',
         executionSteps: [
-          'Inizia la trazione retraendo e abbassando le scapole.',
-          'Tira il triangolo verso l\'ombelico/basso addome, tenendo i gomiti vicini ai fianchi.',
-          'A fine corsa, spingi il petto in fuori e contrai il dorso per 1 secondo.',
-          'Rilascia il carico con controllo distendendo le braccia e permettendo alle scapole di aprirsi senza flettere la zona lombare in avanti.'
+          '1. PARTENZA (Allungamento): Busto verticale, braccia tese, spalle basse, ginocchia leggermente flesse e piedi saldi sulle pedane.',
+          '2. BRACCIA & GOMITI LUNGO I FIANCHI: Usa le mani come ganci e guida i gomiti indietro e verso il basso (verso le tasche dei pantaloni), scivolando lungo i fianchi quasi sfiorando le costole (niente "ali di pollo").',
+          '3. CONTRAZIONE (Arrivo in basso): Porta la maniglia verso la parte bassa dello sterno / bocca dello stomaco (appena sopra l\'ombelico), con petto alto e aperto e scapole chiuse e addotte per 1 secondo, mantenendo il busto fermo.',
+          '4. RITORNO (Allungamento): Stendi le braccia in avanti lento e controllato lasciando aprire leggermente le scapole per allungare il dorsale, senza incurvare la zona lombare.'
         ],
-        keyTips: ['Non oscillare avanti e indietro col busto per darti slancio.', 'Immagina di voler toccare i due gomiti dietro la schiena.'],
-        commonMistakes: ['Usare la schiena lombare a fionda.', 'Tirare la maniglia troppo in alto verso il collo anziché verso la pancia.'],
-        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/GZbfZ033f74',
-        videoTitle: 'Seated Cable Row (Pulley Basso) Tutorial',
+        keyTips: [
+          'Gomiti verso le tasche e aderenti ai fianchi quasi sfiorando le costole (mai larghi ad "ali di pollo").',
+          'Schiaccia le scapole tra loro (come schiacciare una noce al centro della schiena) tenendo il petto alto e aperto.',
+          'Traiettoria bassa verso la bocca dello stomaco / basso sterno (appena sopra l\'ombelico).'
+        ],
+        commonMistakes: [
+          'Dondolare avanti e indietro usando la schiena come una catapulta: il busto resta quasi fermo, si muovono braccia e scapole.',
+          'Alzare le spalle verso le orecchie mentre tiri, scaricando il lavoro sul trapezio superiore (collo).',
+          'Tirare la maniglia troppo in alto verso il petto o il collo perdendo il focus sui dorsali.'
+        ],
+        detailedSections: [
+          {
+            title: 'Pulley Basso — Vista Laterale & Esecuzione Corretta',
+            items: [
+              '1. PARTENZA (Allungamento): Busto verticale, braccia tese, spalle basse, ginocchia leggermente flesse, piedi ben saldi sulle pedane.',
+              '2. TRAIETTORIA: Gomiti lungo i fianchi verso le tasche dei pantaloni, maniglia diretta alla bocca dello stomaco.',
+              '3. CONTRAZIONE (Arrivo in basso): Petto alto e aperto, scapole chiuse e addotte (1 sec), busto fermo senza dondolare indietro.'
+            ]
+          }
+        ],
+        referenceImages: [
+          {
+            url: '/assets/exercises/pulley_basso.jpg',
+            label: 'Pulley Basso — Vista Laterale & Traiettoria'
+          }
+        ],
+        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/J861onTUbVM',
+        videoTitle: 'Pulley Basso (Seated Cable Row) — Esecuzione Corretta',
         illustrationKey: 'seated_cable_row'
       },
       {
@@ -356,18 +452,32 @@ export const WORKOUT_DAYS: WorkoutDay[] = [
         defaultWeightKg: '5',
         weightNote: '5 kg (però aumenta appena te la senti)',
         defaultRestSeconds: 75,
-        gripType: 'Presa neutra (palmi rivolti verso l\'interno). Lavoro a busto flesso o singolo su panca.',
-        setupDescription: 'Appoggia un ginocchio e una mano sulla panca per il massimo supporto lombare. L\'altro piede ben saldo a terra. Busto orizzontale o inclinato a 45°.',
+        gripType: 'Presa neutra salda sul manubrio; ginocchio e mano dello stesso lato sulla panca, altra gamba aperta lateralmente a terra.',
+        setupDescription: 'Metti sulla panca piana il ginocchio e la mano dello stesso lato (es. ginocchio dx e mano dx), mentre l\'altra gamba resta aperta lateralmente con il piede ben piantato a terra (non paralleli stretti sotto la panca) per una base larga e stabile. Glutei e bacino all\'altezza naturale con schiena piatta, neutra e parallela alla panca, contraendo leggermente addome e glutei. Spalla d\'appoggio ferma e non incassata, sguardo verso la panca/basso.',
         executionSteps: [
-          'Manubrio nella mano libera con braccio disteso e scapola aperta.',
-          'Tira il manubrio tracciando un arco verso l\'anca (non verso la spalla), guidando con il gomito verso l\'alto.',
-          'Tieni il gomito aderente al busto e contrai il gran dorsale al picco.',
-          'Abbassa il manubrio lentamente sentendo il gran dorsale che si allunga.'
+          '1. Avvio spalla e scapola: All\'inizio della tirata richiama la spalla leggermente indietro e in basso (chiudendo la scapola verso la colonna), tenendola lontana dall\'orecchio.',
+          '2. Gomito verso l\'anca / tasca: Continua guidando il gomito indietro e verso il fianco / tasca posteriore tenendolo vicino al busto, senza spararlo largo verso l\'esterno.',
+          '3. Arrivo del manubrio: Porta il manubrio verso il fianco / bacino (non verso il petto o il collo), mantenendo la scapola chiusa senza ruotare né dondolare il busto.',
+          '4. Ritorno controllato: Riporta giù il manubrio lento e controllato fino a distendere il braccio, lasciando riaprire leggermente la scapola senza far salire la spalla verso l\'orecchio e mantenendo schiena, glutei e bacino fermi.'
         ],
-        keyTips: ['Tira verso la tasca dei pantaloni per massimizzare il reclutamento del gran dorsale.', 'Testa allineata con la spina dorsale, non ruotare il collo.'],
-        commonMistakes: ['Ruotare il busto per sollevare il peso barando.', 'Tirare il manubrio dritto verso il petto usando troppo il bicipite.'],
-        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/roCP6wCXPqo',
-        videoTitle: 'One Arm Dumbbell Row Tutorial',
+        keyTips: [
+          'Base larga e stabile: tieni la gamba a terra aperta lateralmente, non allineata stretta sotto la panca.',
+          'Glutei e bacino ad altezza naturale (non alzare i glutei e non sederti indietro), con leggera attivazione di addome e glutei.',
+          'Avvia la tirata portando la spalla indietro e in basso prima di guidare il gomito verso la tasca posteriore.'
+        ],
+        commonMistakes: [
+          'Tenere le gambe/ginocchia troppo chiuse o parallele perdendo equilibrio e dondolando quando tiri.',
+          'Alzare troppo i glutei (rischio di incurvare la lombare) o abbassarli come per sederti perdendo l\'angolazione.',
+          'Far salire la spalla verso l\'orecchio (ruba lavoro col trapezio superiore), ruotare/strappare col busto o allargare il gomito verso il petto.'
+        ],
+        referenceImages: [
+          {
+            url: '/assets/exercises/rematore_manubri.jpg',
+            label: 'Rematore con Manubrio su Panca Piana — Setup & Traiettoria'
+          }
+        ],
+        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/OUkE9itUMuE',
+        videoTitle: 'Rematore con Manubrio su Panca Piana — Guida Completa',
         illustrationKey: 'dumbbell_row'
       },
       {
@@ -380,18 +490,32 @@ export const WORKOUT_DAYS: WorkoutDay[] = [
         defaultReps: 10,
         defaultWeightKg: '5',
         defaultRestSeconds: 60,
-        gripType: 'Presa da neutra a supina con supinazione del polso in salita (palmi verso l\'alto).',
-        setupDescription: 'In piedi o seduto su panca a 75-90°. Spalle basse e indietro, gomiti posizionati appena davanti ai fianchi.',
+        gripType: 'Braccia lungo i fianchi con presa neutra (palmi all\'interno) o supina (palmi in avanti), polsi dritti e fermi.',
+        setupDescription: 'Piedi alla larghezza delle spalle, ginocchia leggermente sbloccate (non rigide), addome e glutei leggermente contratti per dare stabilità. Busto dritto e fermo, spalle basse e lontane dalle orecchie.',
         executionSteps: [
-          'Parti con i manubri ai lati del corpo in presa neutra.',
-          'Solleva flettendo i gomiti e ruotando il polso verso l\'esterno (supinazione) mentre sali.',
-          'Nel punto più alto strizza i bicipiti, mantenendo i gomiti bloccati fermi.',
-          'Scendi con controllo in 2-3 secondi fino a completa estensione.'
+          '1. Gomiti fermi ai fianchi: Tieni i gomiti fermi e aderenti ai fianchi durante tutta la salita, senza mandarli in avanti né allargarli verso l\'esterno.',
+          '2. Flessione completa fino alla spalla: Fletti gli avambracci chiudendo completamente il gomito e portando il manubrio fin verso l\'altezza della spalla (ruotando il polso in supinazione se parti in presa neutra), contraendo bene il bicipite.',
+          '3. Spalla ferma in chiusura: Anche quando chiudi tutto il gomito verso la spalla, tieni la spalla ferma e bassa senza farla salire verso l\'orecchio per aiutare l\'ultima parte.',
+          '4. Discesa controllata: Riporta giù i manubri in modo lento e controllato fino a distendere quasi del tutto il braccio, senza far rimbalzare il peso né dondolare con la schiena.'
         ],
-        keyTips: ['La supinazione del polso (girare il mignolo verso l\'esterno al picco) attiva il bicipite al 100%.', 'Non mandare i gomiti in avanti per facilitare il carico.'],
-        commonMistakes: ['Oscillare col bacino (cheating).', 'Gomiti che si muovono avanti e indietro scaricando il lavoro sui deltoidi anteriori.'],
-        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/ykJmrZ5v0Oo',
-        videoTitle: 'Dumbbell Bicep Curl Form',
+        keyTips: [
+          'Chiusura completa del gomito portando il manubrio fino all\'altezza della spalla, tenendo il gomito fermo al fianco.',
+          'Spalla sempre bassa e immobile anche in cima alla chiusura.',
+          'Polsi dritti e allineati con l\'avambraccio per tutta la ripetizione.'
+        ],
+        commonMistakes: [
+          'Spostare i gomiti in avanti durante la chiusura (la spalla anteriore ruba lavoro al bicipite).',
+          'Alzare la spalla verso l\'orecchio in cima per chiudere il movimento.',
+          'Dondolare col busto usando lo slancio o piegare/spezzare il polso.'
+        ],
+        referenceImages: [
+          {
+            url: '/assets/exercises/curl_manubri.jpg',
+            label: 'Curl con Manubri — Chiusura Completa & Postura'
+          }
+        ],
+        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/EelRU2r8qbM',
+        videoTitle: 'Curl con Manubri — Esecuzione & Chiusura Completa',
         illustrationKey: 'dumbbell_curl'
       },
       {
@@ -404,18 +528,32 @@ export const WORKOUT_DAYS: WorkoutDay[] = [
         defaultReps: 12,
         defaultWeightKg: '23',
         defaultRestSeconds: 60,
-        gripType: 'Presa supina su sbarra dritta o sagomata EZ al cavo basso.',
-        setupDescription: 'Aggancia la sbarra alla carrucola bassa. Posizionati a circa 30-40 cm dal macchinario con piedi alla larghezza delle spalle.',
+        gripType: 'Barra corta dritta (o sagomata / corda) agganciata alla carrucola nel punto più basso (cavo basso), polsi forti e neutri/leggermente flessi verso di te.',
+        setupDescription: 'Carrucola nel punto più basso possibile. Posizionati di fronte alla macchina facendo un piccolo passo indietro (circa 30–50 cm) affinché il cavo sia già in leggera tensione inclinato in avanti a braccia distese, senza che le piastre tocchino il pacco pesi. Piedi larghezza spalle, ginocchia sbloccate, addome e glutei compatti.',
         executionSteps: [
-          'Impugna la sbarra con presa supina, braccia distese e gomiti fissati ai lati del tronco.',
-          'Fletti gli avambracci portando la sbarra verso il petto espirando.',
-          'Tensione costante: a differenza dei manubri, il cavo mantiene il bicipite sotto carico anche all\'inizio e alla fine del raggio di movimento.',
-          'Ritorna lentamente alla posizione iniziale contrastando il richiamo del cavo.'
+          '1. Gomito bloccato al fianco: Mantieni i gomiti fermi e aderenti ai lati del busto (immaginali avvitati ai fianchi) senza farli avanzare verso la carrucola.',
+          '2. Flessione completa fino alla spalla: Tira la sbarra verso l\'alto piegando completamente il gomito fino a fine corsa, chiudendo del tutto l\'avambraccio contro il bicipite fino all\'altezza della spalla.',
+          '3. Picco di contrazione: In cima alla chiusura strizza volontariamente il bicipite per 1 secondo sfruttando la tensione continua del cavo.',
+          '4. Ritorno controllato (2-3 sec): Ridiscendi frenando il carico lentamente (fase eccentrica), distendendo completamente il braccio prima di ripartire.'
         ],
-        keyTips: ['Mantieni la tensione continua senza fermarti a riposare in basso o in alto.', 'Polsi saldi e dritti.'],
-        commonMistakes: ['Staccare i gomiti dai fianchi facendoli salire verso il soffitto.', 'Spalle che si chiudono in avanti.'],
-        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/NFzTWp2qpiE',
-        videoTitle: 'Cable Bicep Curl Tutorial',
+        keyTips: [
+          'Trucco del passo indietro (30-50 cm): il cavo leggermente inclinato in avanti mette sotto forte tensione il bicipite già dal primo centimetro.',
+          'Non cedere i polsi all\'indietro sotto il carico della sbarra; tieni le spalle sempre basse (depresse).',
+          'Sfrutta la discesa lenta (2-3 secondi): è lì che stimoli maggiormente crescita e forza.'
+        ],
+        commonMistakes: [
+          'Stare troppo attaccati alla carrucola lasciando toccare le piastre o perdendo tensione iniziale.',
+          'Far avanzare o staccare i gomiti dai fianchi, o alzare le spalle in cima usando il trapezio.',
+          'Piegare i polsi all\'indietro o lasciare risalire/scendere il cavo senza controllare la fase negativa.'
+        ],
+        referenceImages: [
+          {
+            url: '/assets/exercises/curl_cavo.jpg',
+            label: 'Curl al Cavo Basso — Tensione Continua & Passo Indietro'
+          }
+        ],
+        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/CYtje2eDVbU',
+        videoTitle: 'Curl al Cavo Basso — Guida Completa',
         illustrationKey: 'cable_curl'
       },
       {
@@ -453,16 +591,30 @@ export const WORKOUT_DAYS: WorkoutDay[] = [
         setsCount: 1,
         defaultReps: '30 sec',
         defaultRestSeconds: 60,
-        gripType: 'Avambracci poggiati a terra paralleli o mani unite a triangolo.',
-        setupDescription: 'Posizione prona con appoggio su avambracci e punte dei piedi. Gomiti esattamente sotto le spalle.',
+        gripType: 'Appoggio su avambracci (o mani) e punte dei piedi, con i gomiti esattamente sotto le spalle.',
+        setupDescription: 'Nel plank classico il corpo deve restare in una linea dritta e compatta dalle spalle ai talloni: né con i glutei sparati in alto a piramide, né lasciando cadere il bacino facendo cedere e inarcare la zona lombare. Glutei attivati e contratti, non molli e non alzati a picco.',
         executionSteps: [
-          'Solleva il corpo formando una linea perfettamente dritta da testa a talloni.',
-          'Attiva la retroversione del bacino: contrai glutei e addome come se dovessi ricevere un pugno allo stomaco.',
-          'Spingi attivamente i gomiti contro il pavimento per evitare che le scapole "alino" (scapole protratte).',
-          'Mantieni il respiro fluido e diaframmatico per tutti i 30 secondi.'
+          '1. Appoggio e allineamento: Appoggia avambracci (o mani) e punte dei piedi, con i gomiti sotto le spalle.',
+          '2. Glutei contratti e chiusura del bacino: Stringi i glutei e porta leggermente in dentro l\'ombelico ("chiudendo" il bacino in leggera retroversione), formando una tavola dritta e rigida dalle spalle ai talloni.',
+          '3. Spinta e tenuta pulita: Devi sentire una forte tenuta su addome e glutei e una spinta stabile sugli appoggi, con respiro fluido.',
+          '4. Stop al momento giusto: Appena senti che la bassa schiena sta per cedere o che perdi la linea dritta, ferma la serie (vale molto di più fare 20–30 secondi perfetti che 1 minuto con la schiena che cede).'
         ],
-        keyTips: ['Meglio 30 secondi di tenuta perfetta e contratta che un minuto con la schiena che cede.', 'Sguardo rivolto al pavimento tra le mani.'],
-        commonMistakes: ['Bacino che crolla verso il basso sovraccaricando i lombi.', 'Sedere troppo alto a "piramide" che scarica il lavoro.'],
+        keyTips: [
+          'Glutei contratti, non alzati in alto: stringerli tiene il bacino neutro evitando che la pancia cada in giù o che il sedere sporga indietro.',
+          'Se inizi a sentire fastidio nella zona lombare, stringi di più glutei e addome e accorcia un po\' il tempo mantenendo la forma pulita.',
+          'Meglio 20–30 secondi perfetti che 1 minuto con la schiena che cede.'
+        ],
+        commonMistakes: [
+          'Lasciare cadere il bacino verso il pavimento: la zona lombare si inarca e senti tirare o schiacciare la bassa schiena.',
+          'Alzare troppo i glutei a piramide: toglie tensione all\'addome e carica di più le spalle.',
+          'Continuare la serie quando la bassa schiena ha ormai perso compattezza.'
+        ],
+        referenceImages: [
+          {
+            url: '/assets/exercises/plank.jpg',
+            label: 'Plank — Linea Dritta, Glutei & Bacino Neutro'
+          }
+        ],
         videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/ASdvN_XEl_c',
         videoTitle: 'How to Hold a Perfect Plank',
         illustrationKey: 'plank'

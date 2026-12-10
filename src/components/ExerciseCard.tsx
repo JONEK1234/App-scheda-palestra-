@@ -46,6 +46,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
   // Local state for countdown on time-based exercises (Tappeto, Plank, Cyclette, Vogatore)
   const [timeRemaining, setTimeRemaining] = useState<number>(exercise.timeDurationSeconds || 0);
   const [isTimerRunning, setIsTimerRunning] = useState<boolean>(false);
+  const [previewImgIdx, setPreviewImgIdx] = useState<number>(0);
 
   // Sync timer if duration changes
   useEffect(() => {
@@ -188,23 +189,75 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
         </div>
       </div>
 
-      {/* Visual illustration preview bar (compact interactive trigger) */}
-      <div 
-        onClick={() => onOpenTutorial(exercise)}
-        className="px-4 sm:px-5 pb-3 cursor-pointer group"
-      >
-        <div className="relative rounded-xl overflow-hidden border border-zinc-900 group-hover:border-zinc-700/60 transition">
-          <ExerciseIllustration
-            illustrationKey={exercise.illustrationKey}
-            className="w-full h-28 sm:h-32"
-            accentColor={accentColor}
-          />
-          <div className="absolute inset-0 bg-black/30 group-hover:bg-transparent transition flex items-center justify-center opacity-0 group-hover:opacity-100 pointer-events-none">
-            <span className="px-3 py-1 rounded-full bg-black/80 text-white text-xs font-bold border border-zinc-700 backdrop-blur-sm">
-              Tocca per ingrandire & video
-            </span>
+      {/* Visual illustration preview bar (crisp full-width interactive trigger) */}
+      <div className="px-4 sm:px-5 pb-3">
+        {exercise.referenceImages && exercise.referenceImages.length > 0 ? (
+          <div className="relative rounded-2xl overflow-hidden border border-zinc-800 hover:border-emerald-500/50 transition bg-zinc-950">
+            {/* Switcher tabs when multiple images exist */}
+            {exercise.referenceImages.length > 1 && (
+              <div className="flex items-center gap-1.5 px-3 py-2 bg-zinc-900/95 border-b border-zinc-800 overflow-x-auto">
+                {exercise.referenceImages.map((img, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setPreviewImgIdx(idx);
+                    }}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition whitespace-nowrap cursor-pointer ${
+                      previewImgIdx === idx
+                        ? 'bg-emerald-500 text-black'
+                        : 'bg-zinc-800 text-zinc-300 hover:text-white'
+                    }`}
+                  >
+                    {idx + 1}. {img.label?.split('—')[0]?.trim() || `Foto ${idx + 1}`}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div
+              onClick={() => onOpenTutorial(exercise)}
+              className="cursor-pointer group"
+            >
+              <div className="w-full bg-[#f4f4f2] flex items-center justify-center overflow-hidden">
+                <img
+                  src={(exercise.referenceImages[previewImgIdx] || exercise.referenceImages[0]).url}
+                  alt={(exercise.referenceImages[previewImgIdx] || exercise.referenceImages[0]).label || exercise.name}
+                  className="w-full max-h-72 sm:max-h-80 object-contain mx-auto"
+                />
+              </div>
+
+              {/* Bottom info strip */}
+              <div className="px-3 py-2 bg-zinc-900/95 border-t border-zinc-800 flex items-center justify-between gap-2 text-[11px] text-zinc-300">
+                <span className="font-semibold truncate">
+                  {exercise.progressionImages && exercise.progressionImages.length > 0
+                    ? `${exercise.referenceImages.length} Schemi + ${exercise.progressionImages.length} Progressione`
+                    : (exercise.referenceImages[previewImgIdx] || exercise.referenceImages[0]).label || 'Immagine & Guida Tecnica'}
+                </span>
+                <span className="text-emerald-400 font-bold shrink-0">
+                  Ingrandisci & Video →
+                </span>
+              </div>
+            </div>
           </div>
-        </div>
+        ) : (
+          <div
+            onClick={() => onOpenTutorial(exercise)}
+            className="relative rounded-xl overflow-hidden border border-zinc-900 hover:border-zinc-700/60 transition cursor-pointer group"
+          >
+            <ExerciseIllustration
+              illustrationKey={exercise.illustrationKey}
+              className="w-full h-28 sm:h-32"
+              accentColor={accentColor}
+            />
+            <div className="absolute inset-0 bg-black/30 group-hover:bg-transparent transition flex items-center justify-center opacity-0 group-hover:opacity-100 pointer-events-none">
+              <span className="px-3 py-1 rounded-full bg-black/80 text-white text-xs font-bold border border-zinc-700 backdrop-blur-sm">
+                Tocca per ingrandire & video
+              </span>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Interactive Work Section */}
