@@ -711,18 +711,62 @@ export const WORKOUT_DAYS: WorkoutDay[] = [
         setsCount: 3,
         defaultReps: 8,
         defaultRestSeconds: 90,
-        gripType: 'Mani sulle maniglie laterali per ancorare saldamente il bacino e i glutei allo schienale.',
-        setupDescription: 'Posiziona i piedi a larghezza spalle al centro della pedana, punte leggermente aperte a 15-30°. Schiena e glutei completamente incollati al sedile.',
+        gripType: 'Mani salde sulle maniglie laterali per ancorare bacino e glutei allo schienale.',
+        setupDescription: 'La posizione migliore in assoluto da cui partire e da tenere come base è la n. 1 STANDARD (CENTRO PEDANA): appoggia i piedi al centro esatto della pedana, alla larghezza delle spalle, con punte ruotate leggermente verso l\'esterno (~10-15°). Schiena e glutei sempre completamente incollati al sedile.',
         executionSteps: [
-          'Sblocca la sicura con le gambe estese (senza serrare le ginocchia a blocco articolare).',
-          'Scendi con controllo inspirando fino a portare le cosce ad almeno 90° rispetto alle ginocchia (o poco più giù, finché il bacino non tende a staccarsi dallo schienale).',
-          'Spingi via la pedana premendo con tutta la pianta del piede ed espirando con forza.',
-          'Fermati poco prima del blocco totale delle ginocchia per mantenere la tensione costante sul quadricipite.'
+          '1. Posizione Standard (n. 1 — Centro Pedana): Appoggia i piedi al centro esatto della pedana alla larghezza delle spalle e ruota le punte di 10-15° verso l\'esterno seguendo la naturale apertura delle ginocchia.',
+          '2. Discesa controllata (~90°): Sblocca le sicure e scendi controllato inspirando finché le cosce raggiungono circa 90° (senza mai staccare glutei e zona lombare dallo schienale).',
+          '3. Spinta su tutta la pianta: Espira e spingi mantenendo tutta la pianta del piede incollata alla pedana, concentrando la pressione sul tallone e sul centro del piede (mai sulle punte).',
+          '4. Ginocchia morbide in cima: Fermati un attimo prima di bloccare a scatto le ginocchia per proteggere l\'articolazione e mantenere tensione costante.'
         ],
-        keyTips: ['MAI bloccare a scatto le ginocchia a fine corsa per non gravare sulle articolazioni.', 'Non staccare mai l\'osso sacro dallo schienale (evita il "butt wink").'],
-        commonMistakes: ['Ginocchia che collassano verso l\'interno (valgismo) durante la spinta.', 'Scendere troppo poco (mezze ripetizioni) o staccare il sedere dal sedile.'],
-        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/IZxyjW7MPJQ',
-        videoTitle: 'Leg Press Technique & Common Mistakes',
+        keyTips: [
+          'Posizione n. 1 Standard (Centro Pedana): è la scelta ideale perché offre lavoro equilibrato su quadricipiti e glutei, massima sicurezza per ginocchia/caviglie e spinta stabile su tutta la pianta.',
+          'Varianti specializzate solo per obiettivi specifici: n. 2 (Piedi Alti) per dare priorità a glutei/femorali o ridurre la pressione sulla rotula; n. 4 (Piedi Larghi / Sumo) per interno coscia (adduttori) e glutei.',
+          'Concentra sempre la spinta su tallone e centro del piede tenendo i talloni al 100% incollati alla pedana.'
+        ],
+        commonMistakes: [
+          '⚠️ Attenzione alla n. 3 (Piedi Bassi): sposta il carico sui quadricipiti ma richiede molta mobilità di caviglia; scendendo troppo i talloni rischiano di staccarsi generando forte stress sulle ginocchia.',
+          'Staccare glutei e zona lombare dal sedile a fine discesa ("butt wink") o chiudere le ginocchia verso l\'interno.',
+          'Spingere sulle punte dei piedi o bloccare completamente le ginocchia in estensione.'
+        ],
+        detailedSections: [
+          {
+            title: 'Perché scegliere la n. 1 STANDARD (Centro Pedana)',
+            items: [
+              'Lavoro completo ed equilibrato: coinvolge quadricipiti e glutei in modo bilanciato senza sovraccaricare un solo distretto.',
+              'Massima sicurezza articolare: ginocchio e caviglia si muovono lungo la traiettoria più naturale.',
+              'Stabilità ottimale: piedi a larghezza spalle al centro garantiscono la base più solida per spingere forte su tutta la pianta.'
+            ]
+          },
+          {
+            title: 'Quando usare le altre varianti (Obiettivi Specifici)',
+            items: [
+              'n. 2 PIEDI ALTI (Bordo Superiore): per dare priorità a glutei e femorali o ridurre la pressione sulla rotula in caso di fastidio alle ginocchia.',
+              'n. 4 PIEDI LARGI / SUMO: per concentrarsi sull\'interno coscia (adduttori) e sui glutei.',
+              '⚠️ Attenzione alla n. 3 PIEDI BASSI: più rischiosa perché richiede tanta mobilità di caviglia; se i talloni si alzano, stressi molto le ginocchia.'
+            ]
+          },
+          {
+            title: 'Setup pratico in 3 mosse per il tuo allenamento',
+            items: [
+              '1. Piedi al centro esatto della pedana, alla larghezza delle spalle.',
+              '2. Punte leggermente ruotate verso l\'esterno (~10-15°) seguendo le ginocchia.',
+              '3. Tutta la pianta incollata: pressione su tallone e centro del piede, mai solo sulle punte.'
+            ]
+          }
+        ],
+        referenceImages: [
+          {
+            url: '/assets/exercises/leg_press_1.jpg',
+            label: 'Leg Press a 45° — Partenza & Discesa Controllata (90°)'
+          },
+          {
+            url: '/assets/exercises/leg_press_2.jpg',
+            label: 'Posizione dei Piedi — Le 4 Varianti sulla Pedana'
+          }
+        ],
+        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/bt1MdHmpFBk',
+        videoTitle: 'Leg Press — Posizione Piedi & Esecuzione Corretta',
         illustrationKey: 'leg_press'
       },
       {
@@ -734,85 +778,228 @@ export const WORKOUT_DAYS: WorkoutDay[] = [
         setsCount: 3,
         defaultReps: 10,
         defaultRestSeconds: 75,
-        gripType: 'Mani sulle maniglie laterali, tirando verso l\'alto per bloccare i glutei sul sedile.',
-        setupDescription: 'Regola lo schienale in modo che il punto di rotazione del macchinario coincida con l\'articolazione del ginocchio. Il cuscinetto deve poggiare sulla parte bassa dello stinco, appena sopra le caviglie.',
+        gripType: 'Mani ben salde sulle maniglie laterali tirando verso il basso e verso l\'interno per ancorare glutei e bacino.',
+        setupDescription: 'Quando vuoi spingere carichi alti alla Leg Extension, il segreto non è "strappare" il peso con slanci, ma bloccare il corpo alla macchina così tutta la forza va nei quadricipiti senza far lavorare l\'articolazione a vuoto o sovraccaricare la bassa schiena. Schienale a 100-110°, ginocchio allineato al perno rotante e rullo basso appena sopra la caviglia.',
         executionSteps: [
-          'Siediti con schiena aderente e impugna saldamente le maniglie laterali.',
-          'Estendi le gambe fino alla completa estensione, contraendo al massimo i quadricipiti.',
-          'Mantieni la contrazione di picco per 1 secondo pieno in alto.',
-          'Scendi lentamente in 2-3 secondi controllando il carico prima che il pacco pesi tocchi il fondo.'
+          '1. Setup & Allineamento: Centro del ginocchio in linea esatta con il perno rotante della macchina; rullo sulla parte bassa della tibia appena sopra la caviglia (mai su collo del piede o dita). Schienale intorno a 100-110° con lombare, scapole e glutei incollati.',
+          '2. Ancoraggio & Pre-tensione: Afferra le maniglie e tirati verso il basso/interno per bloccare il bacino al sedile. Appoggia leggermente gli stinchi sul rullo creando 2-3 secondi di pre-tensione prima di partire.',
+          '3. Spinta pulita (senza slanci): Espira ed estendi le gambe con forza controllata senza strappare il peso né staccare il sedere. Arriva a estensione completa senza "sbattere" l\'articolazione a fine corsa.',
+          '4. Discesa controllata: Inspira e scendi lentamente (almeno 2 secondi) sentendo i quadricipiti trattenere il carico fino al ritorno completo.'
         ],
-        keyTips: ['Punta i piedi leggermente a martello per una tensione ottimale sui quadricipiti.', 'Controlla la discesa: non far cadere il peso.'],
-        commonMistakes: ['Darsi lo slancio sollevando il bacino dalla seduta.', 'Regolazione errata con il cuscinetto sopra il piede o a metà tibia.'],
-        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/YyvSfVjQeL0',
-        videoTitle: 'Leg Extension Proper Form Tutorial',
+        keyTips: [
+          'La tibia è una leva passiva, la spinta reale nasce dal quadricipite: tieni il piede neutro o leggermente a martello e non calciare di scatto.',
+          'Trucco delle maniglie per carichi pesanti: tira con le braccia verso il basso/interno creando contropressione che incolla glutei e schiena al sedile.',
+          'Fai sempre 1-2 serie di riscaldamento leggero prima di caricare pesante per lubrificare il ginocchio e sentire la linea di forza.'
+        ],
+        commonMistakes: [
+          'Perno del ginocchio disallineato o schienale troppo avanti/indietro: con peso alto crea subito fastidio o tensione anomala dentro il ginocchio.',
+          'Sollevare i glutei o piegare il busto in avanti per aiutarsi col peso (carica la bassa schiena e riduce la leva del quadricipite).',
+          'Strappare alla partenza o lasciare cadere il pacco pesi in discesa invece di controllare 2 secondi l\'eccentrica.'
+        ],
+        detailedSections: [
+          {
+            title: '1. Setup & Ancoraggio per Carichi Alti',
+            items: [
+              'Perno del ginocchio allineato: il centro del ginocchio deve coincidere col perno rotante (retro del ginocchio a filo sedile, ~2 dita di spazio).',
+              'Rullo sulla parte bassa della tibia: appena sopra la caviglia, MAI sul collo del piede o sulle dita.',
+              'Ancoraggio con le mani: afferra le maniglie laterali e tirati leggermente verso il basso/interno per inchiodare glutei e bacino al sedile.',
+              'Piede neutro o leggermente a martello: evita di puntare o iperestendere il piede.'
+            ]
+          },
+          {
+            title: '2. Trucchi per Spingere il Massimo Peso in Sicurezza',
+            items: [
+              'Parti controllato, niente slancio iniziale: non strappare il carico.',
+              'Respirazione: espira spingendo verso l\'alto, inspira controllando la discesa.',
+              'Controlla sempre la discesa (almeno 2 secondi): è fondamentale per proteggere le ginocchia e stimolare il muscolo.',
+              'Estensione completa e pulita: arriva in cima ma senza "sbattere" le ginocchia a fine corsa.',
+              'Riscaldamento mirato: 1-2 serie leggere prima di spingere carichi alti.'
+            ]
+          },
+          {
+            title: '3. Perché la Tibia non fa da Leva & Posizione Schiena (100°-110°)',
+            items: [
+              'La tibia trasferisce solo il movimento: la forza nasce nel quadricipite. Pre-tendi gli stinchi contro il rullo per 2-3 sec prima di iniziare la prima rep.',
+              'Inclinazione schienale ideale 100-110° (leggermente reclinato): troppo steso perdi stabilità, troppo verticale comprimi l\'anca.',
+              'Zona lombare, scapole e glutei completamente incollati: mai sollevare il sedere né piegarsi in avanti sotto carico.'
+            ]
+          }
+        ],
+        referenceImages: [
+          {
+            url: '/assets/exercises/leg_extension.jpg',
+            label: 'Leg Extension — Perno Ginocchio, Rullo Basso, Schienale & Blocco Bacino'
+          }
+        ],
+        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/bt1MdHmpFBk',
+        videoTitle: 'Leg Extension — Setup & Tecnica Carichi Alti',
         illustrationKey: 'leg_extension'
       },
       {
         id: 'g3_ex4',
         name: 'Leg Curl',
         category: 'Gambe',
-        targetMuscles: ['Ischiocrurali (Bicipite Femorale, Semitendinoso, Semimembranoso)'],
+        targetMuscles: ['Ischiocrurali (Bicipite Femorale, Semitendinoso, Semimembranoso)', 'Gastrocnemio (assistente)'],
         prescription: '3x12',
         setsCount: 3,
         defaultReps: 12,
         defaultRestSeconds: 75,
-        gripType: 'Mani sulle impugnature dedicate per stabilizzare il corpo.',
-        setupDescription: 'Da sdraiato (o seduto a seconda della macchina in palestra). Cuscinetto posizionato subito sotto i polpacci/sopra il tendine d\'Achille.',
+        gripType: 'Mani salde sulle impugnature laterali o anteriori per bloccare il busto; cuscino fermacosce stretto sopra il ginocchio.',
+        setupDescription: 'Seated Leg Curl (da seduto): siediti con schiena ben aderente allo schienale e ginocchia allineate con il perno rotante della macchina. Blocca il cuscinetto fermacosce sopra le ginocchia (non sulla rotula) e posiziona il rullo posteriore dietro la parte bassa delle caviglie / tendine d\'Achille.',
         executionSteps: [
-          'Ginocchia allineate con l\'asse di rotazione della macchina.',
-          'Fletti le gambe portando i talloni verso i glutei con decisione.',
-          'Strizza i femorali a fine corsa per 1 secondo.',
-          'Ritorna lentamente alla posizione distesa, fermandoti prima di perdere la tensione muscolare.'
+          '1. Setup & Ancoraggio: Schiena aderente, ginocchio in linea con il perno rotante, cuscinetto cosce sopra il ginocchio (non sulla rotula) e rullo dietro la caviglia/Achille. Afferra le maniglie, attiva addome e glutei.',
+          '2. Fase concentrica (Flessione): Espira e fletti le ginocchia tirando i talloni verso il basso e indietro sotto il sedile (piede a martello / neutro).',
+          '3. Contrazione di picco (1 sec): A fine corsa spremi forte i femorali mantenendo bacino incollato e busto fermo.',
+          '4. Fase eccentrica controllata (2-3 sec): Inspira e torna lentamente alla posizione iniziale estendendo quasi completamente le gambe senza far sbattere i pesi e senza iperestendere il ginocchio.'
         ],
-        keyTips: ['Mantieni il bacino ben premuto contro il cuscino (evita di inarcare la schiena se sei sul leg curl sdraiato).', 'Movimento fluido e controllato.'],
-        commonMistakes: ['Sollevare il bacino dalla panca con colpo di reni.', 'Movimento troppo rapido con rimbalzo del carico.'],
-        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/1Tq3QdYUuHs',
-        videoTitle: 'Lying / Seated Leg Curl Guide',
+        keyTips: [
+          'Pensa a "tirare i talloni indietro e sotto il sedile", non semplicemente a piegare le gambe.',
+          'Tieni la caviglia neutra o leggermente a martello: aiuta a concentrare il lavoro sui femorali limitando i crampi ai polpacci.',
+          'Blocca bene il cuscino fermacosce e il bacino prima di partire: se ti alzi dal sedile, stai usando troppo peso.'
+        ],
+        commonMistakes: [
+          'Posizionare il rullo sopra la tibia o troppo in alto sul polpaccio, oppure lasciare che il sedere si sollevi durante la spinta.',
+          'Far rimbalzare il carico in cima tornando subito su con uno scatto.',
+          'Iperestendere di colpo le ginocchia a fine discesa facendo toccare rumorosamente il pacco pesi.'
+        ],
+        detailedSections: [
+          {
+            title: 'Esecuzione Passo Passo (Seated Leg Curl)',
+            items: [
+              'Setup: schienale aderente, ginocchia in linea col perno, fermacosce sopra il ginocchio (mai sulla rotula) e rullo dietro caviglia / Achille.',
+              'Trazione: impugna le maniglie, attiva core e glutei e tira i talloni in basso e indietro sotto il sedile.',
+              'Contrazione & Ritorno: spremi 1 secondo in basso, poi controlla la risalita in 2-3 secondi fermandoti poco prima del blocco totale.'
+            ]
+          },
+          {
+            title: 'Trucchi, Accortezze & Muscoli Coinvolti',
+            items: [
+              'Muscoli principali: Ischiocrurali / Femorali (bicipite femorale, semitendinoso, semimembranoso).',
+              'Secondari e stabilizzatori: Polpacci (gastrocnemio assiste la flessione) + Core e Glutei statici per bloccare bacino e busto.',
+              'Trucco caviglia: piede neutro o leggermente a martello per evitare crampi al polpaccio e isolare meglio i femorali.'
+            ]
+          }
+        ],
+        referenceImages: [
+          {
+            url: '/assets/exercises/leg_curl_1.jpg',
+            label: 'Seated Leg Curl — Traiettoria & Posizionamento Rulli'
+          },
+          {
+            url: '/assets/exercises/leg_curl_2.jpg',
+            label: 'Seated Leg Curl — Muscoli Coinvolti (Femorali & Polpacci)'
+          }
+        ],
+        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/Om95-_CEhQA',
+        videoTitle: 'Seated Leg Curl — Esecuzione Corretta',
         illustrationKey: 'leg_curl'
       },
       {
         id: 'g3_ex5',
         name: 'Affondi con Manubri',
         category: 'Gambe',
-        targetMuscles: ['Quadricipiti', 'Glutei', 'Polpacci e Core (Equilibrio)'],
+        targetMuscles: ['Quadricipiti', 'Glutei', 'Femorali e Adduttori', 'Core e Avambracci (Presa)'],
         prescription: '3x12',
         setsCount: 3,
         defaultReps: 12,
         defaultRestSeconds: 90,
-        gripType: 'Due manubri lungo i fianchi con presa neutra salda.',
-        setupDescription: 'In piedi con postura eretta, manubri lungo i fianchi, piedi alla larghezza delle anche. Spazio libero davanti o sul posto.',
+        gripType: 'Due manubri lungo i fianchi con presa neutra salda, spalle aperte e braccia tese ma rilassate.',
+        setupDescription: 'Consiglio esecuzione: meglio fare prima tutte le ripetizioni con una gamba, riposare 10-15 secondi per riprendere fiato e poi fare l\'altra gamba (massima tensione continua, pulizia tecnica e stabilità). In piedi dritto con manubri lungo i fianchi, petto aperto e piedi alla larghezza delle anche (su due binari, non allineati su una fune).',
         executionSteps: [
-          'Fai un passo lungo in avanti appoggiando bene il tallone.',
-          'Scendi flettendo entrambe le ginocchia fino a circa 90°: il ginocchio posteriore deve quasi sfiorare il pavimento.',
-          'Il ginocchio anteriore deve rimanere in linea con la caviglia e il secondo dito del piede (non collassare all\'interno).',
-          'Spingi con il tallone anteriore per risalire alla posizione iniziale ed esegui con l\'altra gamba (12 reps totali o per gamba).'
+          '1. Partenza stabile: In piedi dritto, petto aperto, spalle basse, piedi alla larghezza delle anche su due binari paralleli (non uno dietro l\'altro in linea retta).',
+          '2. Passo lungo in avanti: Fai un passo ampio e deciso in avanti appoggiando bene tutta la pianta del piede.',
+          '3. Discesa controllata (~90°): Piega entrambe le ginocchia portando il ginocchio posteriore verso il pavimento senza sbatterlo. Il ginocchio anteriore resta in linea con caviglia e punta (senza cedere all\'interno).',
+          '4. Spinta dal tallone/pianta: Spingi forte con tutto il piede anteriore (tallone e centro piede) per tornare su, contraendo quadricipite e gluteo davanti. Completa tutte le reps di una gamba, breve pausa e poi l\'altra.'
         ],
-        keyTips: ['Busto perpendicolare al pavimento con addome attivo per mantenere l\'equilibrio.', 'Non fare passi troppo corti per non sovraccaricare il tendine rotuleo.'],
-        commonMistakes: ['Ginocchio anteriore che va troppo avanti oltre la punta con tallone sollevato.', 'Perdita di equilibrio per piedi troppo allineati su una fune anziché su due binari.'],
-        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/D7KaRcUTQeE',
-        videoTitle: 'Dumbbell Walking / Stationary Lunges',
+        keyTips: [
+          'Prima una gamba poi l\'altra (con 10-15 sec di respiro tra i lati) mantiene maggiore tensione sul muscolo e migliore equilibrio rispetto agli alternati.',
+          'Passo lungo e stabile: evita passi corti che spostano troppo stress sul ginocchio anteriore.',
+          'Core attivo e sguardo fisso davanti a te per tenere il busto verticale e stabile senza dondolare coi manubri.'
+        ],
+        commonMistakes: [
+          'Fare un passo troppo corto o mettere i piedi su una sola linea stretta ("camminata sul filo"), perdendo equilibrio.',
+          'Far collassare il ginocchio anteriore verso l\'interno o sbattere il ginocchio posteriore sul pavimento per risalire di rimbalzo.',
+          'Inclinare troppo il busto in avanti anziché scendere verticalmente tra le due gambe.'
+        ],
+        detailedSections: [
+          {
+            title: 'Prima una Gamba poi l\'Altra vs Alternati',
+            items: [
+              'Consigliato (un lato per volta): fai tutte le 12 ripetizioni con una gamba, riposa 10-15 secondi per riprendere fiato e poi esegui l\'altra gamba.',
+              'Vantaggi: maggiore tensione continua su quadricipite e gluteo, migliore stabilità di passo e tecnica più pulita dalla prima all\'ultima ripetizione.',
+              'Alternati: restano comunque una buona opzione cardio-metabolica, ma spezzano un po\' l\'affaticamento continuo sul singolo arto.'
+            ]
+          },
+          {
+            title: 'Trucchi, Accortezze & Muscoli Coinvolti',
+            items: [
+              'Larghezza bacino: immagina di camminare su due binari paralleli, mai su una fune.',
+              'Spinta decisa: premi con tutta la pianta (tallone + centro piede) del piede davanti contraendo forte gluteo e quadricipite in risalita.',
+              'Muscoli coinvolti: Quadricipiti e Glutei (principali), Femorali e Adduttori (assistenza e stabilità), Core e Presa/Avambracci (tenuta manubri).'
+            ]
+          }
+        ],
+        referenceImages: [
+          {
+            url: '/assets/exercises/affondi_manubri.jpg',
+            label: 'Affondi con Manubri — Partenza, Passo Lungo & Allineamento Ginocchio'
+          }
+        ],
+        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/5Jjr2CCrVZA',
+        videoTitle: 'Affondi con Manubri — Tecnica & Equilibrio',
         illustrationKey: 'lunges'
       },
       {
         id: 'g3_ex6',
         name: 'Squat Sumo con Manubrio',
         category: 'Gambe',
-        targetMuscles: ['Glutei', 'Adduttori (Interno Coscia)', 'Quadricipiti', 'Femorali'],
+        targetMuscles: ['Adduttori (Interno Coscia)', 'Glutei', 'Quadricipiti', 'Femorali e Core'],
         prescription: '3x15',
         setsCount: 3,
         defaultReps: 15,
         defaultRestSeconds: 75,
-        gripType: 'Unico manubrio pesante tenuto a due mani per la testa superiore o con presa a coppa ("Goblet/Sumo").',
-        setupDescription: 'Stance molto larga (circa 1.5 volte la larghezza spalle), punte dei piedi ruotate verso l\'esterno a 45°. Manubrio tenuto sospeso tra le gambe.',
+        gripType: 'Manubrio tenuto al petto in verticale con entrambe le mani "a coppa" sotto la testa superiore (palmi verso l\'alto), gomiti chiusi verso il basso.',
+        setupDescription: 'Variante con manubrio al petto: permette di tenere il busto molto più verticale e controllato rispetto al manubrio sospeso tra le gambe. Piedi ben più larghi delle spalle con punte ruotate a 30-45° verso l\'esterno, manubrio incollato al petto, addome contratto e schiena neutra.',
         executionSteps: [
-          'Inizia il movimento aprendo le ginocchia in direzione delle punte dei piedi.',
-          'Scendi spingendo il bacino indietro e verso il basso, mantenendo il torace aperto e fiero.',
-          'Scendi finché il manubrio non sfiora quasi il suolo (o fino a cosce parallele al pavimento).',
-          'Spingi con i talloni e l\'interno coscia contraendo energicamente i glutei quando torni in posizione eretta.'
+          '1. Apertura & Presa a coppa: Piedi ampi oltre la larghezza delle spalle con punte a 30-45° verso l\'esterno. Tieni il manubrio fermo e attaccato al petto con entrambe le mani "a coppa" sotto il disco superiore e gomiti rivolti in basso.',
+          '2. Accosciata controllata (~2 sec): Spingi le ginocchia verso l\'esterno seguendo la linea delle punte e scendi con il bacino dritto "tra le gambe", mantenendo il busto più verticale possibile e la schiena neutra.',
+          '3. Profondità pulita: Scendi almeno fino a cosce parallele al pavimento (o finché la mobilità mantiene talloni a terra e lombare neutra senza arrotondare).',
+          '4. Risalita & Chiusura: Spingi forte su tutto il piede e sui talloni per risalire, stringendo glutei e adduttori in cima senza bloccare bruscamente le ginocchia.'
         ],
-        keyTips: ['Mantieni sempre le ginocchia orientate verso l\'esterno lungo la direzione delle dita dei piedi.', 'La schiena rimane compatta con petto alto.'],
-        commonMistakes: ['Chiudere le ginocchia verso l\'interno nella risalita.', 'Piegare la schiena in avanti anziché flettere le anche e le ginocchia.'],
+        keyTips: [
+          'Tieni il manubrio incollato al petto: se lo lasci allontanare in avanti, ti sbilanci e carichi inutilmente la bassa schiena.',
+          'Posizionare le mani sotto la testa superiore del manubrio ("a coppa", palmi in su) evita che avambracci e polsi si stanchino prima delle gambe.',
+          'Ginocchia sempre spinte verso l\'esterno lungo le punte dei piedi in discesa e in risalita.'
+        ],
+        commonMistakes: [
+          'Arrotondare la bassa schiena in buca ("butt wink"): se inizi a curvare la lombare, fermati un centimetro prima.',
+          'Lasciar cedere le ginocchia verso l\'interno durante la risalita.',
+          'Allontanare il manubrio dal petto piegando il busto in avanti come un inchino.'
+        ],
+        detailedSections: [
+          {
+            title: 'Vantaggi della Presa a Coppa al Petto',
+            items: [
+              'Busto più verticale: tiene il baricentro centrato riducendo lo stress sulla zona lombare rispetto alla presa bassa tra le gambe.',
+              'Presa comoda per polsi e avambracci: reggendo il manubrio sotto la testa superiore a coppa puoi concentrarti al 100% su gambe e glutei.',
+              'Controllo ottimale: discesa fluida (~2 secondi) e spinta decisa dal pavimento.'
+            ]
+          },
+          {
+            title: 'Trucchi & Muscoli che Lavorano',
+            items: [
+              'Muscoli principali: Adduttori (interno coscia molto sollecitato dall\'apertura ampia) e Glutei (massimo lavoro in buca e chiusura).',
+              'Secondari: Quadricipiti (estensione ginocchio), Femorali e Core (tenuta busto verticale e schiena neutra).',
+              'Accortezza chiave: niente "butt wink" in basso e manubrio sempre aderente allo sterno.'
+            ]
+          }
+        ],
+        referenceImages: [
+          {
+            url: '/assets/exercises/squat_sumo.jpg',
+            label: 'Squat Sumo con Manubrio — Presa al Petto, Apertura 30-45° & Busto Dritto'
+          }
+        ],
         videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/9ZuDXYJ6B0c',
         videoTitle: 'Sumo Goblet Squat Tutorial',
         illustrationKey: 'sumo_squat'
@@ -821,21 +1008,53 @@ export const WORKOUT_DAYS: WorkoutDay[] = [
         id: 'g3_ex7',
         name: 'Calf alla Macchina Squat',
         category: 'Polpacci',
-        targetMuscles: ['Gastrocnemio (Gemelli)', 'Soleo'],
+        targetMuscles: ['Gastrocnemio (Capo principale)', 'Soleo (In profondità)', 'Stabili di Caviglia & Piede'],
         prescription: '4x15',
         setsCount: 4,
         defaultReps: 15,
         defaultRestSeconds: 60,
-        gripType: 'Cuscini sulle spalle (alla Calf machine in piedi o alla multipower/squat machine).',
-        setupDescription: 'Avampiedi posizionati sul bordo del gradino/pedana con i talloni liberi nel vuoto. Ginocchia quasi completamente estese (non flesse).',
+        gripType: 'Spalle ben salde sotto le imbottiture e mani sulle maniglie; solo gli avampiedi appoggiati sul bordo del gradino.',
+        setupDescription: 'Posiziona solo gli avampiedi (circa 1/3 anteriore del piede) sul bordo della pedana/rialzo, lasciando arco plantare e talloni completamente liberi nel vuoto a mezz\'aria. Ginocchia quasi completamente distese ma leggermente sbloccate (non iperestese, né piegate a squat), busto dritto con addome e glutei attivi.',
         executionSteps: [
-          'Scendi lentamente con i talloni sotto il livello del gradino per ottenere il massimo allungamento del polpaccio.',
-          'Mantieni l\'allungamento per 1 secondo in basso.',
-          'Spingi con l\'avampiede sollevandoti sulla punta delle dita il più in alto possibile.',
-          'Trattieni la massima contrazione in cima per 1 secondo pieno prima di ridiscendere.'
+          '1. Setup sul bordo: Appoggia solo l\'avampiede sul rialzo con entrambi i talloni completamente sospesi nel vuoto a mezz\'aria. Spalle stabili sotto i cuscini, schiena dritta e ginocchia quasi tese ma sbloccate.',
+          '2. Discesa & Allungamento (~2 sec): Fai scendere lentamente i talloni verso il basso sotto il livello del gradino fino a sentire un allungamento pieno di polpaccio e tendine d\'Achille (senza dolore acuto).',
+          '3. Stop anti-rimbalzo: Fermati 1 istante in basso nel vuoto (zero rimbalzi!) così non usi l\'elasticità del tendine d\'Achille.',
+          '4. Spinta massima in alto: Spingi forte sugli avampiedi salendo più in alto possibile sulle punte e mantieni 1 secondo di contrazione piena in cima prima di ridiscendere.'
         ],
-        keyTips: ['Evita il rimbalzo elastico: la pausa in basso e in alto costringe il muscolo a lavorare senza l\'aiuto del tendine d\'Achille.', 'Spinta centrata tra alluce e secondo dito.'],
-        commonMistakes: ['Rimbalzare velocemente usando il riflesso tendineo anziché la contrazione muscolare.', 'Piegare le ginocchia trasformando il movimento in uno squat.'],
+        keyTips: [
+          'I talloni restano nel vuoto a mezz\'aria per tutta la serie: né in basso né in alto devono appoggiarsi sulla pedana.',
+          'Niente rimbalzi in basso! Una brevissima pausa in allungamento obbliga il gastrocnemio a generare tutta la forza.',
+          'Tieni le ginocchia ferme e il busto stabile: deve muoversi quasi esclusivamente l\'articolazione della caviglia.'
+        ],
+        commonMistakes: [
+          'Mettere i piedi troppo avanti sulla pedana (blocca la discesa dei talloni) o troppo in punta (rischio scivolamento).',
+          'Rimbalzare velocemente su e giù sfruttando il tendine d\'Achille invece del muscolo.',
+          'Piegare le ginocchia o oscillare con spalle e busto per aiutarsi a sollevare il peso.'
+        ],
+        detailedSections: [
+          {
+            title: 'Posizione Piede & Esecuzione Pulita',
+            items: [
+              'Avampiede sul bordo (~1/3 del piede): arco plantare e tallone restano sempre sospesi nel vuoto a mezz\'aria.',
+              'Ginocchia sbloccate (quasi distese): evita sia di iperestenderle a blocco che di piegarle come uno squat.',
+              'Ritmo ideale: ~2 secondi in discesa lenta sotto il gradino -> breve pausa senza rimbalzo -> salita esplosiva e 1 sec di picco sulle punte.'
+            ]
+          },
+          {
+            title: 'Trucchi & Muscoli che Lavorano',
+            items: [
+              'Gastrocnemio: è il muscolo principale che dà volume e forma al polpaccio lavorando a ginocchio quasi esteso.',
+              'Soleo: lavora in profondità sotto il gastrocnemio supportando la spinta completa sulle punte.',
+              'Stabilità: mantieni spalle ferme, addome attivo e caviglie controllate senza dondolare.'
+            ]
+          }
+        ],
+        referenceImages: [
+          {
+            url: '/assets/exercises/calf_squat_machine.jpg',
+            label: 'Calf alla Macchina — Avampiedi sul Bordo & Talloni a Mezz\'aria'
+          }
+        ],
         videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/gwLzBJYoWlI',
         videoTitle: 'Standing Calf Raise Proper Technique',
         illustrationKey: 'calf_machine'

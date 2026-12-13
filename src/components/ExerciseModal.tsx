@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   X,
   Play,
@@ -11,7 +11,9 @@ import {
   Image as ImageIcon,
   ZoomIn,
   Layers,
-  ChevronRight,
+  Maximize2,
+  Minimize2,
+  ArrowLeft,
 } from 'lucide-react';
 import { Exercise } from '../types/workout';
 import { ExerciseIllustration } from './ExerciseIllustration';
@@ -20,6 +22,12 @@ interface ExerciseModalProps {
   exercise: Exercise | null;
   onClose: () => void;
   accentColor?: string;
+}
+
+function extractYoutubeId(url: string): string | null {
+  if (!url) return null;
+  const match = url.match(/(?:embed\/|shorts\/|v=|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
+  return match ? match[1] : null;
 }
 
 export const ExerciseModal: React.FC<ExerciseModalProps> = ({
@@ -31,13 +39,32 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
   const [activeVideoIndex, setActiveVideoIndex] = useState(0);
   const [activeProgressionIdx, setActiveProgressionIdx] = useState(0);
   const [zoomedImage, setZoomedImage] = useState<{ url: string; label?: string } | null>(null);
+  const [isVideoFullscreen, setIsVideoFullscreen] = useState(false);
+  const [thumbErrorMap, setThumbErrorMap] = useState<Record<string, boolean>>({});
+  const fullscreenContainerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setActiveVideoIndex(0);
     setActiveProgressionIdx(0);
     setIsVideoLoading(true);
     setZoomedImage(null);
+    setIsVideoFullscreen(false);
   }, [exercise?.id]);
+
+  // Allow Escape key to exit fullscreen video or zoomed image cleanly
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (isVideoFullscreen) {
+          setIsVideoFullscreen(false);
+        } else if (zoomedImage) {
+          setZoomedImage(null);
+        }
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isVideoFullscreen, zoomedImage]);
 
   if (!exercise) return null;
 
@@ -47,6 +74,35 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
       : [{ title: exercise.videoTitle, url: exercise.videoTutorialUrl }];
 
   const currentVideo = videoList[activeVideoIndex] || videoList[0];
+  const currentVideoId = extractYoutubeId(currentVideo.url);
+  const youtubeWatchUrl = currentVideoId
+    ? `https://www.youtube.com/watch?v=${currentVideoId}`
+    : currentVideo.url.replace('embed/', 'watch?v=');
+  const youtubeThumbUrl = currentVideoId
+    ? `https://i.ytimg.com/vi/${currentVideoId}/hqdefault.jpg`
+    : null;
+
+  const openVideoFullscreen = (idx?: number) => {
+    if (typeof idx === 'number') {
+      setActiveVideoIndex(idx);
+    }
+    setIsVideoLoading(true);
+    setIsVideoFullscreen(true);
+  };
+
+  const exitVideoFullscreen = () => {
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+    setIsVideoFullscreen(false);
+  };
+
+  const triggerNativeFullscreen = () => {
+    const el = fullscreenContainerRef.current;
+    if (el && el.requestFullscreen) {
+      el.requestFullscreen().catch(() => {});
+    }
+  };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md overflow-y-auto animate-fade-in">
@@ -228,22 +284,32 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
             </div>
           )}
 
-          {/* Video Tutorial Section */}
+          {/* Video Tutorial Section — Clicking opens Fullscreen Player */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white">
                 <Video className="w-4 h-4 text-red-500" />
                 <span>Video Tutorial Movimento</span>
               </div>
-              <a
-                href={currentVideo.url.replace('youtube-nocookie.com/embed/', 'youtube.com/watch?v=').replace('embed/', 'watch?v=')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[11px] text-zinc-400 hover:text-red-400 transition"
-              >
-                <span>Apri su YouTube</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => openVideoFullscreen(activeVideoIndex)}
+                  className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-400 hover:text-emerald-300 transition cursor-pointer"
+                >
+                  <Maximize2 className="w-3.5 h-3.5" />
+                  <span>Schermo Intero</span>
+                </button>
+                <a
+                  href={youtubeWatchUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[11px] text-zinc-400 hover:text-red-400 transition"
+                >
+                  <span>Apri su YouTube</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
             </div>
 
             {/* Multiple Videos Switcher if available */}
@@ -253,12 +319,7 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
                   <button
                     key={idx}
                     type="button"
-                    onClick={() => {
-                      if (idx !== activeVideoIndex) {
-                        setIsVideoLoading(true);
-                        setActiveVideoIndex(idx);
-                      }
-                    }}
+                    onClick={() => setActiveVideoIndex(idx)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 border ${
                       activeVideoIndex === idx
                         ? 'bg-red-600 text-white border-red-500 shadow-sm'
@@ -272,23 +333,43 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
               </div>
             )}
 
-            <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-black border border-zinc-800 shadow-lg">
-              {isVideoLoading && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center bg-zinc-950 text-zinc-400 z-10">
-                  <Play className="w-8 h-8 text-red-500 animate-pulse mb-2" />
-                  <span className="text-xs">Caricamento video tutorial...</span>
-                </div>
+            {/* Clickable Video Poster Card -> Opens directly in Fullscreen Player */}
+            <button
+              type="button"
+              onClick={() => openVideoFullscreen(activeVideoIndex)}
+              className="group relative w-full aspect-video rounded-2xl overflow-hidden bg-zinc-950 border border-zinc-800 hover:border-red-500/60 shadow-xl cursor-pointer block text-left"
+              aria-label={`Riproduci a schermo intero: ${currentVideo.title}`}
+            >
+              {youtubeThumbUrl && !thumbErrorMap[currentVideo.url] ? (
+                <img
+                  src={youtubeThumbUrl}
+                  alt={currentVideo.title}
+                  onError={() =>
+                    setThumbErrorMap((prev) => ({ ...prev, [currentVideo.url]: true }))
+                  }
+                  className="w-full h-full object-cover opacity-80 group-hover:opacity-95 group-hover:scale-[1.02] transition duration-300"
+                />
+              ) : (
+                <div className="w-full h-full bg-gradient-to-br from-zinc-900 via-zinc-950 to-black" />
               )}
-              <iframe
-                key={currentVideo.url}
-                src={`${currentVideo.url}?rel=0&modestbranding=1`}
-                title={currentVideo.title}
-                className="w-full h-full"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                onLoad={() => setIsVideoLoading(false)}
-              />
-            </div>
+
+              {/* Dark gradient overlay + Play & Fullscreen prompt */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/25 flex flex-col items-center justify-center p-4 text-center">
+                <div className="w-16 h-16 rounded-full bg-red-600 group-hover:bg-red-500 text-white flex items-center justify-center shadow-2xl shadow-red-950/70 group-hover:scale-110 transition duration-200 border-2 border-white/20">
+                  <Play className="w-7 h-7 fill-white ml-1" />
+                </div>
+                <span className="mt-3 px-3.5 py-1.5 rounded-full bg-black/80 border border-zinc-700 text-xs font-black text-white inline-flex items-center gap-1.5 backdrop-blur-sm">
+                  <Maximize2 className="w-3.5 h-3.5 text-red-400" />
+                  <span>Tocca per aprire a Schermo Intero</span>
+                </span>
+              </div>
+
+              <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] text-zinc-200 pointer-events-none">
+                <span className="font-bold truncate bg-black/60 px-2.5 py-1 rounded-lg backdrop-blur-sm">
+                  {currentVideo.title}
+                </span>
+              </div>
+            </button>
           </div>
 
           {/* Grip (Presa Corretta) Card */}
@@ -411,10 +492,122 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
         </div>
       </div>
 
+      {/* Fullscreen Video Overlay (Plays at 100% viewport with unmistakable Exit controls) */}
+      {isVideoFullscreen && (
+        <div
+          ref={fullscreenContainerRef}
+          className="fixed inset-0 z-[70] bg-black text-white flex flex-col animate-fade-in"
+          onClick={(e) => e.stopPropagation()}
+        >
+          {/* Top Exit & Controls Bar */}
+          <header className="shrink-0 bg-zinc-950/95 border-b border-zinc-800 px-3 sm:px-5 py-3 flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={exitVideoFullscreen}
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-black transition active:scale-95 cursor-pointer shadow-lg"
+            >
+              <ArrowLeft className="w-4 h-4 stroke-[2.5]" />
+              <span>Esci da Schermo Intero</span>
+            </button>
+
+            <div className="flex items-center gap-2 min-w-0">
+              <button
+                type="button"
+                onClick={triggerNativeFullscreen}
+                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-semibold cursor-pointer"
+                title="Espandi a schermo intero browser"
+              >
+                <Maximize2 className="w-3.5 h-3.5" />
+                <span>Espandi</span>
+              </button>
+
+              <a
+                href={youtubeWatchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-semibold"
+              >
+                <span className="hidden xs:inline">YouTube</span>
+                <ExternalLink className="w-3.5 h-3.5 text-red-400" />
+              </a>
+
+              <button
+                type="button"
+                onClick={exitVideoFullscreen}
+                className="p-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 hover:text-white cursor-pointer"
+                aria-label="Chiudi schermo intero"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          </header>
+
+          {/* Optional Multi-Video Switcher inside Fullscreen */}
+          {videoList.length > 1 && (
+            <div className="shrink-0 bg-zinc-950/90 border-b border-zinc-900 px-3 sm:px-5 py-2 flex items-center gap-2 overflow-x-auto">
+              {videoList.map((vid, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => {
+                    if (idx !== activeVideoIndex) {
+                      setIsVideoLoading(true);
+                      setActiveVideoIndex(idx);
+                    }
+                  }}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer flex items-center gap-1.5 border ${
+                    activeVideoIndex === idx
+                      ? 'bg-red-600 text-white border-red-500'
+                      : 'bg-zinc-900 text-zinc-400 hover:text-white border-zinc-800'
+                  }`}
+                >
+                  <Play className="w-3 h-3" />
+                  <span>{vid.title}</span>
+                </button>
+              ))}
+            </div>
+          )}
+
+          {/* Full Viewport Player Area */}
+          <div className="relative flex-1 w-full bg-black flex items-center justify-center overflow-hidden p-1 sm:p-4">
+            {isVideoLoading && (
+              <div className="absolute inset-0 flex flex-col items-center justify-center bg-black text-zinc-300 z-10 pointer-events-none">
+                <Play className="w-10 h-10 text-red-500 animate-pulse mb-2" />
+                <span className="text-xs font-semibold">Caricamento video a schermo intero...</span>
+              </div>
+            )}
+            <iframe
+              key={`fs-${currentVideo.url}`}
+              src={`${currentVideo.url}?autoplay=1&rel=0&modestbranding=1&fs=1`}
+              title={currentVideo.title}
+              className="w-full h-full max-w-5xl rounded-xl border border-zinc-900"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+              allowFullScreen
+              onLoad={() => setIsVideoLoading(false)}
+            />
+          </div>
+
+          {/* Bottom Easy-Thumb Exit Bar */}
+          <footer className="shrink-0 bg-zinc-950/95 border-t border-zinc-800 px-4 py-2.5 flex items-center justify-between gap-3">
+            <span className="text-xs text-zinc-400 font-semibold truncate">
+              {currentVideo.title}
+            </span>
+            <button
+              type="button"
+              onClick={exitVideoFullscreen}
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white text-xs font-bold transition active:scale-95 cursor-pointer shrink-0"
+            >
+              <Minimize2 className="w-3.5 h-3.5 text-red-400" />
+              <span>Riduci / Esci</span>
+            </button>
+          </footer>
+        </div>
+      )}
+
       {/* Fullscreen Image Zoom Lightbox */}
       {zoomedImage && (
         <div
-          className="fixed inset-0 z-[60] bg-black/95 flex flex-col items-center justify-center p-4 animate-fade-in"
+          className="fixed inset-0 z-[70] bg-black/95 flex flex-col items-center justify-center p-4 animate-fade-in"
           onClick={(e) => {
             e.stopPropagation();
             setZoomedImage(null);
