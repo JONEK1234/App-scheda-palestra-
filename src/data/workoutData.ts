@@ -6,32 +6,37 @@ export const WORKOUT_DAYS: WorkoutDay[] = [
     dayName: 'Lunedì',
     dayNumber: 1,
     title: 'Giorno 1: Push, Spalle & Core',
-    subtitle: 'Petto, Deltoidi, Tricipiti, Addome & Cardio',
-    estimatedDuration: '65 - 75 min',
+    subtitle: 'Petto, Deltoidi, Tricipiti, Addome & Camminata Finale',
+    estimatedDuration: '95 - 105 min',
     accentColor: '#ef4444',
     exercises: [
       {
         id: 'g1_ex1',
-        name: 'Riscaldamento: Tapis Roulant (Tapiluran)',
+        name: 'Riscaldamento: Tapis Roulant',
         category: 'Riscaldamento',
         targetMuscles: ['Cardiovascolare', 'Gambe', 'Mobilità generale'],
-        prescription: "10:30 Tapis Roulant",
+        prescription: "5' Tapis Roulant (Pend. 2)",
         isTimeBased: true,
-        timeDurationSeconds: 630, // 10 min 30 sec
+        timeDurationSeconds: 300, // 5 min
         setsCount: 1,
-        defaultReps: '10:30 min',
-        weightNote: '10 min • Pendenza 4 • Vel. 8.5 (Resistenza 7:30, poi rallenta e riparte fino a 10:30)',
+        defaultReps: '5 min',
+        weightNote: '5 min • Pendenza 2 graduale',
         defaultRestSeconds: 60,
-        gripType: 'Nessuna / Appoggio leggero sui corrimano se necessario',
-        setupDescription: '10 minuti con pendenza 4 e velocità 8.5 km/h. Fine resistenza a 7:30 per ora, poi leggero rallentamento e ripartenza fino a 10:30 minuti.',
+        gripType: 'Nessuna / Oscillazione libera delle braccia (appoggio leggero solo se necessario)',
+        setupDescription: '5 minuti di camminata su tapis roulant aumentando la pendenza gradualmente fino al 2% per attivare circolazione, articolazioni e muscolatura prima della scheda.',
         executionSteps: [
-          'Sali sul tapis roulant, imposta Pendenza 4 e Velocità 8.5 km/h per i primi 10 minuti.',
-          'Mantieni la resistenza costante fino al minuto 7:30.',
-          'Al minuto 7:30 rallenta leggermente il passo per rifiatare brevemente.',
-          'Riparti e completa la sessione continuando fino al minuto 10:30.'
+          '1. Parti a passo sciolto con pendenza 0-1% nel primo minuto per sciogliere caviglie e ginocchia.',
+          '2. Aumenta la pendenza gradualmente fino al 2% entro il 2°-3° minuto mantenendo una camminata attiva e fluida.',
+          '3. Completa i 5 minuti con spalle rilassate e braccia che oscillano naturalmente per scaldare anche la parte superiore.'
         ],
-        keyTips: ['Pendenza 4 e velocità 8.5: riscaldamento attivo ed efficace.', 'Gestisci il rallentamento a 7:30 e riparti deciso fino a 10:30.'],
-        commonMistakes: ['Iniziare subito a correre a freddo.', 'Busto inclinato in avanti a guardare lo smartphone.', 'Passo troppo lungo che batte sul tallone.'],
+        keyTips: [
+          '5 minuti con pendenza 2 graduale attivano cuore e muscoli senza stancarti prima dei pesi.',
+          'Postura eretta, sguardo avanti e niente appoggio pesante sui corrimano.'
+        ],
+        commonMistakes: [
+          'Iniziare subito a ritmo troppo alto o correre a freddo.',
+          'Restare aggrappato alle maniglie con le spalle incassate.'
+        ],
         videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/5UMCR8-hQJk',
         videoTitle: 'Tutorial Riscaldamento Tapis Roulant',
         illustrationKey: 'treadmill'
@@ -487,29 +492,34 @@ export const WORKOUT_DAYS: WorkoutDay[] = [
       },
       {
         id: 'g1_ex10',
-        name: 'Defaticamento: Cyclette',
-        category: 'Defaticamento',
-        targetMuscles: ['Cardiovascolare', 'Gambe', 'Recupero attivo'],
-        prescription: "10:30 Cyclette",
+        name: 'Cardio Finale: Camminata in Salita',
+        category: 'Cardio',
+        targetMuscles: ['Cardiovascolare', 'Glutei', 'Femorali', 'Polpacci', 'Dispendio Calorico'],
+        prescription: "40' Camminata (Pend. 12)",
         isTimeBased: true,
-        timeDurationSeconds: 630, // 10 min 30 sec
+        timeDurationSeconds: 2400, // 40 min
         setsCount: 1,
-        defaultReps: '10:30 min',
-        weightNote: '10:30 min • Livello 3 (ultimi minuti Livello 4)',
+        defaultReps: '40 min',
+        weightNote: '40 min • Pendenza 12%',
         defaultRestSeconds: 0,
-        gripType: 'Appoggio leggero sul manubrio con spalle rilassate.',
-        setupDescription: '10:30 minuti: pedalata a Livello 3 e negli ultimi minuti salita a Livello 4 per completare il defaticamento.',
+        gripType: 'Braccia libere con oscillazione naturale (niente mani fisse sui corrimano per non togliere lavoro).',
+        setupDescription: '40 minuti di camminata su tapis roulant con Pendenza 12% a velocità costante e sostenibile (es. 4.5–5.5 km/h) per chiudere l\'allenamento con alto dispendio calorico a basso impatto articolare.',
         executionSteps: [
-          'Pedala a cadenza costante (75-85 RPM) impostando la resistenza su Livello 3.',
-          'Mantieni il ritmo fluido favorendo il recupero muscolare.',
-          'Negli ultimi minuti di pedalata aumenta la resistenza a Livello 4 fino al completamento dei 10:30 minuti.',
-          'Focalizzati sul respiro profondo e rilassato per abbassare il battito cardiaco.'
+          '1. Imposta la Pendenza al 12% e scegli una velocità costante che ti permetta di camminare in modo fluido per tutti i 40 minuti.',
+          '2. Mantieni il busto leggermente proteso in avanti in modo naturale seguendo la salita, senza aggrapparti ai corrimano.',
+          '3. Spingi attivamente con tutta la pianta del piede e il tallone attivando glutei e catena posteriore fino allo scadere dei 40 minuti.'
         ],
-        keyTips: ['Livello 3 nei primi minuti e Livello 4 per chiudere in progressione.', 'Ottimo smaltimento metabolico e recupero gambe.'],
-        commonMistakes: ['Sella troppo bassa che affatica le rotule.', 'Spingere a ritmi massimali vanificando l\'effetto defaticante.'],
-        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/q3mZ45xMYKQ',
-        videoTitle: 'Cool Down Stationary Bike Session',
-        illustrationKey: 'bike'
+        keyTips: [
+          'Camminare al 12% di pendenza brucia tantissimo senza stressare le ginocchia come la corsa.',
+          'Non tenerti appeso ai corrimano davanti o di lato: dimezzi il consumo calorico e perdi postura.'
+        ],
+        commonMistakes: [
+          'Aggrapparsi alle maniglie inclinati all\'indietro per reggere pendenza 12.',
+          'Partire troppo veloce nei primi 5 minuti e non riuscire a tenere il passo fino a 40 minuti.'
+        ],
+        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/5UMCR8-hQJk',
+        videoTitle: 'Camminata in Salita Tapis Roulant — Pendenza 12',
+        illustrationKey: 'treadmill'
       }
     ]
   },
@@ -518,30 +528,37 @@ export const WORKOUT_DAYS: WorkoutDay[] = [
     dayName: 'Mercoledì',
     dayNumber: 3,
     title: 'Giorno 2: Pull, Bicipiti & Core',
-    subtitle: 'Dorso, Bicipiti, Addome & Cardio Finale',
-    estimatedDuration: '65 - 75 min',
+    subtitle: 'Dorso, Bicipiti, Addome & Camminata Finale',
+    estimatedDuration: '95 - 105 min',
     accentColor: '#3b82f6',
     exercises: [
       {
         id: 'g2_ex1',
-        name: 'Riscaldamento: Tappeto',
+        name: 'Riscaldamento: Tapis Roulant',
         category: 'Riscaldamento',
         targetMuscles: ['Cardiovascolare', 'Gambe', 'Mobilità globale'],
-        prescription: "10' Tappeto",
+        prescription: "5' Tapis Roulant (Pend. 2)",
         isTimeBased: true,
-        timeDurationSeconds: 600,
+        timeDurationSeconds: 300, // 5 min
         setsCount: 1,
-        defaultReps: '10 min',
+        defaultReps: '5 min',
+        weightNote: '5 min • Pendenza 2 graduale',
         defaultRestSeconds: 60,
         gripType: 'Nessuna impugnatura / Libera oscillazione braccia',
-        setupDescription: '10 minuti di camminata a passo spedito su tapis roulant con pendenza graduale. Ottimale per preparare la colonna vertebrale e la catena cinetica posteriore alla trazione.',
+        setupDescription: '5 minuti di camminata su tapis roulant portando gradualmente la pendenza fino al 2%. Ottimale per preparare colonna vertebrale, spalle e circolazione alla sessione di tirata.',
         executionSteps: [
-          'Inizia a 5.0 km/h, aumentando fino a 6.0 km/h al 2-3% di pendenza.',
-          'Cammina con portamento fiero, spalle aperte.',
-          'Esegui qualche rotazione delle spalle all\'indietro durante la camminata per scaldare cuffia dei rotatori e scapole.'
+          '1. Parti in piano (pendenza 0-1%) per il primo minuto a passo leggero.',
+          '2. Aumenta gradualmente la pendenza fino al 2% entro il 2°-3° minuto.',
+          '3. Esegui qualche rotazione delle spalle all\'indietro durante la camminata fino al 5° minuto per scaldare scapole e cuffia dei rotatori.'
         ],
-        keyTips: ['Riscalda anche le articolazioni superiori muovendo le braccia.', 'Idratati con piccoli sorsi d\'acqua.'],
-        commonMistakes: ['Correre forte a freddo.', 'Piedi che sbattono pesantemente sul nastro.'],
+        keyTips: [
+          '5 minuti con pendenza 2 graduale preparano corpo e articolazioni senza affaticare.',
+          'Muovi bene le braccia per attivare anche scapole e dorso.'
+        ],
+        commonMistakes: [
+          'Correre forte a freddo.',
+          'Tenersi appesi al monitor chiudendo le spalle in avanti.'
+        ],
         videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/5UMCR8-hQJk',
         videoTitle: 'Tapis Roulant Riscaldamento',
         illustrationKey: 'treadmill'
@@ -871,51 +888,34 @@ export const WORKOUT_DAYS: WorkoutDay[] = [
       },
       {
         id: 'g2_ex9',
-        name: 'Cardio: Ellittica',
+        name: 'Cardio Finale: Camminata in Salita',
         category: 'Cardio',
-        targetMuscles: ['Cardiovascolare', 'Gambe e Glutei', 'Spalle e Braccia'],
-        prescription: "5' Ellittica",
+        targetMuscles: ['Cardiovascolare', 'Glutei', 'Femorali', 'Polpacci', 'Dispendio Calorico'],
+        prescription: "40' Camminata (Pend. 12)",
         isTimeBased: true,
-        timeDurationSeconds: 300,
+        timeDurationSeconds: 2400, // 40 min
         setsCount: 1,
-        defaultReps: '5 min',
-        defaultRestSeconds: 30,
-        gripType: 'Impugnatura salda sui manubri mobili sincronizzata con la pedalata.',
-        setupDescription: 'Pedane ellittiche. Ottimo esercizio cardio a basso impatto articolare dopo il lavoro di schiena e core.',
-        executionSteps: [
-          'Posiziona i piedi al centro delle pedane con il peso distribuito sull\'intera pianta.',
-          'Inizia la pedalata con movimento fluido spingendo e tirando i manubri.',
-          'Mantieni un ritmo costante (120-140 passi al minuto) a intensità aerobica moderata per 5 minuti.'
-        ],
-        keyTips: ['Non staccare i talloni dalle pedane durante il movimento.', 'Usa attivamente le braccia per coinvolgere la parte superiore.'],
-        commonMistakes: ['Appoggiarsi con tutto il peso sui manubri fissi.', 'Pedalare all\'indietro senza controllo.'],
-        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/pEwZzZ042C0',
-        videoTitle: 'Elliptical Trainer Workout Guide',
-        illustrationKey: 'elliptical'
-      },
-      {
-        id: 'g2_ex10',
-        name: 'Cardio: Vogatore (Rowing)',
-        category: 'Cardio',
-        targetMuscles: ['Cardiovascolare', 'Catena Posteriore', 'Dorsali', 'Gambe e Core'],
-        prescription: "5' Vogatore",
-        isTimeBased: true,
-        timeDurationSeconds: 300,
-        setsCount: 1,
-        defaultReps: '5 min',
+        defaultReps: '40 min',
+        weightNote: '40 min • Pendenza 12%',
         defaultRestSeconds: 0,
-        gripType: 'Presa prona salda sull\'impugnatura, polsi rilassati e dritti.',
-        setupDescription: 'Cinghie fermapiedi regolate sul collo del piede. Schiena dritta, resistenza su livello medio (4-6 sul damper del Concept2).',
+        gripType: 'Braccia libere con oscillazione naturale (evita di tenerti appeso ai corrimano).',
+        setupDescription: '40 minuti di camminata su tapis roulant a Pendenza 12% e velocità costante sostenibile (es. 4.5–5.5 km/h) per concludere la giornata di dorso e bicipiti con ottimo consumo calorico.',
         executionSteps: [
-          'Sequenza di spinta ("Drive"): Gambe -> Busto (inclinazione a ore 1) -> Braccia (tira la barra al costato).',
-          'Sequenza di ritorno ("Recovery"): Braccia distese -> Busto in avanti (ore 11) -> Gambe che flettono verso il carrello.',
-          'Mantieni un colpo fluido e potente sulle gambe (il 60% della potenza viene dalle gambe!).'
+          '1. Imposta la Pendenza al 12% e regola una velocità fluida e gestibile per 40 minuti continui.',
+          '2. Cammina con appoggio completo del piede e oscillazione naturale delle braccia, senza reggerti alle maniglie.',
+          '3. Mantieni un respiro regolare fino al termine dei 40 minuti.'
         ],
-        keyTips: ['Pensa: Gambe - Busto - Braccia in spinta; Braccia - Busto - Gambe in ritorno.', 'Ottima chiusura full-body per la giornata dorso/bicipiti.'],
-        commonMistakes: ['Piegare le ginocchia prima che la sbarra abbia superato le ginocchia nel ritorno.', 'Tirare solo con le braccia senza usare le gambe.'],
-        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/H0r_ZGSzN4Y',
-        videoTitle: 'Rowing Machine Technique Guide',
-        illustrationKey: 'rower'
+        keyTips: [
+          'Ottima chiusura aerobica a basso impatto dopo dorso, bicipiti e core.',
+          'Se senti i polpacci stanchi nei primi minuti, regola leggermente la velocità tenendo fissa la Pendenza 12%.'
+        ],
+        commonMistakes: [
+          'Appoggiarsi con tutto il peso alle maniglie annullando lo sforzo della salita.',
+          'Impostare una velocità troppo alta che ti costringe a fermarti prima dei 40 minuti.'
+        ],
+        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/5UMCR8-hQJk',
+        videoTitle: 'Camminata in Salita Tapis Roulant — Pendenza 12',
+        illustrationKey: 'treadmill'
       }
     ]
   },
@@ -924,30 +924,37 @@ export const WORKOUT_DAYS: WorkoutDay[] = [
     dayName: 'Venerdì',
     dayNumber: 5,
     title: 'Giorno 3: Gambe, Glutei & Polpacci',
-    subtitle: 'Quadricipiti, Ischiocrurali, Glutei & Defaticamento',
-    estimatedDuration: '65 - 75 min',
+    subtitle: 'Quadricipiti, Ischiocrurali, Glutei & Camminata Finale',
+    estimatedDuration: '95 - 105 min',
     accentColor: '#10b981',
     exercises: [
       {
         id: 'g3_ex1',
-        name: 'Riscaldamento: Tappeto',
+        name: 'Riscaldamento: Tapis Roulant',
         category: 'Riscaldamento',
         targetMuscles: ['Cardiovascolare', 'Gambe e Glutei', 'Mobilità bacino e caviglie'],
-        prescription: "10' Tappeto",
+        prescription: "5' Tapis Roulant (Pend. 2)",
         isTimeBased: true,
-        timeDurationSeconds: 600,
+        timeDurationSeconds: 300, // 5 min
         setsCount: 1,
-        defaultReps: '10 min',
+        defaultReps: '5 min',
+        weightNote: '5 min • Pendenza 2 graduale',
         defaultRestSeconds: 60,
         gripType: 'Nessuna / Braccia libere',
-        setupDescription: '10 minuti di camminata a passo spedito con pendenza progressiva (3-6%) per irrorare le grandi masse muscolari delle gambe (quadricipiti, femorali e polpacci).',
+        setupDescription: '5 minuti di camminata su tapis roulant portando gradualmente la pendenza fino al 2% per irrorare quadricipiti, femorali, glutei e polpacci senza affaticarli prima dei pesi.',
         executionSteps: [
-          'Inizia a pendenza 1% e velocità 5 km/h.',
-          'Dal 3° minuto aumenta la pendenza al 4-5% per stimolare glutei e polpacci.',
-          'Esegui passi decisi con appoggio sicuro della pianta del piede.'
+          '1. Inizia in piano (pendenza 0-1%) nel primo minuto a passo scioglievole.',
+          '2. Sali gradualmente fino al 2% di pendenza entro il 2°-3° minuto.',
+          '3. Completa i 5 minuti con passi decisi e appoggio pieno della pianta del piede.'
         ],
-        keyTips: ['Camminare in salita attiva glutei e ischiocrurali senza impatto traumatico sulle ginocchia.', 'Prepara la mente all\'allenamento gambe.'],
-        commonMistakes: ['Tenersi saldamente al monitor alterando la postura.', 'Pendenza troppo elevata con passo ciondolante.'],
+        keyTips: [
+          '5 minuti con pendenza 2 graduale preparano ginocchia, caviglie e anche prima di Leg Press e Affondi.',
+          'Non stancarti nel riscaldamento: conserva energia per i carichi sulle gambe.'
+        ],
+        commonMistakes: [
+          'Tenersi saldamente al monitor alterando la postura.',
+          'Fare un riscaldamento troppo lungo o intenso prima dell\'allenamento gambe.'
+        ],
         videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/5UMCR8-hQJk',
         videoTitle: 'Leg Day Warmup Treadmill',
         illustrationKey: 'treadmill'
@@ -1311,27 +1318,34 @@ export const WORKOUT_DAYS: WorkoutDay[] = [
       },
       {
         id: 'g3_ex8',
-        name: 'Defaticamento: Cyclette',
-        category: 'Defaticamento',
-        targetMuscles: ['Cardiovascolare', 'Gambe', 'Recupero e smaltimento metabolico'],
-        prescription: "10' Cyclette",
+        name: 'Cardio Finale: Camminata in Salita',
+        category: 'Cardio',
+        targetMuscles: ['Cardiovascolare', 'Glutei', 'Femorali', 'Polpacci', 'Dispendio Calorico'],
+        prescription: "40' Camminata (Pend. 12)",
         isTimeBased: true,
-        timeDurationSeconds: 600,
+        timeDurationSeconds: 2400, // 40 min
         setsCount: 1,
-        defaultReps: '10 min',
+        defaultReps: '40 min',
+        weightNote: '40 min • Pendenza 12%',
         defaultRestSeconds: 0,
-        gripType: 'Mani rilassate sul manubrio con spalle morbide.',
-        setupDescription: '10 minuti di pedalata fluida per favorire il recupero muscolare dopo gli esercizi delle gambe e facilitare il ritorno venoso.',
+        gripType: 'Braccia libere con oscillazione naturale (niente mani fisse sui corrimano).',
+        setupDescription: '40 minuti di camminata su tapis roulant con Pendenza 12% a velocità costante e gestibile dopo l\'allenamento gambe per massimo dispendio calorico a zero impatto articolare.',
         executionSteps: [
-          'Pedala a resistenza minima con cadenza agile (80-90 giri al minuto).',
-          'Rilassa la muscolatura delle gambe ad ogni pedalata.',
-          'Termina con respirazioni lente e profonde per completare l\'allenamento.'
+          '1. Imposta la Pendenza al 12% scegliendo una velocità sostenibile dopo gli esercizi gambe (es. 4.0–5.0 km/h).',
+          '2. Mantieni passo regolare su tutta la pianta senza appoggiarti ai corrimano.',
+          '3. Completa tutti i 40 minuti mantenendo respiro fluido e postura stabile.'
         ],
-        keyTips: ['Pedalata agile e sciolta: l\'obiettivo è il recupero attivo, non affaticare ulteriormente le gambe.', 'Bevi acqua a piccoli sorsi per reidratarti.'],
-        commonMistakes: ['Pedalare a resistenza dura.', 'Fermarsi all\'improvviso senza fase di raffreddamento.'],
-        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/q3mZ45xMYKQ',
-        videoTitle: 'Leg Day Cool Down Bike Routine',
-        illustrationKey: 'bike'
+        keyTips: [
+          'Dopo la giornata gambe, tieni una velocità comoda lasciando la Pendenza al 12%: così completi i 40 minuti senza sovraccaricare le ginocchia.',
+          'Idratati a piccoli sorsi durante o subito dopo la camminata.'
+        ],
+        commonMistakes: [
+          'Partire a velocità troppo alta con le gambe già stanche da Press e Affondi.',
+          'Appendersi alle maniglie davanti piegando la schiena.'
+        ],
+        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/5UMCR8-hQJk',
+        videoTitle: 'Camminata in Salita Tapis Roulant — Pendenza 12',
+        illustrationKey: 'treadmill'
       }
     ]
   }

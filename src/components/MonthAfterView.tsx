@@ -396,18 +396,18 @@ export const MonthAfterView: React.FC<MonthAfterViewProps> = ({
         let currentSub = '';
         let defaultDiffText = 'Cardio';
 
-        if (ex.id === 'g1_ex1') {
-          baselineText = '10:00 min';
-          baselineSub = 'Pend. 4 • Vel. 8.5';
-          currentText = '10:30 min';
-          currentSub = 'Resist. 7:30 → 10:30';
-          defaultDiffText = '10:30 min';
-        } else if (ex.id === 'g1_ex10') {
-          baselineText = '10:30 min';
-          baselineSub = 'Livello 3';
-          currentText = '10:30 min';
-          currentSub = 'Ultimi min. Livello 4';
-          defaultDiffText = 'Liv. 3-4';
+        if (ex.id === 'g1_ex1' || ex.id === 'g2_ex1' || ex.id === 'g3_ex1') {
+          baselineText = ex.id === 'g1_ex1' ? '10:00 min' : '10 min';
+          baselineSub = ex.id === 'g1_ex1' ? 'Pend. 4 • Vel. 8.5' : 'Tappeto iniziale';
+          currentText = '5 min';
+          currentSub = 'Pendenza 2 graduale';
+          defaultDiffText = '5 min';
+        } else if (ex.id === 'g1_ex10' || ex.id === 'g2_ex9' || ex.id === 'g3_ex8') {
+          baselineText = ex.id === 'g1_ex10' ? '10:30 min' : '10 min';
+          baselineSub = ex.id === 'g1_ex10' ? 'Cyclette Liv. 3-4' : 'Cardio precedente';
+          currentText = '40 min';
+          currentSub = 'Camminata Pendenza 12';
+          defaultDiffText = '40 min';
         } else if (ex.id === 'g2_ex8') {
           baselineText = '30 sec';
           baselineSub = 'Plank';

@@ -73,6 +73,19 @@ function getInitialWorkoutLogs(): WorkoutSessionLogs {
             completed: false,
           };
         } else if (
+          ex.isTimeBased &&
+          (ex.id === 'g1_ex1' ||
+            ex.id === 'g2_ex1' ||
+            ex.id === 'g3_ex1' ||
+            ex.id === 'g1_ex10' ||
+            ex.id === 'g2_ex9' ||
+            ex.id === 'g3_ex8')
+        ) {
+          currentSets[i] = {
+            ...existingSet,
+            reps: String(ex.defaultReps),
+          };
+        } else if (
           ex.defaultWeightKg !== undefined &&
           (existingSet.weight === '' || existingSet.weight === undefined ||
            ((ex.id === 'g1_ex5' || ex.id === 'g1_ex6') && (!existingSet.weight || existingSet.weight === '0')))
