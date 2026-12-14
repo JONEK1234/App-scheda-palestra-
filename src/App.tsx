@@ -40,8 +40,10 @@ import {
   Award,
   Layers,
   TrendingUp,
-  Check
+  Check,
+  Copy
 } from 'lucide-react';
+import { formatWorkoutDayForAI, copyTextToClipboard } from './utils/exportDayForAI';
 
 const STORAGE_KEY = 'ironroutine_user_logs_v1';
 
@@ -482,6 +484,24 @@ export default function App() {
     setIsRestTimerOpen(true);
   };
 
+  // Copy selected day (exercises + descriptions + guides) for AI
+  const [copiedDayId, setCopiedDayId] = useState<DayOfWeekId | null>(null);
+
+  useEffect(() => {
+    setCopiedDayId(null);
+  }, [selectedDayId]);
+
+  const handleCopyDayForAI = async () => {
+    const formattedText = formatWorkoutDayForAI(currentDay, logs, bodyWeight);
+    const ok = await copyTextToClipboard(formattedText);
+    if (ok) {
+      setCopiedDayId(currentDay.id);
+      window.setTimeout(() => {
+        setCopiedDayId((prev) => (prev === currentDay.id ? null : prev));
+      }, 2500);
+    }
+  };
+
   // Reset current day's progress (keeps user saved weights and reps!)
   const handleResetCurrentDay = () => {
     setLogs((prev) => {
@@ -684,25 +704,49 @@ export default function App() {
               />
             </div>
 
-            {/* Workout Quick Summary Pill */}
-            <div className="flex items-center gap-3 bg-zinc-900/90 border border-zinc-800 p-3 rounded-2xl shrink-0">
-              <div className="text-center px-2">
-                <span className="block text-lg font-black text-white">
-                  {currentDay.exercises.length}
-                </span>
-                <span className="text-[10px] text-zinc-400 uppercase font-semibold">
-                  Esercizi
-                </span>
+            {/* Workout Quick Summary + Copy for AI Action */}
+            <div className="flex flex-col sm:items-end gap-2.5 shrink-0">
+              <div className="flex items-center justify-around sm:justify-start gap-3 bg-zinc-900/90 border border-zinc-800 p-3 rounded-2xl">
+                <div className="text-center px-2">
+                  <span className="block text-lg font-black text-white">
+                    {currentDay.exercises.length}
+                  </span>
+                  <span className="text-[10px] text-zinc-400 uppercase font-semibold">
+                    Esercizi
+                  </span>
+                </div>
+                <div className="w-px h-8 bg-zinc-800" />
+                <div className="text-center px-2">
+                  <span className="block text-lg font-black text-emerald-400">
+                    {completedExercisesCount}
+                  </span>
+                  <span className="text-[10px] text-zinc-400 uppercase font-semibold">
+                    Completati
+                  </span>
+                </div>
               </div>
-              <div className="w-px h-8 bg-zinc-800" />
-              <div className="text-center px-2">
-                <span className="block text-lg font-black text-emerald-400">
-                  {completedExercisesCount}
-                </span>
-                <span className="text-[10px] text-zinc-400 uppercase font-semibold">
-                  Completati
-                </span>
-              </div>
+
+              <button
+                type="button"
+                onClick={handleCopyDayForAI}
+                className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition active:scale-[0.98] cursor-pointer ${
+                  copiedDayId === currentDay.id
+                    ? 'bg-emerald-500/20 border-emerald-500/60 text-emerald-300 shadow-lg shadow-emerald-950/30'
+                    : 'bg-zinc-900 hover:bg-zinc-800 border-zinc-700/80 hover:border-zinc-500 text-zinc-100 shadow-md'
+                }`}
+              >
+                {copiedDayId === currentDay.id ? (
+                  <>
+                    <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span>Scheda {currentDay.dayName} copiata!</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-4 h-4 text-red-400 shrink-0" />
+                    <span>Copia {currentDay.dayName} per AI</span>
+                  </>
+                )}
+              </button>
             </div>
           </div>
 
