@@ -40,77 +40,170 @@ export const WORKOUT_DAYS: WorkoutDay[] = [
         id: 'g1_ex2',
         name: 'Chest Press',
         category: 'Petto',
-        targetMuscles: ['Gran Pettorale', 'Deltoide Anteriore', 'Tricipiti'],
+        targetMuscles: ['Gran Pettorale (Bersaglio principale)', 'Tricipiti', 'Deltoidi Anteriori', 'Core (Stabilizzatore)'],
         prescription: '3x10',
         setsCount: 3,
         defaultReps: 10,
         defaultRestSeconds: 90,
-        gripType: 'Presa prona salda con pollici avvolgenti. Impugnatura all\'altezza della parte media/bassa del petto.',
-        setupDescription: 'Regola l\'altezza del sedile in modo che le impugnature orizzontali si trovino a livello della linea dei capezzoli. Schiena, glutei e nuca ben appoggiati allo schienale.',
+        gripType: 'Impugnature all\'altezza media del petto (non verso il collo né troppo in basso), polsi allineati e gomiti raccolti a circa 45° rispetto al busto.',
+        setupDescription: 'Regola il sedile in modo che le impugnature si trovino all\'altezza media del petto. Appoggia bene i piedi a terra, tieni glutei e bassa schiena a contatto con sedile e schienale e porta le scapole leggermente indietro e in basso ("addotte e depresse").',
         executionSteps: [
-          'Adotta l\'assetto: deprimi e adduci le scapole ("spalle lontane dalle orecchie e schiena compatta").',
-          'Afferra le maniglie con i polsi dritti (non iperestesi all\'indietro).',
-          'Spingi in avanti espirando, focalizzandoti sulla spinta con i pettorali senza staccare le spalle dallo schienale.',
-          'Fermati poco prima del blocco articolare completo dei gomiti.',
-          'Controlla la fase eccentrica (discesa di 2-3 secondi) inspirando, sentendo il petto che si apre prima di ripartire.'
+          '1. Regola il sedile & Assetto: Impugnature all\'altezza media del petto. Piedi ben piantati a terra, glutei e bassa schiena a contatto con sedile e schienale, scapole indietro e in basso ("addotte e depresse").',
+          '2. Angolo dei gomiti (~45°): Non spalancare i gomiti a 90° rispetto al busto; tienili leggermente raccolti intorno ai 45°.',
+          '3. Spinta in avanti: Spingi le impugnature in avanti espirando fino a quasi distendere le braccia, senza bloccare bruscamente i gomiti e senza scollare le spalle dallo schienale.',
+          '4. Ritorno controllato (2–3 sec): Riporta indietro il peso accompagnandolo in 2–3 secondi fino a sentire un allungamento controllato sul petto, senza far sbattere il pacco pesi.'
         ],
-        keyTips: ['Mantieni sempre il petto "in fuori" (petto aperto).', 'Non lasciare che i gomiti salgano sopra l\'altezza delle spalle (angolo di circa 45-60° col busto).'],
-        commonMistakes: ['Far scattare le spalle in avanti al massimo della spinta.', 'Polsi piegati che subiscono il peso.', 'Rimbalzo del pacco pesi a fine corsa.'],
-        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/sqOw2Y68ecY',
-        videoTitle: 'Chest Press Machine Form & Tutorial',
+        keyTips: [
+          'Tieni le scapole "incollate" allo schienale: se quando spingi le spalle scappano in avanti e si chiudono, perdi tensione sul petto e carichi la parte anteriore della spalla.',
+          'Ritorno frenato: è nella fase in cui il peso torna verso il petto che il muscolo si allunga sotto carico — non lasciar cadere le leve.',
+          'Angolo gomiti ~45° per proteggere la spalla e massimizzare la spinta dei pettorali.'
+        ],
+        commonMistakes: [
+          'Inarcare la schiena o sollevare il bacino/glutei dallo schienale pur di spingere di più (scarica sulla zona lombare).',
+          'Spalancare i gomiti a 90° all\'altezza delle spalle o far scattare le spalle in avanti in chiusura.',
+          'Lasciar cadere il pacco pesi nella fase di ritorno senza frenare 2–3 secondi.'
+        ],
+        detailedSections: [
+          {
+            title: 'Trucchi & Accortezze per far Lavorare Bene il Petto',
+            items: [
+              'Scapole "incollate" allo schienale: se scappano in avanti, perdi tensione sul petto e sovraccarichi la spalla anteriore.',
+              'Schiena & bacino fermi: non sollevare i glutei e non inarcare la zona lombare per spingere.',
+              'Ritorno frenato (2–3 sec): controlla il peso mentre torna verso il petto per stimolare al massimo il muscolo in allungamento.'
+            ]
+          },
+          {
+            title: 'Quali Muscoli Lavorano',
+            items: [
+              'Pettorali (bersaglio principale): attivi durante tutta la spinta in avanti e nel ritorno controllato.',
+              'Tricipiti e Deltoidi anteriori: lavorano insieme ai pettorali per distendere le braccia e accompagnare la spinta.',
+              'Core: stabilizza e tiene fermo il tronco sullo schienale.'
+            ]
+          }
+        ],
+        referenceImages: [
+          {
+            url: '/assets/exercises/chest_press.jpg',
+            label: 'Chest Press — Partenza in Allungamento & Spinta con Scapole Incollate'
+          }
+        ],
+        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/09UyUSSzEIE',
+        videoTitle: 'Chest Press — Esecuzione Corretta & Scapole',
         illustrationKey: 'chest_press'
       },
       {
         id: 'g1_ex3',
         name: 'Pec Fly (Pectoral Machine)',
         category: 'Petto',
-        targetMuscles: ['Pettorale (fasci sternocostali)', 'Deltoide Anteriore (stabilizzatore)'],
+        targetMuscles: ['Gran Pettorale (fasci sternocostali)', 'Deltoide Anteriore (stabilizzatore)'],
         prescription: '3x12',
         setsCount: 3,
         defaultReps: 12,
         defaultRestSeconds: 75,
-        gripType: 'Presa neutra o appoggio avambracci sui cuscinetti (gomiti all\'altezza della metà del torace).',
-        setupDescription: 'Regola il sedile per avere i gomiti e le mani alla stessa altezza del centro del petto. Piedi piantati a terra per massimizzare la stabilità.',
+        gripType: 'Impugnature all\'altezza del centro del petto (capezzoli), gomiti leggermente flessi/morbidi a 10–15° fissi per tutto il movimento.',
+        setupDescription: 'Regola il sedile in modo che le impugnature stiano al centro del petto (non a livello di spalle o collo). Siediti bene indietro appoggiando glutei, schiena e nuca, piedi piantati saldi a terra e scapole incollate allo schienale con petto alto e fiero.',
         executionSteps: [
-          'Siediti con schiena aderente e scapole addotte.',
-          'Con i gomiti leggermente flessi (e angolo fisso durante tutto il movimento), chiudi le braccia davanti a te.',
-          'Nel punto di massima chiusura, contrai volontariamente il petto per 1 secondo pieno ("squeeze").',
-          'Apri lentamente e con controllo, fermandoti quando senti un buon allungamento del pettorale senza stressare la capsula della spalla.'
+          '1. Sedile & Assetto: Impugnature all\'altezza del centro del petto (capezzoli). Glutei, schiena e nuca aderenti allo schienale, piedi saldi a terra, scapole indietro e in basso e gomiti sbloccati (10–15°, mai rigidi a bastone).',
+          '2. Fase di chiusura (concentrica): Espira e porta le mani verso il centro seguendo un arco ampio (come abbracciare un grosso tronco d\'albero) fino a quasi sfiorare le maniglie davanti allo sterno.',
+          '3. Squeeze di 1 secondo: Fermati 1 secondo in chiusura stringendo attivamente i due lati del petto tra loro.',
+          '4. Fase di apertura (eccentrica): Inspira e riapri lentamente in 2–3 secondi fino a poco oltre la linea del busto dove senti un buon allungamento piacevole, sosta un istante e riparti senza rimbalzi.'
         ],
-        keyTips: ['Immagina di abbracciare una grande botte o un albero.', 'Il movimento parte dal petto, non dalle mani o dalle spalle.'],
-        commonMistakes: ['Piegare ed estendere i gomiti trasformando l\'esercizio in una distensione.', 'Iper-allungare le braccia all\'indietro rischiando traumi alla cuffia dei rotatori.'],
-        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/eGjt4lkGeZ4',
-        videoTitle: 'Pec Fly Machine Esecuzione Perfetta',
+        keyTips: [
+          'Il trucco dei gomiti: quando chiudi non pensare a "portare le mani vicine", immagina di voler avvicinare bicipiti e gomiti tra loro (movimento ad abbraccio circolare).',
+          'Il trucco della "moneta" tra le scapole: tieni stretta una moneta immaginaria tra le scapole contro lo schienale per tutta la serie.',
+          'Segnali che funziona: bruciore al centro/esterno del petto vicino all\'ascella, strizzata centrale, postura invariata fino alla 10ª rep e pump caldo sul petto.'
+        ],
+        commonMistakes: [
+          'Sedile troppo basso: mani all\'altezza di clavicole/collo -> brucia solo il davanti delle spalle e rischi infiammazioni ai tendini.',
+          'Spalle che scappano in avanti curvarendosi a guscio per far toccare le maniglie (disattiva il pettorale).',
+          'Piegare e stendere i gomiti durante la serie (diventa un esercizio di tricipiti) o lasciar sbattere le braccia indietro di rimbalzo.'
+        ],
+        detailedSections: [
+          {
+            title: 'Trucchi Pratici per Attivare al Massimo il Petto',
+            items: [
+              'Pensa ai gomiti, non alle mani: immagina di avvicinare bicipiti e gomiti tra loro al centro del corpo.',
+              'L\'abbraccio all\'albero: movimento circolare ampio, mai una spinta in avanti tipo chest press.',
+              'La "moneta" tra le scapole: tienila stretta contro lo schienale per tutta la serie con 1 sec di pausa in chiusura e sosta breve in apertura.'
+            ]
+          },
+          {
+            title: 'Come Capire se Sta Funzionando Davvero',
+            items: [
+              'Punto del bruciore: fatica concentrata sul petto (centro e vicino all\'ascella in allungamento), non davanti alla spalla o sui bicipiti.',
+              'Strizzata al centro: a mani vicine senti i due lati del petto indurirsi come se si toccassero.',
+              'Postura invariata & Pump: alla fine della serie scapole ancora incollate, petto fuori, gonfio e caldo.'
+            ]
+          }
+        ],
+        referenceImages: [
+          {
+            url: '/assets/exercises/pec_fly.jpg',
+            label: 'Pec Fly (Pectoral Machine) — Apertura Controllata & Chiusura al Centro'
+          }
+        ],
+        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/09UyUSSzEIE',
+        videoTitle: 'Pec Fly (Pectoral Machine) — Esecuzione & Trucchi',
         illustrationKey: 'pec_fly'
       },
       {
         id: 'g1_ex4',
         name: 'Shoulder Press',
         category: 'Spalle',
-        targetMuscles: ['Deltoide Anteriore', 'Deltoide Laterale', 'Tricipiti', 'Trapezio superiore'],
+        targetMuscles: ['Deltoide Anteriore', 'Deltoide Laterale', 'Tricipiti', 'Petto Alto (supporto leggero)'],
         prescription: '3x10',
         setsCount: 3,
         defaultReps: 10,
         defaultRestSeconds: 90,
-        gripType: 'Presa prona o semi-neutra, poco più larga della larghezza spalle. Polsi allineati con gli avambracci.',
-        setupDescription: 'Regola il sedile in modo che le maniglie partano approssimativamente all\'altezza delle orecchie o della parte alta del mento.',
+        gripType: 'Impugnature all\'altezza delle spalle / parte alta del petto o orecchie; preferisci la presa neutra (palmi che si guardano) se hai fastidio alle spalle.',
+        setupDescription: 'Siediti con glutei e schiena aderenti allo schienale, testa appoggiata o naturale, piedi saldi a terra o sulla pedana per fare perno. Gomiti leggermente proiettati in avanti (~30° rispetto al busto) sotto la linea dei polsi, mai spalancati a 90° di lato.',
         executionSteps: [
-          'Addome contratto e schiena aderente allo schienale.',
-          'Spingi verso l\'alto espirando fino a distendere le braccia quasi completamente sopra la testa.',
-          'Non serrare i gomiti violentemente.',
-          'Ritorna lentamente in basso inspirando, arrivando all\'altezza degli occhi/orecchie prima della ripetizione successiva.'
+          '1. Sedile & Gomiti sotto le mani: Maniglie alla partenza ad altezza spalle/orecchie. Gomiti sotto la linea dei polsi e proiettati ~30° in avanti (non a 90°).',
+          '2. Spinta verticale (concentrica): Pianta i piedi a terra, espira e spingi le impugnature verso l\'alto con traiettoria fluida fino a quasi distendere le braccia (gomiti morbidi, niente blocco a scatto).',
+          '3. Discesa frenata (eccentrica 2–3 sec): Inspira e frena la discesa lentamente fino a riportare le mani all\'altezza di spalle/orecchie sfiorando il pacco pesi senza far sbattere le piastre.'
         ],
-        keyTips: ['Mantieni i gomiti leggermente proiettati in avanti rispetto al piano frontale (piano scapolare a 30°).', 'Non inarcare eccessivamente la zona lombare.'],
-        commonMistakes: ['Spingere con la testa in avanti.', 'Inarcare la schiena staccando la zona lombare.', 'Gomiti troppo aperti verso l\'esterno a 90°.'],
-        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/WvLMauqrnK8',
-        videoTitle: 'Shoulder Press Machine Tutorial',
+        keyTips: [
+          'Usa la presa neutra (maniglie verticali, palmi che si guardano) se senti pizzicare le spalle: protegge la cuffia dei rotatori.',
+          'Spingi i piedi contro il pavimento: stabilizza il bacino e impedisce al sedere di scivolare in avanti.',
+          'Spalle sempre basse e lontane dalle orecchie: non "scrollare" i trapezi mentre spingi.'
+        ],
+        commonMistakes: [
+          'Bruciore su trapezi e collo (zona cervicale): stai alzando le spalle verso le orecchie — abbassa il peso e deprimi le scapole.',
+          'Inarcare la bassa schiena spingendo il bacino in avanti come su panca inclinata: contrai gli addominali e premi la schiena allo schienale.',
+          'Dolore articolare acuto dentro la spalla o far sbattere le piastre a fine discesa.'
+        ],
+        detailedSections: [
+          {
+            title: 'Segnali di Successo & Cosa DEVE Bruciare',
+            items: [
+              'Traiettoria dritta e fluida, sedere incollato allo schienale, piastre che non sbattono e collo completamente rilassato.',
+              'DEVE bruciare: Deltoidi (davanti e di lato) e Tricipiti (parte alta della spinta); leggero supporto della parte alta del petto è normale.'
+            ]
+          },
+          {
+            title: 'Campanelli d\'Allarme (Cosa NON deve Bruciare)',
+            items: [
+              'Trapezi e collo: stai "scrollando" le spalle verso le orecchie -> abbassa il carico e tieni le spalle giù.',
+              'Bassa schiena (lombare): ti stai inarcando troppo -> addome contratto e schiena premuta contro lo schienale.',
+              'Articolazione della spalla (fitte): allinea meglio i gomiti in avanti (~30°), passa a presa neutra o riduci il peso.'
+            ]
+          }
+        ],
+        referenceImages: [
+          {
+            url: '/assets/exercises/shoulder_press.jpg',
+            label: 'Shoulder Press alla Macchina — Assetto Schiena, Gomiti & Spinta Verticale'
+          }
+        ],
+        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/S_FFF7w8pVQ',
+        videoTitle: 'Shoulder Press alla Macchina — Tecnica & Sicurezza',
         illustrationKey: 'shoulder_press'
       },
       {
         id: 'g1_ex5',
         name: 'Alzate Laterali + Alzate Frontali',
         category: 'Spalle',
-        targetMuscles: ['Deltoide Laterale (Alzate Laterali)', 'Deltoide Anteriore (Alzate Frontali)'],
+        targetMuscles: ['Deltoide Laterale (Spalla "in larghezza")', 'Deltoide Anteriore (Spalla davanti)'],
         prescription: '12 + 12 (in Superset, 3 serie)',
         isSuperset: true,
         supersetNote: 'Esegui subito 12 Alzate Laterali, poi SENZA pausa 12 Alzate Frontali con manubri. Poi recupera 90".',
@@ -119,120 +212,277 @@ export const WORKOUT_DAYS: WorkoutDay[] = [
         defaultWeightKg: '5',
         weightNote: 'Attuale: 5 kg (un po’ pesanti)',
         defaultRestSeconds: 90,
-        gripType: 'Presa prona o neutra con manubri leggeri/medi. Impugnatura morbida senza stringere convulsamente.',
-        setupDescription: 'In piedi, piedi larghezza spalle, ginocchia morbide, addome compatto. Manubri ai fianchi per le laterali, poi davanti alle cosce per le frontali.',
+        gripType: 'Laterali: manubri paralleli al suolo (mignolo impercettibilmente più alto, mai pollice giù a "versare acqua"); Frontali: presa neutra a martello (consigliata) o prona.',
+        setupDescription: 'In piedi, piedi larghezza spalle, ginocchia leggermente sbloccate, addome attivo e busto fermo come una roccia. Per le Alzate Laterali inclina il busto in avanti di soli 5–10° e lavora sul piano scapolare (20–30° in avanti, non a croce rigida a 180°).',
         executionSteps: [
-          'PARTE A (Alzate Laterali x12): Solleva i manubri verso l\'esterno fino all\'altezza delle spalle, guidando il movimento con i gomiti ("versa l\'acqua da una brocca"). Gomiti leggermente piegati. Discesa controllata.',
-          'IMMEDIATAMENTE DOPO (Alzate Frontali x12): Porta i manubri davanti alle cosce, sollevali dritti in avanti fino all\'altezza del mento o degli occhi senza oscillare con la schiena.',
-          'Discesa lenta di 2 secondi, controllo costante della tensione continua.'
+          'PARTE 1 — ALZATE LATERALI (x12): Gomiti flessi a 10–15°, busto inclinato di 5–10°. Spingi i manubri in fuori lungo il piano scapolare (~20–30° in avanti) fino a braccia parallele al pavimento (altezza spalle, mano mai sopra il gomito). Frena la discesa in 2–3 sec senza toccare le cosce.',
+          'PARTE 2 — ALZATE FRONTALI (x12): Busto dritto e compatto, presa neutra (a martello) o prona davanti alle cosce. Solleva i manubri davanti a te (alternati o simultanei) con gomiti morbidi fino all\'altezza di occhi o spalle.',
+          'Discesa controllata: Accompagna lentamente il peso verso il basso senza farlo crollare sulle cosce e senza inarcare la schiena.'
         ],
-        keyTips: ['Non usare carichi eccessivi che ti costringano a darti slancio con il bacino.', 'Tieni le spalle basse e lontane dal collo (non contrarre il trapezio).'],
-        commonMistakes: ['Slancio lombare all\'indietro durante la salita.', 'Alzare le braccia ben oltre le spalle stressando l\'articolazione acromion-claveare.'],
-        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/3VcKaXpzqRo',
-        videoTitle: 'Dumbbell Lateral & Front Raises Form',
+        keyTips: [
+          'Piano scapolare (~20–30° avanti) e "spingi verso le pareti laterali", mai oltre i 90° (oltre attiva solo il trapezio).',
+          'Evita di ruotare il pollice verso il basso ("versare acqua"): tieni mano neutra o mignolo appena più alto per salvare i tendini.',
+          'Nelle Frontali la presa neutra (martello) riduce il rischio di impingement e farle alternate aiuta a tenere immobile il busto.'
+        ],
+        commonMistakes: [
+          'Dondolare col busto o darsi slancio con gambe/schiena ("cheating") usando manubri troppo pesanti.',
+          'Alzare le spalle verso le orecchie facendo bruciare trapezio e collo invece dei deltoidi.',
+          'Superare l\'altezza spalle nelle laterali, piegare troppo i gomiti a 90° nelle frontali o inarcare la schiena indietro.'
+        ],
+        detailedSections: [
+          {
+            title: 'PARTE 1: Alzate Laterali (Deltoide Laterale)',
+            items: [
+              'Piano scapolare: spingi in fuori leggermente in avanti (~20–30° rispetto al busto), non a 180° rigidi.',
+              'Altezza & Polsi: fermati ad altezza spalle (gomito >= mano), manubri paralleli al suolo senza ruotare il pollice verso il basso.',
+              'Controllo: niente slanci col busto, discesa frenata in 2–3 secondi senza scrollare i trapezi.'
+            ]
+          },
+          {
+            title: 'PARTE 2: Alzate Frontali (Deltoide Anteriore) & Segnali di Successo',
+            items: [
+              'Presa neutra (martello) consigliata: protegge i tendini anteriori; farle alternate aiuta a tenere il tronco immobile.',
+              'Altezza occhi/spalle con gomiti appena morbidi (non piegati a 90° come un curl) e senza inarcare la schiena.',
+              'Segnali OK: peso modesto ma bruciore intenso su lato e davanti della spalla, busto fermo allo specchio e zero fitte articolari.'
+            ]
+          }
+        ],
+        referenceImages: [
+          {
+            url: '/assets/exercises/alzate_laterali_frontali.jpg',
+            label: 'Alzate Laterali + Alzate Frontali — Piano Scapolare, Controllo & Altezza Spalle'
+          }
+        ],
+        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/5BueWZFY3Co',
+        videoTitle: 'Alzate Laterali & Alzate Frontali — Tutorial',
+        extraVideos: [
+          {
+            title: 'Video 1 • Alzate Laterali',
+            url: 'https://www.youtube-nocookie.com/embed/5BueWZFY3Co'
+          },
+          {
+            title: 'Video 2 • Alzate Frontali',
+            url: 'https://www.youtube-nocookie.com/embed/ZzrQW-_Cr3E'
+          }
+        ],
         illustrationKey: 'lateral_front_raises'
       },
       {
         id: 'g1_ex6',
         name: 'French Press',
         category: 'Tricipiti',
-        targetMuscles: ['Tricipite Brachiale (Capo Lungo e Mediale)'],
+        targetMuscles: ['Tricipite Brachiale (Capo Lungo, Laterale e Mediale)'],
         prescription: '3x10',
         setsCount: 3,
         defaultReps: 10,
         defaultWeightKg: '5',
         weightNote: '5 kg (leggermente pesanti)',
         defaultRestSeconds: 75,
-        gripType: 'Presa prona su bilanciere EZ o neutra con 2 manubri. Mani distanziate a circa 20-25 cm.',
-        setupDescription: 'Sdraiati sulla panca piana, piedi stabili a terra. Porta il carico sopra il petto con braccia inclinate di circa 70-80° indietro verso la testa (non a 90° perpendicolari, per mantenere tensione costante).',
+        gripType: 'Presa neutra con 2 manubri (palmi che si guardano): la più naturale per polsi e gomiti.',
+        setupDescription: 'Sdraiati supino su una panca piana con glutei, schiena e nuca ben appoggiati e i piedi piantati saldi a terra. Porta i manubri in alto con braccia quasi perpendicolari al pavimento in presa neutra (palmi che si guardano).',
         executionSteps: [
-          'Blocca i gomiti nello spazio: i gomiti devono fungere da cerniera fissa.',
-          'Fletti gli avambracci portando il bilanciere/manubri verso la fronte o appena sopra la sommità del capo.',
-          'Senti l\'allungamento profondo del capo lungo del tricipite.',
-          'Estendi le braccia tornando alla posizione iniziale contraendo i tricipiti ed espirando.'
+          '1. Posizione di partenza: Supino su panca piana con piedi saldi a terra; porta i manubri in alto in presa neutra (palmi che si guardano).',
+          '2. Fase di discesa (flessione 2–3 sec): Piega i gomiti in modo controllato portando i manubri ai lati della testa o leggermente verso fronte/tempie, mantenendo le braccia ferme nello spazio e il gomito come cardine.',
+          '3. Fase di spinta (estensione): Spingi i manubri verso l\'alto contraendo i tricipiti fino a riportare le braccia su, lasciando i gomiti leggermente morbidi senza bloccarli a scatto.'
         ],
-        keyTips: ['Gomiti stretti, evita che si allarghino a campana verso l\'esterno.', 'Controllo millimetrico della discesa per proteggere fronte e gomiti.'],
-        commonMistakes: ['Muovere le spalle avanti e indietro trasformando l\'esercizio in un pullover.', 'Gomiti che sbandano verso l\'esterno.'],
-        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/d_KZxkY_0cM',
-        videoTitle: 'French Press EZ Bar Guida Esecuzione',
+        keyTips: [
+          'Usa la presa neutra (palmi che si guardano): riduce lo stress su polsi e gomiti e fa scendere comodi i manubri ai lati della testa.',
+          'Tieni i gomiti puntati in alto e fermi nello spazio: non farli aprire all\'esterno né scappare verso i piedi.',
+          'Frena la discesa in 2–3 secondi per allungare il tricipite sotto carico senza strappi.'
+        ],
+        commonMistakes: [
+          'Muovere le spalle avanti e indietro come un pullover (sposti il lavoro su dorsali e petto anziché isolare il tricipite).',
+          'Sbattere o bloccare bruscamente i gomiti a fine estensione.',
+          'Usare un carico eccessivo perdendo il controllo della discesa o sentendo fitte dentro il gomito.'
+        ],
+        detailedSections: [
+          {
+            title: 'Trucchi & Accortezze Salva-Gomiti',
+            items: [
+              'Presa neutra (palmi verso l\'interno): protegge polsi e gomiti facendo scendere i manubri ai lati della testa.',
+              'Gomiti puntati in alto come perni fissi: niente oscillazioni delle spalle stile pullover.',
+              'Discesa frenata (2–3 sec) ed estensione morbida in cima senza sbattere l\'articolazione.'
+            ]
+          },
+          {
+            title: 'Come Capire se Sta Funzionando',
+            items: [
+              'Senti tendersi e bruciare la parte posteriore del braccio (tricipite) sia in basso che in spinta.',
+              'Il punto del gomito resta fermo nello spazio mentre si muove solo l\'avambraccio.',
+              'Zero fitte pungenti dentro il gomito o nella spalla.'
+            ]
+          }
+        ],
+        referenceImages: [
+          {
+            url: '/assets/exercises/french_press.jpg',
+            label: 'French Press con Manubri su Panca — Presa Neutra & Gomiti Fermi'
+          }
+        ],
+        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/0OmiH4PVxIs',
+        videoTitle: 'French Press con Manubri — Esecuzione Corretta',
         illustrationKey: 'french_press'
       },
       {
         id: 'g1_ex7',
         name: 'Push Down Sbarra Diritta',
         category: 'Tricipiti',
-        targetMuscles: ['Tricipite Brachiale (Capo Laterale e Mediale)'],
+        targetMuscles: ['Tricipite Brachiale (Capo Laterale e Capo Lungo)'],
         prescription: '3x12',
         setsCount: 3,
         defaultReps: 12,
         defaultRestSeconds: 60,
-        gripType: 'Presa prona con palmi verso il basso sulla sbarra diritta, larghezza poco inferiore a quella delle spalle.',
-        setupDescription: 'Cavo alto. Posizionati a mezzo passo dal cavo, busto leggermente inclinato in avanti (10-15°), ginocchia sbloccate, gomiti incollati ai fianchi.',
+        gripType: 'Presa prona (palmi verso il basso) sulla sbarra diritta a circa larghezza spalle; spingi attivamente anche col bordo esterno della mano (lato mignolo).',
+        setupDescription: 'Carrucola alta sulla sbarra diritta. Posizionati a circa un passo dal cavo, piedi larghezza spalle, ginocchia leggermente sbloccate, busto inclinato in avanti di soli 10–15° con schiena dritta e addome compatto. Incolla i gomiti ai fianchi con sbarra all\'altezza del medio petto/sterno (gomiti a ~90°).',
         executionSteps: [
-          'Parti con gli avambracci paralleli al pavimento o appena sopra i 90° (massimo allungamento senza muovere il gomito).',
-          'Spingi la sbarra verso il basso fino a distendere completamente le braccia.',
-          'Schiaccia i tricipiti in contrazione di picco per 1 secondo.',
-          'Risali controllando la sbarra fino a 90° inspirando, senza permettere ai gomiti di staccarsi dai fianchi.'
+          '1. Set-up & Gomiti ai fianchi: Un passo dal cavo, busto inclinato di 10–15°, presa prona larghezza spalle. Blocca i gomiti ai fianchi con la sbarra all\'altezza del medio petto/sterno (gomiti ~90°).',
+          '2. Fase di spinta (concentrica): Espira e spingi la sbarra dritta verso il pavimento estendendo completamente i gomiti fino alle cosce; mantieni 1 secondo in basso strizzando forte i tricipiti.',
+          '3. Fase di risalita (eccentrica 2–3 sec): Inspira e frena lentamente la risalita fino all\'altezza del petto (~90°) senza far salire o staccare i gomiti dai fianchi e senza far sbattere le piastre.'
         ],
-        keyTips: ['I gomiti sono inchiodati ai lati della cassa toracica.', 'Non caricare troppo peso da doverti buttare con il petto sopra la sbarra.'],
-        commonMistakes: ['Gomiti che avanzano e indietreggiano durante ogni ripetizione.', 'Aiutarsi dondolando con la schiena.'],
-        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/2-LAMcpzODU',
-        videoTitle: 'Triceps Straight Bar Pushdown Tutorial',
+        keyTips: [
+          'I gomiti sono perni inchiodati ai fianchi: si muove esclusivamente l\'avambraccio.',
+          'Il trucco del mignolo: spingi attivamente sulla sbarra con il bordo esterno della mano (zona mignolo) per reclutare di più capo laterale e lungo.',
+          'Spalle basse e collo lungo (scapole depresse) per non far intervenire trapezi o dorsali.'
+        ],
+        commonMistakes: [
+          'Dondolare col busto buttandosi sopra la sbarra col petto ("cheating").',
+          'Far salire i gomiti verso il mento in risalita o allargarli verso l\'esterno a "ali di pollo".',
+          'Far crollare o sbattere le piastre perdendo l\'eccentrica di 2–3 secondi.'
+        ],
+        detailedSections: [
+          {
+            title: 'Trucchi del Mestiere per Isolare i Tricipiti',
+            items: [
+              'Gomiti inchiodati ai fianchi: niente movimenti avanti/indietro né aperture laterali ("ali di pollo").',
+              'Il trucco del mignolo: spingi forte col lato esterno della mano per attivare al massimo il capo laterale e lungo.',
+              'Spalle basse e busto immobile: se incassi il collo o dondoli, rubi lavoro ai tricipiti.'
+            ]
+          },
+          {
+            title: 'Come Capire se Sta Funzionando Bene',
+            items: [
+              'Bruciore profondo dietro le braccia soprattutto in estensione completa in basso.',
+              'Di profilo allo specchio il gomito resta esattamente nello stesso punto dall\'inizio alla fine.',
+              'Pump immediato, busto fermo e zero fastidi a gomiti o spalle.'
+            ]
+          }
+        ],
+        referenceImages: [
+          {
+            url: '/assets/exercises/push_down.jpg',
+            label: 'Push Down con Sbarra Diritta — Gomiti Bloccati ai Fianchi & Estensione Completa'
+          }
+        ],
+        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/fSauPZF25xQ',
+        videoTitle: 'Push Down Sbarra Diritta — Tecnica & Trucco del Mignolo',
         illustrationKey: 'pushdown_bar'
       },
       {
         id: 'g1_ex8',
         name: 'Dips su Panca',
         category: 'Tricipiti',
-        targetMuscles: ['Tricipite Brachiale', 'Deltoide Anteriore', 'Pettorale (fasci inferiori)'],
+        targetMuscles: ['Tricipite Brachiale (Principale)', 'Deltoide Anteriore (Supporto)', 'Gran Pettorale (Fasci inferiori)', 'Core'],
         prescription: '3x12',
         setsCount: 3,
         defaultReps: 12,
         defaultWeightKg: 'Corpo libero',
         defaultRestSeconds: 60,
-        gripType: 'Palmi appoggiati sul bordo della panca a lato dei fianchi, dita rivolte in avanti verso i piedi.',
-        setupDescription: 'Siediti sul bordo della panca con le mani vicino ai glutei. Porta il bacino in avanti appena fuori dalla panca mantenendo la schiena vicina al bordo, gambe distese o con ginocchia leggermente flesse.',
+        gripType: 'Palmi sul bordo lungo della panca subito ai lati dei fianchi con dita rivolte in avanti; tutta la spinta parte dai palmi.',
+        setupDescription: 'Siediti sul bordo lungo della panca, mani ai lati dei fianchi con dita in avanti. Distendi le gambe sui talloni (o piega le ginocchia a 90° per alleggerire il carico). Stacca i glutei portando il bacino appena fuori dal bordo con braccia tese, petto aperto e spalle basse.',
         executionSteps: [
-          'Fletti i gomiti all\'indietro scendendo con il bacino in verticale finché le braccia non formano un angolo di circa 90° al gomito.',
-          'Mantieni le spalle basse e lontane dalle orecchie, senza lasciarle insaccare.',
-          'Spingi con forza verso il basso facendo leva sui palmi delle mani per distendere le braccia ed espirando.',
-          'Contrai i tricipiti nel punto più alto per 1 secondo senza bloccare a scatto le articolazioni.'
+          '1. Set-up vicino alla panca: Bacino appena oltre il bordo, braccia tese, petto aperto e spalle basse lontane dalle orecchie; talloni a terra (o ginocchia a 90° se vuoi renderlo più facile).',
+          '2. Discesa controllata fino a 90° (2–3 sec): Inspira e piega i gomiti puntandoli dritti indietro mentre la schiena sfiora la panca; fermati a 90° al gomito (bicipiti quasi paralleli al suolo, NON scendere oltre).',
+          '3. Spinta dai palmi: Espira e spingi forte con i palmi delle mani raddrizzando le braccia grazie ai tricipiti, lasciando i gomiti morbidi in cima senza bloccarli di scatto.'
         ],
         keyTips: [
-          'Tieni la schiena vicinissima al bordo della panca durante tutta la discesa per non stressare le spalle.',
-          'Gomiti paralleli che puntano indietro, non lasciarli aprire verso l\'esterno.',
-          'Per aumentare l\'intensità puoi appoggiare i piedi su un\'altra panca o poggiare un disco sulle cosce.'
+          'Sfiora la panca con la schiena: più ti allontani in avanti dal bordo, più sposti pericolosamente il carico sulle spalle.',
+          'Gomiti puntati dritti indietro in un "corridoio stretto", mai aperti all\'esterno a "ali di pollo".',
+          'Progressione: ginocchia piegate a 90° (più facile) -> gambe tese sui talloni -> piedi rialzati su una seconda panca o disco sulle cosce (più difficile).'
         ],
         commonMistakes: [
-          'Allontanare troppo il bacino dalla panca sovraccaricando la capsula anteriore della spalla.',
-          'Scendere eccessivamente in profondità oltre i 90° forzando l\'articolazione scapolo-omerale.',
-          'Spalle chiuse in avanti verso il collo.'
+          'NON scendere oltre i 90° di gomito: iper-estende la spalla e rischia infiammazioni alla cuffia dei rotatori.',
+          'Allontanarsi col bacino dalla panca o incassare il collo tra le spalle.',
+          'Dondolare o aiutarsi dandosi slancio con gambe e bacino.'
         ],
-        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/0326dy_-CzM',
-        videoTitle: 'Bench Dips Tutorial - Esecuzione Perfetta Dips su Panca',
+        detailedSections: [
+          {
+            title: 'Accortezze Salva-Spalle & Progressioni',
+            items: [
+              'Schiena a millimetri dal bordo: immagina di sfiorare la panca con la maglietta per tutta la serie.',
+              'Stop a 90° esatti: mai scendere fino a terra per non stressare la cuffia dei rotatori.',
+              'Scala difficoltà: ginocchia a 90° (facile) -> gambe tese sui talloni (medio) -> piedi su panca o disco sulle cosce (avanzato).'
+            ]
+          },
+          {
+            title: 'Muscoli Allenati & Segnali di Esecuzione OK',
+            items: [
+              'Target principale: Tricipiti in massimo allungamento e spinta; supporto di deltoide anteriore, pettorale inferiore e core.',
+              'Fatto bene se: bruciano quasi solo i tricipiti, schiena aderente alla panca e zero dolore/pizzicore alle spalle.'
+            ]
+          }
+        ],
+        referenceImages: [
+          {
+            url: '/assets/exercises/dips_panca.jpg',
+            label: 'Dips su Panca — Schiena Vicina al Bordo, Gomiti Indietro & Stop a 90°'
+          }
+        ],
+        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/7WDWtGntRuk',
+        videoTitle: 'Dips su Panca — Tecnica Salva-Spalle',
         illustrationKey: 'bench_dips'
       },
       {
         id: 'g1_ex9',
-        name: 'Crunch alla Torretta',
+        name: 'Crunch su Panca Declinata (Torretta)',
         category: 'Addome',
-        targetMuscles: ['Retto dell\'Addome', 'Obliqui (stabilizzazione)'],
+        targetMuscles: ['Retto dell\'Addome (Target primario)', 'Obliqui (Stabilizzazione)', 'Flessori dell\'anca (Tenuta isometrica)'],
         prescription: '4x15',
         setsCount: 4,
         defaultReps: 15,
         defaultRestSeconds: 60,
-        gripType: 'Presa neutra con la corda al cavo alto. Corde posizionate ai lati della testa/tempie o clavicole.',
-        setupDescription: 'In ginocchio sotto il cavo alto, bacino bloccato e sedere fermo a mezza via (non sederti sui talloni). Corde afferrate saldamente vicino alle orecchie.',
+        gripType: 'Braccia incrociate sul petto oppure dita che sfiorano appena le tempie/orecchie (MAI intrecciare dietro la nuca per non tirare il collo).',
+        setupDescription: 'Panca declinata / torretta addominali regolata su inclinazione moderata (20–30°). Infila le gambe nei rulli: caviglie/piedi bloccati sotto i rulli inferiori e ginocchia piegate sopra i rulli superiori; sdraiati indietro tenendo una pallina immaginaria tra mento e sterno.',
         executionSteps: [
-          'Fletti la colonna vertebrale "arrotolando" il torace verso il bacino (immagina di voler toccare le ginocchia con la fronte).',
-          'Espira tutta l\'aria nei polmoni comprimendo fortemente gli addominali.',
-          'Mantieni il bacino fermo: il movimento deve avvenire a livello della spina dorsale, non dell\'anca.',
-          'Risali srotolando lentamente la schiena senza iperestenderla.'
+          '1. Incastro & Mani: Inclinazione 20–30°, caviglie bloccate sotto i rulli bassi e ginocchia sopra i rulli alti. Mani incrociate sul petto o sfiorando le tempie (mai dietro la nuca).',
+          '2. Salita ad arrotolamento (30°–45°): Espira tutta l\'aria e arrotola la colonna staccando testa, spalle e scapole portando lo sterno verso il bacino (la zona lombare resta a contatto o appena accennata).',
+          '3. Picco & Discesa lenta (2–3 sec): Stringi forte l\'addome per 1 secondo in alto, poi inspira srotolando lentamente verso il basso senza poggiare completamente la testa per mantenere tensione continua.'
         ],
-        keyTips: ['Non tirare con le braccia o con i tricipiti: le braccia servono solo come gancio fisso.', 'Pensa ad accorciare la distanza tra sterno e pube.'],
-        commonMistakes: ['Flettere le anche sedendosi sui talloni invece di arrotolare la spina dorsale.', 'Tirare la corda con le braccia come se fosse un pushdown.'],
-        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/2fOROqkJpCA',
-        videoTitle: 'Kneeling Cable Crunch Tutorial',
+        keyTips: [
+          'Pensa a "chiudere una fisarmonica": avvicina le costole al bacino arrotolando la schiena, non sollevarti rigido come un Sit-up.',
+          'Espira tutta l\'aria mentre sali fino a svuotare la pancia: permette al retto dell\'addome di contrarsi al 100%.',
+          'Mento staccato dal petto (sguardo diagonale verso l\'alto o le ginocchia) e nessuna trazione con le gambe sui rulli.'
+        ],
+        commonMistakes: [
+          'NON fare un Sit-up completo salendo fino alle ginocchia: oltre i 30–45° lavorano solo i flessori dell\'anca (ileopsoas) rischiando mal di schiena lombare.',
+          'Tirare il collo con le mani dietro la nuca causando tensioni cervicali.',
+          'Rimbalzare giù di colpo o tirarsi su agganciandosi di forza con cosce e polpacci ai rulli.'
+        ],
+        detailedSections: [
+          {
+            title: 'Trucchi per Isolare Solo l\'Addome',
+            items: [
+              'Chiudi a fisarmonica (30°–45°): stacca scapole e spalle mantenendo la zona lombare vicina alla panca (niente Sit-up fino alle ginocchia).',
+              'Espira tutta l\'aria in salita per svuotare il diaframma e spremere il retto dell\'addome per 1 secondo in cima.',
+              'Mento staccato dallo sterno ("pallina da tennis") e gambe rilassate sui rulli senza usarle per tirarti su.'
+            ]
+          },
+          {
+            title: 'Come Capire se Sta Funzionando',
+            items: [
+              'Bruciore concentrato sullo stomaco (retto dell\'addome dallo sterno fin sotto l\'ombelico) e addome che trema 1 sec in cima.',
+              'Zero mal di schiena lombare (se tira la lombare, stai salendo troppo stile Sit-up o inarcando la schiena).',
+              'Collo completamente rilassato a fine serie.'
+            ]
+          }
+        ],
+        referenceImages: [
+          {
+            url: '/assets/exercises/crunch_panca_declinata.jpg',
+            label: 'Crunch su Panca Declinata / Torretta — Incastro Rulli & Arrotolamento 30-45°'
+          }
+        ],
+        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/ZsqFuw_FYg8',
+        videoTitle: 'Crunch su Panca Declinata (Torretta) — Tecnica Addome',
         illustrationKey: 'cable_crunch'
       },
       {
