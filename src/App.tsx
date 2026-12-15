@@ -44,6 +44,7 @@ import {
   Copy
 } from 'lucide-react';
 import { formatWorkoutDayForAI, copyTextToClipboard } from './utils/exportDayForAI';
+import { preloadWorkoutDaysMedia } from './utils/mediaPreloader';
 
 const STORAGE_KEY = 'ironroutine_user_logs_v1';
 
@@ -444,6 +445,20 @@ export default function App() {
 
   // Current active workout day data
   const currentDay = workoutDays.find((d) => d.id === selectedDayId) || workoutDays[0];
+
+  // Progressively warm and cache exercise diagrams (active day first, auto-retries on reconnect)
+  useEffect(() => {
+    let cleanup = preloadWorkoutDaysMedia(workoutDays, selectedDayId);
+    const handleOnline = () => {
+      cleanup();
+      cleanup = preloadWorkoutDaysMedia(workoutDays, selectedDayId);
+    };
+    window.addEventListener('online', handleOnline);
+    return () => {
+      cleanup();
+      window.removeEventListener('online', handleOnline);
+    };
+  }, [workoutDays, selectedDayId]);
 
   // Update a specific set for an exercise
   const handleUpdateSetLog = (

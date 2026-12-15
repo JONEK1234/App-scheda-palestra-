@@ -15,6 +15,7 @@ import {
 import { Exercise, StoredSetLog } from '../types/workout';
 import { ExerciseIllustration } from './ExerciseIllustration';
 import { InlineEditable } from './InlineEditable';
+import { preloadExerciseMedia } from '../utils/mediaPreloader';
 
 interface ExerciseCardProps {
   exercise: Exercise;
@@ -47,6 +48,24 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
   const [timeRemaining, setTimeRemaining] = useState<number>(exercise.timeDurationSeconds || 0);
   const [isTimerRunning, setIsTimerRunning] = useState<boolean>(false);
   const [previewImgIdx, setPreviewImgIdx] = useState<number>(0);
+  const [imgRetryTick, setImgRetryTick] = useState<number>(0);
+  const [imgFailed, setImgFailed] = useState<boolean>(false);
+
+  // Reset error state when image index or exercise changes
+  useEffect(() => {
+    setImgFailed(false);
+  }, [previewImgIdx, exercise.id]);
+
+  // Automatically retry failed images if connection drops and recovers in the gym
+  useEffect(() => {
+    if (!imgFailed) return;
+    const handleOnline = () => {
+      setImgFailed(false);
+      setImgRetryTick((t) => t + 1);
+    };
+    window.addEventListener('online', handleOnline);
+    return () => window.removeEventListener('online', handleOnline);
+  }, [imgFailed]);
 
   // Sync timer if duration changes
   useEffect(() => {
@@ -180,6 +199,8 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
 
           <button
             onClick={() => onOpenTutorial(exercise)}
+            onPointerEnter={() => preloadExerciseMedia(exercise)}
+            onTouchStart={() => preloadExerciseMedia(exercise)}
             className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 text-xs font-semibold hover:text-white transition active:scale-95 cursor-pointer"
           >
             <HelpCircle className="w-3.5 h-3.5 text-red-500" />
@@ -218,14 +239,44 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
 
             <div
               onClick={() => onOpenTutorial(exercise)}
+              onPointerEnter={() => preloadExerciseMedia(exercise)}
+              onTouchStart={() => preloadExerciseMedia(exercise)}
               className="cursor-pointer group"
             >
-              <div className="w-full bg-[#f4f4f2] flex items-center justify-center overflow-hidden">
-                <img
-                  src={(exercise.referenceImages[previewImgIdx] || exercise.referenceImages[0]).url}
-                  alt={(exercise.referenceImages[previewImgIdx] || exercise.referenceImages[0]).label || exercise.name}
-                  className="w-full max-h-72 sm:max-h-80 object-contain mx-auto"
-                />
+              <div className="w-full bg-[#f4f4f2] flex items-center justify-center overflow-hidden min-h-[140px]">
+                {imgFailed ? (
+                  <div className="py-8 px-4 flex flex-col items-center justify-center text-center gap-2 bg-zinc-900 w-full">
+                    <span className="text-xs font-semibold text-zinc-300">
+                      Immagine non ancora caricata (connessione debole)
+                    </span>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setImgFailed(false);
+                        setImgRetryTick((t) => t + 1);
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold cursor-pointer"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      <span>Ricarica immagine</span>
+                    </button>
+                  </div>
+                ) : (
+                  <img
+                    key={`${(exercise.referenceImages[previewImgIdx] || exercise.referenceImages[0]).url}-${imgRetryTick}`}
+                    src={
+                      imgRetryTick > 0
+                        ? `${(exercise.referenceImages[previewImgIdx] || exercise.referenceImages[0]).url}?r=${imgRetryTick}`
+                        : (exercise.referenceImages[previewImgIdx] || exercise.referenceImages[0]).url
+                    }
+                    alt={(exercise.referenceImages[previewImgIdx] || exercise.referenceImages[0]).label || exercise.name}
+                    loading={exerciseIndex < 3 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    onError={() => setImgFailed(true)}
+                    className="w-full max-h-72 sm:max-h-80 object-contain mx-auto"
+                  />
+                )}
               </div>
 
               {/* Bottom info strip */}

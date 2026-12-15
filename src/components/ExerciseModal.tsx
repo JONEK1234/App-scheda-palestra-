@@ -14,20 +14,17 @@ import {
   Maximize2,
   Minimize2,
   ArrowLeft,
+  RefreshCw,
+  WifiOff,
 } from 'lucide-react';
 import { Exercise } from '../types/workout';
 import { ExerciseIllustration } from './ExerciseIllustration';
+import { extractYoutubeId, preloadExerciseMedia } from '../utils/mediaPreloader';
 
 interface ExerciseModalProps {
   exercise: Exercise | null;
   onClose: () => void;
   accentColor?: string;
-}
-
-function extractYoutubeId(url: string): string | null {
-  if (!url) return null;
-  const match = url.match(/(?:embed\/|shorts\/|v=|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
-  return match ? match[1] : null;
 }
 
 export const ExerciseModal: React.FC<ExerciseModalProps> = ({
@@ -36,20 +33,64 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
   accentColor = '#ef4444'
 }) => {
   const [isVideoLoading, setIsVideoLoading] = useState(true);
+  const [isSlowVideo, setIsSlowVideo] = useState(false);
+  const [videoReloadKey, setVideoReloadKey] = useState(0);
   const [activeVideoIndex, setActiveVideoIndex] = useState(0);
   const [activeProgressionIdx, setActiveProgressionIdx] = useState(0);
   const [zoomedImage, setZoomedImage] = useState<{ url: string; label?: string } | null>(null);
   const [isVideoFullscreen, setIsVideoFullscreen] = useState(false);
   const [thumbErrorMap, setThumbErrorMap] = useState<Record<string, boolean>>({});
+  const [isOnline, setIsOnline] = useState(
+    typeof navigator !== 'undefined' ? navigator.onLine : true
+  );
   const fullscreenContainerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setActiveVideoIndex(0);
     setActiveProgressionIdx(0);
     setIsVideoLoading(true);
+    setIsSlowVideo(false);
+    setVideoReloadKey(0);
     setZoomedImage(null);
     setIsVideoFullscreen(false);
+    setThumbErrorMap({});
+    if (exercise) {
+      preloadExerciseMedia(exercise);
+    }
   }, [exercise?.id]);
+
+  // Detect slow loading (>5.5s) in the gym so user gets 1-tap reload instead of toggling Wi-Fi/airplane mode
+  useEffect(() => {
+    if (!isVideoFullscreen || !isVideoLoading) {
+      setIsSlowVideo(false);
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setIsSlowVideo(true);
+    }, 5500);
+    return () => window.clearTimeout(timer);
+  }, [isVideoFullscreen, isVideoLoading, videoReloadKey, activeVideoIndex]);
+
+  // Auto-recover video and YouTube thumbnails the instant connection comes back in the gym
+  useEffect(() => {
+    const handleOnline = () => {
+      setIsOnline(true);
+      setThumbErrorMap({});
+      if (isVideoFullscreen && (isVideoLoading || isSlowVideo)) {
+        setIsVideoLoading(true);
+        setIsSlowVideo(false);
+        setVideoReloadKey((k) => k + 1);
+      }
+    };
+    const handleOffline = () => setIsOnline(false);
+
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, [isVideoFullscreen, isVideoLoading, isSlowVideo]);
 
   // Allow Escape key to exit fullscreen video or zoomed image cleanly
   useEffect(() => {
@@ -79,7 +120,7 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
     ? `https://www.youtube.com/watch?v=${currentVideoId}`
     : currentVideo.url.replace('embed/', 'watch?v=');
   const youtubeThumbUrl = currentVideoId
-    ? `https://i.ytimg.com/vi/${currentVideoId}/hqdefault.jpg`
+    ? `https://i.ytimg.com/vi/${currentVideoId}/mqdefault.jpg`
     : null;
 
   const openVideoFullscreen = (idx?: number) => {
@@ -87,7 +128,14 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
       setActiveVideoIndex(idx);
     }
     setIsVideoLoading(true);
+    setIsSlowVideo(false);
     setIsVideoFullscreen(true);
+  };
+
+  const reloadFullscreenVideo = () => {
+    setIsVideoLoading(true);
+    setIsSlowVideo(false);
+    setVideoReloadKey((k) => k + 1);
   };
 
   const exitVideoFullscreen = () => {
@@ -171,6 +219,8 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
                       <img
                         src={img.url}
                         alt={img.label || exercise.name}
+                        decoding="async"
+                        loading="eager"
                         className="w-full h-auto max-h-[520px] object-contain mx-auto"
                       />
                     </div>
@@ -249,6 +299,8 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
                       <img
                         src={currentStep.url}
                         alt={currentStep.stepLabel}
+                        decoding="async"
+                        loading="eager"
                         className="w-full h-auto max-h-[480px] object-contain mx-auto"
                       />
                       <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-black/80 text-white text-[11px] font-bold border border-zinc-700">
@@ -344,6 +396,7 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
                 <img
                   src={youtubeThumbUrl}
                   alt={currentVideo.title}
+                  decoding="async"
                   onError={() =>
                     setThumbErrorMap((prev) => ({ ...prev, [currentVideo.url]: true }))
                   }
@@ -513,6 +566,16 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
             <div className="flex items-center gap-2 min-w-0">
               <button
                 type="button"
+                onClick={reloadFullscreenVideo}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 hover:text-white text-xs font-semibold cursor-pointer active:scale-95 transition"
+                title="Ricarica video se bloccato"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 text-emerald-400 ${isVideoLoading ? 'animate-spin' : ''}`} />
+                <span className="hidden xs:inline">Ricarica</span>
+              </button>
+
+              <button
+                type="button"
                 onClick={triggerNativeFullscreen}
                 className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-semibold cursor-pointer"
                 title="Espandi a schermo intero browser"
@@ -552,6 +615,7 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
                   onClick={() => {
                     if (idx !== activeVideoIndex) {
                       setIsVideoLoading(true);
+                      setIsSlowVideo(false);
                       setActiveVideoIndex(idx);
                     }
                   }}
@@ -571,19 +635,60 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
           {/* Full Viewport Player Area */}
           <div className="relative flex-1 w-full bg-black flex items-center justify-center overflow-hidden p-1 sm:p-4">
             {isVideoLoading && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-black text-zinc-300 z-10 pointer-events-none">
-                <Play className="w-10 h-10 text-red-500 animate-pulse mb-2" />
-                <span className="text-xs font-semibold">Caricamento video a schermo intero...</span>
+              <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/95 text-zinc-300 z-10 p-5 text-center">
+                {!isOnline ? (
+                  <>
+                    <WifiOff className="w-10 h-10 text-amber-400 mb-3" />
+                    <span className="text-sm font-bold text-white mb-1">
+                      Sei offline in questo momento
+                    </span>
+                    <span className="text-xs text-zinc-400 max-w-xs mb-4">
+                      Le immagini degli esercizi restano visibili offline; il video si ricaricherà appena torna il segnale.
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="w-10 h-10 text-red-500 animate-pulse mb-2" />
+                    <span className="text-xs font-semibold">
+                      Caricamento video a schermo intero...
+                    </span>
+                  </>
+                )}
+
+                {(isSlowVideo || !isOnline) && (
+                  <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={reloadFullscreenVideo}
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition active:scale-95 cursor-pointer shadow-lg"
+                    >
+                      <RefreshCw className="w-3.5 h-3.5" />
+                      <span>Ricarica Video</span>
+                    </button>
+                    <a
+                      href={youtubeWatchUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-100 text-xs font-bold"
+                    >
+                      <span>Apri App YouTube</span>
+                      <ExternalLink className="w-3.5 h-3.5 text-red-400" />
+                    </a>
+                  </div>
+                )}
               </div>
             )}
             <iframe
-              key={`fs-${currentVideo.url}`}
-              src={`${currentVideo.url}?autoplay=1&rel=0&modestbranding=1&fs=1`}
+              key={`fs-${currentVideo.url}-${videoReloadKey}`}
+              src={`${currentVideo.url}?autoplay=1&playsinline=1&rel=0&modestbranding=1&fs=1`}
               title={currentVideo.title}
               className="w-full h-full max-w-5xl rounded-xl border border-zinc-900"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
               allowFullScreen
-              onLoad={() => setIsVideoLoading(false)}
+              onLoad={() => {
+                setIsVideoLoading(false);
+                setIsSlowVideo(false);
+              }}
             />
           </div>
 
