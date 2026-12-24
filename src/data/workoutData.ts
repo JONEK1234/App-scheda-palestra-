@@ -570,55 +570,54 @@ export const WORKOUT_DAYS: WorkoutDay[] = [
         targetMuscles: ['Gran Dorsale', 'Grande Rotondo', 'Romboidi', 'Bicipiti'],
         prescription: '10 + 8 (in Superset, 3 serie)',
         isSuperset: true,
-        supersetNote: 'Esegui 10 reps a Presa Larga, poi cambia SUBITO presa a Presa Inversa (supina) per altre 8 reps. Riposa 90" tra le serie.',
+        supersetNote: 'Esegui 10 reps a Presa Larga, poi cambia SUBITO presa a Presa Inversa (supina) senza cambiare assetto del tronco per altre 8 reps. Riposa 90" tra le serie.',
         setsCount: 3,
         defaultReps: '10 + 8',
         defaultWeightKg: '18',
         defaultRestSeconds: 90,
-        gripType: '1) Presa Larga (Prona - palmi in avanti): poco più larga delle spalle (~1,5x). 2) Presa Inversa (Supina - palmi verso di te): larghezza spalle (o un filo più stretta per proteggere i polsi).',
-        setupDescription: 'Il trucco mentale è lo stesso per entrambi: non pensare di tirare la sbarra con le mani, ma usa le mani come semplici ganci e pensa a spingere i gomiti verso il basso (verso le tasche dei pantaloni). Blocca le cosce sotto i cuscinetti e abbassa sempre le spalle lontano dalle orecchie prima di piegare le braccia.',
+        gripType: '1) Presa Larga (Prona): se gli angoli piegati della sbarra sono troppo larghi e forzano il polso, stringi di qualche centimetro verso la parte piana. 2) Presa Inversa (Supina - palmi verso di te): larghezza spalle o un filo più stretta per proteggere i polsi.',
+        setupDescription: 'Il gomito deve scendere verso il basso e leggermente avanti (sul piano della scapola), MAI indietro dietro la schiena. "Verso le tasche" indica le tasche laterali/anteriori dei pantaloni (non il sedere), per non sparare il gomito fuori come un\'ala. Blocca le cosce sotto i cuscinetti e abbassa sempre le spalle lontano dalle orecchie prima di piegare le braccia.',
         executionSteps: [
-          '1. LAT MACHINE PRESA LARGA (Prona - ampiezza a "V"): Mani ~1,5x larghezza spalle. Busto leggermente inclinato indietro (10-15°), petto ben aperto in fuori senza dondolare. Abbassa le spalle e spingi i gomiti verso i fianchi / tasche laterali (leggermente in avanti rispetto al busto), portando la sbarra fino alle clavicole / parte alta del petto.',
-          '2. LAT MACHINE PRESA INVERSA (Supina - spessore dorsale basso + bicipite): Mani alla larghezza delle spalle (palmi verso di te). Busto quasi dritto (inclinazione minima), addome contratto e petto alto. Fai scivolare i gomiti stretti lungo i fianchi puntando dritti verso le tasche davanti/laterali.',
-          'ARRIVO & CONTRAZIONE: Scendi sempre fino alle clavicole / petto alto (non fino allo stomaco, altrimenti i gomiti vanno dietro e il dorsale perde tensione). Spremi bene i dorsali in basso per 1 secondo prima di risalire lentamente in ~2 secondi.'
+          '1. LAT MACHINE PRESA LARGA (Prona - busto inclinato 10-15°): Sul piano della scapola il braccio resta naturalmente un filo davanti alle spalle. Fai scendere i gomiti verso il basso e leggermente avanti (verso le tasche laterali/anteriori), seguendo la linea del busto inclinato fino a portare la sbarra sotto il mento / alle clavicole / petto alto.',
+          '2. LAT MACHINE PRESA INVERSA (Supina - palmi verso di te): Nel superset NON cambiare assetto di tronco: cambia solo la presa (larghezza spalle o un filo più stretta) e stringi i gomiti vicini ai fianchi, guidandoli verso le tasche anteriori/laterali.',
+          'ARRIVO & CONTROLLO: Porta sempre la sbarra alle clavicole / parte alta del petto (mai fino alla pancia). Chiudi bene il gomito verso il basso, spremi il dorsale 1 secondo e accompagna la risalita in ~2 secondi senza farti strappare dal peso.'
         ],
         keyTips: [
-          'Non tirare con i bicipiti: usa le mani come ganci (prova anche il pollice sopra la sbarra / presa falsa) e guida coi gomiti verso il basso.',
-          'Spalle sempre basse: non incassare mai il collo nelle spalle, né quando tiri né quando risali.',
-          'Controlla la risalita (fase negativa): accompagna il peso su per ~2 secondi fino a stendere quasi completamente le braccia senza "staccare" le spalle.'
+          'Test mentale rapido: a fine discesa la sbarra deve trovarsi sotto il mento / clavicole senza pizzicare davanti alla spalla. Se va verso lo stomaco o chiudi il gomito dietro, stai rubando.',
+          'Attenzione agli angoli piegati della sbarra: se accorciano l\'escursione o forzano il polso, stringi leggermente verso la parte piana — il dorsale lavora meglio in allungamento che "aperto a croce".',
+          'Nella presa inversa il bicipite partecipa di più per anatomia (non è un errore): usa le mani come ganci e guida coi gomiti stretti. Prova 2-3 rep leggere pensando solo a gomito che scende lungo la linea del busto inclinato.'
         ],
         commonMistakes: [
-          'Esagerare con l\'apertura nella presa larga accorciando il movimento e stressando le spalle, oppure tenere la presa inversa troppo larga facendo male ai polsi.',
-          'Dondolare col busto per darsi slancio o portare i gomiti indietro dietro la schiena.',
-          'Scendere fino allo stomaco nella presa inversa o lasciare che il peso ti strappi su di colpo.'
+          'Mandare il gomito rigidamente indietro dietro la schiena (perdi tensione sul gran dorsale e rischi di impattare la spalla).',
+          'Tenere le mani troppo larghe sugli angoli esterni della presa larga o nella presa inversa (dolore ai polsi).',
+          'Scendere fino alla pancia/stomaco, dondolare col busto o incassare le spalle verso le orecchie.'
         ],
         detailedSections: [
           {
-            title: '1. Lat Machine Presa Larga (Prona - palmi in avanti)',
+            title: '1. Lat Machine Presa Larga — Perché "tasche sì, indietro no"',
             items: [
-              'Obiettivo: ampiezza alla schiena (effetto a "V", gran dorsale e grande rotondo).',
-              'Larghezza mani: poco più larghe delle spalle (circa 1,5 volte). Non esagerare con l\'apertura.',
-              'Gomiti: verso i fianchi / tasche laterali, leggermente in avanti rispetto al busto (non dietro la schiena).',
-              'Busto: inclinato 10-15° indietro, petto aperto che va incontro alla sbarra senza dondolare.',
-              'Arrivo e Focus: fino alle clavicole / parte alta del petto; prima abbassa le spalle lontano dalle orecchie, poi tira giù i gomiti.'
+              'Piano della scapola (leggermente avanti, non dietro): seduto con busto inclinato 10-15° indietro, il braccio sta naturalmente un filo davanti alla linea delle spalle. Mandare il gomito dietro toglie tensione al dorsale e stressa la spalla.',
+              'Cosa significa davvero "verso le tasche": tasche laterali/anteriori dei pantaloni, NON il sedere. Curva morbida verso il basso coerente con il busto.',
+              'E "lungo i fianchi"? Va bene anche lì, purché non sia un\'estensione rigida all\'indietro.',
+              'Controllo sugli angoli piegati della sbarra: se forzano il polso o accorciano il ROM, stringi di qualche cm verso il piano (meglio allungamento che "aperto a croce").',
+              'Test mentale in serie: sbarra sotto mento/clavicole e zero pizzicore davanti alla spalla = traiettoria giusta.'
             ]
           },
           {
             title: '2. Lat Machine Presa Inversa (Supina - palmi verso di te)',
             items: [
-              'Obiettivo: allungamento e contrazione bassa del dorsale (spessore e profondità parte bassa schiena + bicipite).',
-              'Larghezza mani: esattamente larghezza spalle (o un filo più stretta per non stressare i polsi).',
-              'Gomiti: scivolano stretti lungo i fianchi puntando dritti verso le tasche davanti/laterali.',
-              'Busto e Arrivo: quasi dritto (inclinazione minima), arrivo sempre alle clavicole / petto alto (mai allo stomaco).',
-              'Focus: tieni i gomiti stretti vicini al corpo e spremi i dorsali in basso per 1 secondo prima di risalire lentamente.'
+              'Larghezza mani: NON uguale alla presa larga — meglio larghezza spalle o un filo più stretta per salvare i polsi.',
+              'Cosa cambia nella tirata: il bicipite partecipa di più per anatomia (non è un errore). Mani come ganci e gomiti stretti vicini ai fianchi verso le tasche anteriori/laterali.',
+              'Arrivo e controllo: sempre clavicole / parte alta del petto (mai fino alla pancia), chiudi bene il gomito in basso e controlla la risalita senza strappi.',
+              'Nel superset dopo la presa larga: NON cambiare assetto di tronco — cambia solo la presa e la stretta dei gomiti.'
             ]
           },
           {
             title: 'Le 3 Regole d\'Oro valide per TUTTI E DUE',
             items: [
-              '1. Non tirare con i bicipiti: mani come ganci (eventualmente pollice sopra la sbarra / presa falsa), spingi i gomiti in basso.',
-              '2. Spalle sempre basse: mai incassare il collo né in tirata né in risalita.',
-              '3. Controlla la risalita (~2 sec): non farti trascinare dal peso e non "staccare" le spalle in alto.'
+              '1. Non tirare strappando coi bicipiti: usa le mani come ganci (o pollice sopra la sbarra / presa falsa) e spingi i gomiti in basso.',
+              '2. Spalle sempre basse: mai incassare il collo né quando tiri né quando risali.',
+              '3. Controlla la risalita (~2 sec): accompagna il peso senza darti slancio e senza "staccare" le spalle in alto.'
             ]
           }
         ],
@@ -628,8 +627,16 @@ export const WORKOUT_DAYS: WorkoutDay[] = [
             label: 'Presa Larga — Coinvolgimento Muscolare'
           },
           {
+            url: '/assets/exercises/lat_presa_larga_anatomia.jpg',
+            label: 'Presa Larga (Prona) — Vista Posteriore & Piano della Scapola'
+          },
+          {
             url: '/assets/exercises/lat_guide_2.webp',
             label: 'Presa Inversa — Coinvolgimento Muscolare'
+          },
+          {
+            url: '/assets/exercises/lat_presa_inversa_anatomia.jpg',
+            label: 'Presa Inversa (Supina) — Partenza in Allungamento & Arrivo alle Clavicole'
           }
         ],
         progressionImages: [
@@ -670,31 +677,39 @@ export const WORKOUT_DAYS: WorkoutDay[] = [
         defaultReps: 12,
         defaultWeightKg: '20',
         defaultRestSeconds: 75,
-        gripType: 'Maniglia triangolare stretta (presa neutra, palmi che si guardano), tenuta salda senza stritolarla con i polsi.',
-        setupDescription: 'Piedi sulle pedane con ginocchia leggermente flesse (mai completamente bloccate o tese, per non stressare la bassa schiena). Busto verticale, schiena dritta con le sue curve naturali, addome contratto, petto ben aperto in fuori (inclinazione max 5-10° indietro senza dondolare). Braccia tese, spalle basse e lontane dalle orecchie.',
+        gripType: 'Maniglia triangolare stretta (presa neutra, palmi che si guardano), mani usate come ganci senza stritolarla.',
+        setupDescription: 'Il supporto per le ginocchia + pedane va benissimo: basta che ti dia un appoggio stabile tenendo le gambe con un leggero margine di flessione (mai bloccate rigide). Busto verticale e quasi fermo, schiena neutra, petto aperto e spalle basse lontane dalle orecchie.',
         executionSteps: [
-          '1. PARTENZA (Allungamento): Busto verticale, braccia tese, spalle basse, ginocchia leggermente flesse e piedi saldi sulle pedane.',
-          '2. BRACCIA & GOMITI LUNGO I FIANCHI: Usa le mani come ganci e guida i gomiti indietro e verso il basso (verso le tasche dei pantaloni), scivolando lungo i fianchi quasi sfiorando le costole (niente "ali di pollo").',
-          '3. CONTRAZIONE (Arrivo in basso): Porta la maniglia verso la parte bassa dello sterno / bocca dello stomaco (appena sopra l\'ombelico), con petto alto e aperto e scapole chiuse e addotte per 1 secondo, mantenendo il busto fermo.',
-          '4. RITORNO (Allungamento): Stendi le braccia in avanti lento e controllato lasciando aprire leggermente le scapole per allungare il dorsale, senza incurvare la zona lombare.'
+          '1. PARTENZA (Allungamento): Piedi saldi sulle pedane, ginocchia leggermente flesse, busto verticale, braccia distese e spalle basse.',
+          '2. TIRATA LUNGO I FIANCHI: Guida i gomiti radenti ai fianchi verso le tasche dei pantaloni (niente gomiti sparati fuori come ali).',
+          '3. ARRIVO (Basso sterno / bocca dello stomaco): Porta la maniglia un po\' più in alto dell\'ombelico — zona basso sterno / bocca dello stomaco (non sparata sul petto o sul collo). Apri il petto e chiudi/schiaccia le scapole indietro verso il centro per 1 secondo.',
+          '4. ALLUNGO E RITORNO: Accompagna avanti distendendo le braccia in modo controllato, lasciando aprire appena il dorsale, poi riparti a tirare senza farti strappare dal peso.'
         ],
         keyTips: [
-          'Gomiti verso le tasche e aderenti ai fianchi quasi sfiorando le costole (mai larghi ad "ali di pollo").',
-          'Schiaccia le scapole tra loro (come schiacciare una noce al centro della schiena) tenendo il petto alto e aperto.',
-          'Traiettoria bassa verso la bocca dello stomaco / basso sterno (appena sopra l\'ombelico).'
+          'Attenzione a "allargo bello le spalle": OK aprire il petto e chiudere le scapole indietro/verso il centro; NO sparare i gomiti larghi fuori come ali o alzare le spalle verso le orecchie.',
+          'Check veloce in 3 secondi: 1) Piedi e ginocchia fermi con leggera flessione; 2) Gomiti radenti ai fianchi verso le tasche; 3) Busto quasi fermo, niente dondolo a catapulta.',
+          'Arrivo preciso appena sopra l\'ombelico (zona basso sterno / bocca dello stomaco).'
         ],
         commonMistakes: [
-          'Dondolare avanti e indietro usando la schiena come una catapulta: il busto resta quasi fermo, si muovono braccia e scapole.',
-          'Alzare le spalle verso le orecchie mentre tiri, scaricando il lavoro sul trapezio superiore (collo).',
-          'Tirare la maniglia troppo in alto verso il petto o il collo perdendo il focus sui dorsali.'
+          'Dondolare avanti e indietro usando la schiena come una catapulta: il busto resta quasi fermo.',
+          'Sparare i gomiti larghi fuori come ali o alzare le spalle verso le orecchie (carica il collo e toglie lavoro al dorsale).',
+          'Tirare la maniglia troppo alta verso il petto o il collo oppure farsi strappare avanti nella fase di ritorno.'
         ],
         detailedSections: [
           {
-            title: 'Pulley Basso — Vista Laterale & Esecuzione Corretta',
+            title: 'Check Veloce in 3 Secondi',
             items: [
-              '1. PARTENZA (Allungamento): Busto verticale, braccia tese, spalle basse, ginocchia leggermente flesse, piedi ben saldi sulle pedane.',
-              '2. TRAIETTORIA: Gomiti lungo i fianchi verso le tasche dei pantaloni, maniglia diretta alla bocca dello stomaco.',
-              '3. CONTRAZIONE (Arrivo in basso): Petto alto e aperto, scapole chiuse e addotte (1 sec), busto fermo senza dondolare indietro.'
+              '1. Piedi e ginocchia: fermi sulle pedane/supporto, leggero margine di flessione (non bloccati rigidi).',
+              '2. Gomiti: radenti ai fianchi verso le tasche (non sparati larghi come ali).',
+              '3. Busto: quasi fermo, niente dondolo a catapulta.'
+            ]
+          },
+          {
+            title: 'Conferma Punto per Punto',
+            items: [
+              'Arrivo: un po\' più in alto dell\'ombelico (zona basso sterno / bocca dello stomaco), non su petto alto o collo.',
+              'Allungo e ritorno: distendi controllato lasciando aprire appena il dorsale, poi torna a tirare senza farti strappare.',
+              '"Allargo le spalle" nel modo giusto: apri il petto e schiaccia le scapole indietro/al centro, tenendo giù le spalle lontano dalle orecchie.'
             ]
           }
         ],
@@ -719,28 +734,47 @@ export const WORKOUT_DAYS: WorkoutDay[] = [
         defaultWeightKg: '5',
         weightNote: '5 kg (però aumenta appena te la senti)',
         defaultRestSeconds: 75,
-        gripType: 'Presa neutra salda sul manubrio; ginocchio e mano dello stesso lato sulla panca, altra gamba aperta lateralmente a terra.',
-        setupDescription: 'Metti sulla panca piana il ginocchio e la mano dello stesso lato (es. ginocchio dx e mano dx), mentre l\'altra gamba resta aperta lateralmente con il piede ben piantato a terra (non paralleli stretti sotto la panca) per una base larga e stabile. Glutei e bacino all\'altezza naturale con schiena piatta, neutra e parallela alla panca, contraendo leggermente addome e glutei. Spalla d\'appoggio ferma e non incassata, sguardo verso la panca/basso.',
+        gripType: 'Presa neutra (a martello) salda sul manubrio; ginocchio e mano dello stesso lato sulla panca, piede dell\'altra gamba ben piantato a terra di lato.',
+        setupDescription: 'Ginocchio e mano dello stesso lato sulla panca piana, piede dell\'altra gamba aperto lateralmente e ben piantato a terra. Schiena piatta e neutra, busto stabile. Non è una linea dritta dal pavimento alla spalla: la traiettoria del manubrio vista di lato è una mezza luna stretta (un arco all\'indietro) che segue la gabbia toracica.',
         executionSteps: [
-          '1. Avvio spalla e scapola: All\'inizio della tirata richiama la spalla leggermente indietro e in basso (chiudendo la scapola verso la colonna), tenendola lontana dall\'orecchio.',
-          '2. Gomito verso l\'anca / tasca: Continua guidando il gomito indietro e verso il fianco / tasca posteriore tenendolo vicino al busto, senza spararlo largo verso l\'esterno.',
-          '3. Arrivo del manubrio: Porta il manubrio verso il fianco / bacino (non verso il petto o il collo), mantenendo la scapola chiusa senza ruotare né dondolare il busto.',
-          '4. Ritorno controllato: Riporta giù il manubrio lento e controllato fino a distendere il braccio, lasciando riaprire leggermente la scapola senza far salire la spalla verso l\'orecchio e mantenendo schiena, glutei e bacino fermi.'
+          '1. FASE 1 — PARTENZA (Giù dritto): Braccio perpendicolare alla panca con presa neutra (a martello), spalla rilassata e dorsale in allungamento.',
+          '2. FASE 2 — METÀ CORSA (Arco indietro): Il gomito non si apre fuori e non sale verso il collo; si sposta indietro e un filo verso l\'anca, facendo scorrere il manubrio lungo il fianco.',
+          '3. FASE 3 — CHIUSURA (Arrivo al fianco/bacino): Manubrio vicino al fianco/bacino e gomito oltre la linea del busto, senza chiudere o alzare la spalla verso l\'orecchio e senza ruotare il busto.',
+          '4. RITORNO LENTO: Scendi controllato seguendo lo stesso arco fino a riallungare il braccio, senza dondolare.'
         ],
         keyTips: [
-          'Base larga e stabile: tieni la gamba a terra aperta lateralmente, non allineata stretta sotto la panca.',
-          'Glutei e bacino ad altezza naturale (non alzare i glutei e non sederti indietro), con leggera attivazione di addome e glutei.',
-          'Avvia la tirata portando la spalla indietro e in basso prima di guidare il gomito verso la tasca posteriore.'
+          'Pensa a una "mezza luna stretta" vicino alla panca: scende dritto, curva indietro e risale verso l\'anca/bacino.',
+          'Tieni la gamba a terra aperta di lato per una base solida senza torsioni.',
+          'Gomito sempre vicino al fianco diretto verso l\'anca, spalla bassa lontana dall\'orecchio.'
         ],
         commonMistakes: [
-          'Tenere le gambe/ginocchia troppo chiuse o parallele perdendo equilibrio e dondolando quando tiri.',
-          'Alzare troppo i glutei (rischio di incurvare la lombare) o abbassarli come per sederti perdendo l\'angolazione.',
-          'Far salire la spalla verso l\'orecchio (ruba lavoro col trapezio superiore), ruotare/strappare col busto o allargare il gomito verso il petto.'
+          'Tirare dritto in verticale verso la spalla o il petto invece di disegnare l\'arco verso il fianco/bacino.',
+          'Aprire il gomito verso l\'esterno o alzare la spalla verso l\'orecchio.',
+          'Dondolare o ruotare il busto per strappare il peso in alto.'
+        ],
+        detailedSections: [
+          {
+            title: 'Sequenza ad Arco (da sinistra a destra)',
+            items: [
+              'Fase 1 (Partenza): braccio perpendicolare alla panca, spalla rilassata e dorsale in allungamento.',
+              'Fase 2 (Metà corsa): gomito chiuso (non fuori, non verso il collo) che viaggia indietro e un filo verso l\'anca; il manubrio scorre lungo il fianco.',
+              'Fase 3 (Chiusura): manubrio vicino al fianco/bacino e gomito oltre la linea del busto, senza chiudere né alzare la spalla verso l\'orecchio.',
+              'Forma della traiettoria vista di lato: una mezza luna stretta vicino alla panca (scende dritto, curva indietro, risale verso l\'anca).'
+            ]
+          }
         ],
         referenceImages: [
           {
+            url: '/assets/exercises/rematore_fasi_ita.jpg',
+            label: '1. Partenza (Giù Dritto) & 2. Arrivo (Gomito Indietro verso il Fianco)'
+          },
+          {
+            url: '/assets/exercises/rematore_sequenza_arco.jpg',
+            label: 'Sequenza ad Arco (3 Fasi) — Mezza Luna dalla Partenza all\'Anca'
+          },
+          {
             url: '/assets/exercises/rematore_manubri.jpg',
-            label: 'Rematore con Manubrio su Panca Piana — Setup & Traiettoria'
+            label: 'Rematore su Panca Piana — Schema Completo & Dettagli Tecnici'
           }
         ],
         videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/OUkE9itUMuE',
@@ -758,27 +792,42 @@ export const WORKOUT_DAYS: WorkoutDay[] = [
         defaultWeightKg: '5',
         defaultRestSeconds: 60,
         gripType: 'Braccia lungo i fianchi con presa neutra (palmi all\'interno) o supina (palmi in avanti), polsi dritti e fermi.',
-        setupDescription: 'Piedi alla larghezza delle spalle, ginocchia leggermente sbloccate (non rigide), addome e glutei leggermente contratti per dare stabilità. Busto dritto e fermo, spalle basse e lontane dalle orecchie.',
+        setupDescription: 'Piedi larghezza spalle, ginocchia leggermente sbloccate, addome e glutei attivi, busto dritto e spalle basse. Non devi fare una chiusura "schiacciata in faccia", ma nemmeno fermarti a metà braccio: sfrutta tutto l\'arco utile tenendo il gomito inchiodato al fianco.',
         executionSteps: [
-          '1. Gomiti fermi ai fianchi: Tieni i gomiti fermi e aderenti ai fianchi durante tutta la salita, senza mandarli in avanti né allargarli verso l\'esterno.',
-          '2. Flessione completa fino alla spalla: Fletti gli avambracci chiudendo completamente il gomito e portando il manubrio fin verso l\'altezza della spalla (ruotando il polso in supinazione se parti in presa neutra), contraendo bene il bicipite.',
-          '3. Spalla ferma in chiusura: Anche quando chiudi tutto il gomito verso la spalla, tieni la spalla ferma e bassa senza farla salire verso l\'orecchio per aiutare l\'ultima parte.',
-          '4. Discesa controllata: Riporta giù i manubri in modo lento e controllato fino a distendere quasi del tutto il braccio, senza far rimbalzare il peso né dondolare con la schiena.'
+          '1. IN BASSO (Allungamento): Distendi il braccio quasi del tutto, lasciando solo un micro-margine di sicurezza (non spaccare l\'articolazione di scatto, ma NON fermarti a 90° o a mezzo braccio altrimenti perdi l\'allungamento del bicipite).',
+          '2. SALITA (Gomito fermo al fianco): Il gomito resta inchiodato al fianco (niente pendolo avanti/indietro). Chiudi in modo netto e controllato portando i manubri verso la parte alta del petto/spalle.',
+          '3. IN ALTO (Chiusura pulita): Non spingere il gomito in avanti (scarica sul deltoide anteriore) e non ruotare il manubrio fino a schiacciarlo contro faccia/collo perdendo tensione.',
+          '4. DISCESA CONTROLLATA: Accompagna giù fino a quasi distendere completamente, poi riparti senza rimbalzare né dondolare.'
         ],
         keyTips: [
-          'Chiusura completa del gomito portando il manubrio fino all\'altezza della spalla, tenendo il gomito fermo al fianco.',
-          'Spalla sempre bassa e immobile anche in cima alla chiusura.',
-          'Polsi dritti e allineati con l\'avambraccio per tutta la ripetizione.'
+          'Regola d\'oro per il gomito: inchiodato ai fianchi dall\'inizio alla fine (niente pendolo avanti e indietro).',
+          'Scendi quasi fino a distendere completamente il braccio (micro-margine articolare): è lì che il bicipite si allunga davvero.',
+          'Se in alcune foto il braccio ti sembra più piegato/corto, spesso è solo l\'angolo della camera, un fermo immagine a metà rep o un curl a martello/concentrazione.'
         ],
         commonMistakes: [
-          'Spostare i gomiti in avanti durante la chiusura (la spalla anteriore ruba lavoro al bicipite).',
-          'Alzare la spalla verso l\'orecchio in cima per chiudere il movimento.',
-          'Dondolare col busto usando lo slancio o piegare/spezzare il polso.'
+          'Fermarsi a 90° o a mezzo braccio in discesa perdendo la parte di allungamento.',
+          'Spingere il gomito in avanti in salita (il lavoro passa dal bicipite al deltoide anteriore).',
+          'Ruotare il manubrio fino a schiacciarlo sul collo/faccia o dondolare con la schiena.'
+        ],
+        detailedSections: [
+          {
+            title: 'Quanto Scendere e Quanto Chiudere (senza confondersi)',
+            items: [
+              'In basso (allungamento): quasi del tutto disteso con un micro-margine di sicurezza — mai restare a 90° o mezzo braccio.',
+              'In alto (chiusura): porta i manubri verso parte alta del petto/spalle chiudendo bene il gomito.',
+              'Due errori da evitare in alto: 1) spingere il gomito in avanti (lavora il deltoide anteriore); 2) schiacciare il manubrio verso faccia/collo perdendo tensione.',
+              'Regola d\'oro gomito: inchiodato ai fianchi (può muoversi impercettibilmente ma mai fare da pendolo).'
+            ]
+          }
         ],
         referenceImages: [
           {
             url: '/assets/exercises/curl_manubri.jpg',
-            label: 'Curl con Manubri — Chiusura Completa & Postura'
+            label: 'Curl Manubri in Piedi — Vista Laterale, Gomiti Fermi & Busto Immobile'
+          },
+          {
+            url: '/assets/exercises/curl_manubri_anatomia.jpg',
+            label: 'Curl Manubri — Allungamento Quasi Completo & Chiusura verso le Spalle'
           }
         ],
         videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/EelRU2r8qbM',
@@ -795,23 +844,35 @@ export const WORKOUT_DAYS: WorkoutDay[] = [
         defaultReps: 12,
         defaultWeightKg: '23',
         defaultRestSeconds: 60,
-        gripType: 'Barra corta dritta (o sagomata / corda) agganciata alla carrucola nel punto più basso (cavo basso), polsi forti e neutri/leggermente flessi verso di te.',
-        setupDescription: 'Carrucola nel punto più basso possibile. Posizionati di fronte alla macchina facendo un piccolo passo indietro (circa 30–50 cm) affinché il cavo sia già in leggera tensione inclinato in avanti a braccia distese, senza che le piastre tocchino il pacco pesi. Piedi larghezza spalle, ginocchia sbloccate, addome e glutei compatti.',
+        gripType: 'Barra corta dritta (o sagomata / corda) al cavo basso; polsi dritti e forti (non piegati all\'indietro).',
+        setupDescription: 'Carrucola nel punto più basso, un piccolo passo indietro (30–50 cm) per avere leggera tensione già a braccia distese senza far sbattere le piastre. Attenzione al senso della tirata: NON devi "tirare verso di te" come un rematore (quello lavora la schiena); i gomiti restano incollati ai fianchi e l\'avambraccio ruota verso l\'alto a piccolo arco verso petto alto/spalle.',
         executionSteps: [
-          '1. Gomito bloccato al fianco: Mantieni i gomiti fermi e aderenti ai lati del busto (immaginali avvitati ai fianchi) senza farli avanzare verso la carrucola.',
-          '2. Flessione completa fino alla spalla: Tira la sbarra verso l\'alto piegando completamente il gomito fino a fine corsa, chiudendo del tutto l\'avambraccio contro il bicipite fino all\'altezza della spalla.',
-          '3. Picco di contrazione: In cima alla chiusura strizza volontariamente il bicipite per 1 secondo sfruttando la tensione continua del cavo.',
-          '4. Ritorno controllato (2-3 sec): Ridiscendi frenando il carico lentamente (fase eccentrica), distendendo completamente il braccio prima di ripartire.'
+          '1. PARTENZA: Braccia giù quasi distese con leggera tensione continua sul cavo (le piastre non sbattono). Busto dritto, piedi saldi e addome attivo.',
+          '2. SALITA (Verso l\'alto, NON verso l\'ombelico): Gomiti incollati ai fianchi. Fai ruotare l\'avambraccio verso l\'alto disegnando un piccolo arco verso la parte alta del petto/spalle.',
+          '3. CHIUSURA: Fermati un attimo prima che il cavo perda tensione o che il polso si pieghi all\'indietro; strizza bene il bicipite.',
+          '4. DISCESA LENTA (2-3 sec): Accompagna giù controllato tenendo il busto fermo, fino a quasi distendere le braccia prima di ripartire.'
         ],
         keyTips: [
-          'Trucco del passo indietro (30-50 cm): il cavo leggermente inclinato in avanti mette sotto forte tensione il bicipite già dal primo centimetro.',
-          'Non cedere i polsi all\'indietro sotto il carico della sbarra; tieni le spalle sempre basse (depresse).',
-          'Sfrutta la discesa lenta (2-3 secondi): è lì che stimoli maggiormente crescita e forza.'
+          'Differenza chiave in 2 secondi: se tiri "verso di te" portando indietro i gomiti verso addome/fianco (stile rematore) lavora la schiena. Nel Curl cavo i gomiti restano fermi ai fianchi e ruota solo l\'avambraccio su verso petto/spalle.',
+          'Se ti viene da "tirare verso te" col busto, di solito il carico è un pelo alto o sei troppo vicino/lontano dalla carrucola.',
+          'Polsi saldi (mai spezzati indietro) e discesa frenata di 2-3 secondi per sfruttare la tensione continua.'
         ],
         commonMistakes: [
-          'Stare troppo attaccati alla carrucola lasciando toccare le piastre o perdendo tensione iniziale.',
-          'Far avanzare o staccare i gomiti dai fianchi, o alzare le spalle in cima usando il trapezio.',
-          'Piegare i polsi all\'indietro o lasciare risalire/scendere il cavo senza controllare la fase negativa.'
+          'Tirare la barra verso addome/ombelico portando i gomiti indietro (diventa un rematore per la schiena).',
+          'Spingere i gomiti in avanti verso la carrucola o usare il busto per darsi slancio.',
+          'Stare troppo attaccati alla macchina lasciando sbattere le piastre o perdere tensione in alto piegando il polso indietro.'
+        ],
+        detailedSections: [
+          {
+            title: 'Verso l\'Alto vs "Tiro Verso di Me" (Come Capire Subito)',
+            items: [
+              'Se tiri "verso di te" (tipo rematore): gomiti indietro e peso verso addome/fianco -> lavora la schiena.',
+              'Nel Curl al cavo: gomiti incollati ai fianchi (fermi) e avambraccio che ruota su a piccolo arco verso petto alto/spalle.',
+              '1. Partenza: braccia quasi distese, leggera tensione sul cavo. 2. Salita: verso l\'alto, non ombelico e gomiti non in avanti.',
+              '3. Chiusura: stop prima che il cavo perda tensione o il polso ceda indietro. 4. Discesa: lenta, busto fermo.',
+              'Tip: se ti viene da tirare col busto, abbassa leggermente il peso o regola il passo di distanza dalla carrucola.'
+            ]
+          }
         ],
         referenceImages: [
           {
@@ -830,19 +891,60 @@ export const WORKOUT_DAYS: WorkoutDay[] = [
         targetMuscles: ['Retto dell\'Addome (Superiore e Inferiore)', 'Flessori dell\'anca'],
         prescription: '10 + 12 (in Superset, 3 serie)',
         isSuperset: true,
-        supersetNote: 'Esegui 10 Crunch Classici, poi SUBITO 12 Crunch Inversi a terra. Riposa 60" tra le serie.',
+        supersetNote: 'Esegui 10 Crunch (classici o con salita parziale), poi SUBITO 12 Crunch Inversi a terra. Riposa 60" tra le serie.',
         setsCount: 3,
         defaultReps: '10 + 12',
         defaultRestSeconds: 60,
-        gripType: 'Mani alle tempie (senza tirare il collo) o braccia incrociate al petto per il classico; mani lungo i fianchi per l\'inverso.',
-        setupDescription: 'Tappetino a terra. Per il classico, ginocchia piegate e piedi al suolo. Per l\'inverso, gambe sollevate a tavolino con ginocchia a 90°.',
+        gripType: 'Mani alle tempie/nuca senza tirare il collo (o incrociate sul petto) per il Crunch; braccia distese e palmi a terra ai fianchi per il Crunch Inverso.',
+        setupDescription: 'Tappetino a terra. I due esercizi si compensano perfettamente: il Crunch chiude dall\'alto (costole verso il bacino) e il Crunch Inverso chiude dal basso (bacino verso le costole, staccando poco il sedere), senza bisogno di esagerare col ROM.',
         executionSteps: [
-          'PARTE 1 (Crunch Classico x10): Espira e solleva le scapole dal suolo arricciando la gabbia toracica verso il bacino. Mantieni la zona lombare incollata al pavimento. Scendi sfiorando il tappetino.',
-          'PARTE 2 (Crunch Inverso x12): Braccia ai fianchi a terra. Solleva il bacino di 5-10 cm dal suolo portando le ginocchia verso il petto con la forza dell\'addome inferiore, senza darti slancio con le gambe.',
-          'Scendi lentamente con il bacino sul pavimento prima della ripetizione successiva.'
+          'PARTE 1 — CRUNCH CLASSICO (x10): Nel crunch vero la bassa schiena resta sempre incollata a terra: stacchi solo testa e spalle (15–20 cm) arrotolando il petto verso il bacino ("costole verso l\'ombelico"). Espira salendo, stringi forte in cima per 1 secondo e scendi piano senza crollare col collo.',
+          'OPZIONE SALITA PARZIALE (30–35 cm / ~45°): Se vuoi un po\' di salita in più per sentirlo più completo insieme al crunch inverso, sali fino a mezzo busto MA fermati appena senti che la bassa schiena sta per staccarsi o che dai uno strappo con collo/anche. Mai fare sit-up totale fino alle ginocchia!',
+          'PARTE 2 — CRUNCH INVERSO (x12): Schiena piatta a terra, palmi giù ai fianchi, ginocchia piegate. Espira, stringi l\'addome e porta le ginocchia al petto arrotolando il bacino verso l\'alto (stacca il sedere 5–10 cm). Ritorna giù più lento controllando la discesa senza inarcare la bassa schiena.'
         ],
-        keyTips: ['Non tirare assolutamente la testa con le mani per evitare contratture cervicali.', 'Nel crunch inverso il movimento è un rotolamento del bacino, non un calcio in aria.'],
-        commonMistakes: ['Tirare il collo forzando il mento contro lo sterno.', 'Inarcare la schiena e staccare la zona lombare dal pavimento.'],
+        keyTips: [
+          'Crunch = poco movimento, tanta contrazione (è il contrario di alzarsi fino alle ginocchia come un sit-up).',
+          'Equilibrio perfetto: Crunch chiude dall\'alto (costole -> bacino), Crunch Inverso chiude dal basso (bacino -> costole).',
+          'Espira mentre sali in entrambi gli esercizi, stringi forte un attimo in cima e non tirare mai il collo con le mani.'
+        ],
+        commonMistakes: [
+          'Fare un sit-up completo fino alle ginocchia: oltre il crunch lavorano quasi solo i flessori dell\'anca dando fastidio alla bassa schiena.',
+          'Tirare la testa con le mani forzando la cervicale o crollare giù di colpo col collo.',
+          'Nel crunch inverso: darsi slancio/calci con le gambe o inarcare la zona lombare in discesa.'
+        ],
+        detailedSections: [
+          {
+            title: 'Crunch Classico vs Salita Parziale (NO Sit-Up Totale)',
+            items: [
+              'Crunch vero (massimo isolamento): bassa schiena SEMPRE incollata a terra, stacchi solo testa e spalle (15–20 cm) chiudendo le costole verso l\'ombelico.',
+              'Salita parziale consentita (se non dà fastidio lombare): puoi arrivare a ~30–35 cm (circa 45°), ma fermati PRIMA che la bassa schiena si stacchi o che devi strappare con collo/anche.',
+              'Perché NON salire fino alle ginocchia: quello è un sit-up, dove gli addominali smettono di accorciarsi e lavorano quasi solo i flessori dell\'anca.',
+              'Respiro: butta fuori l\'aria mentre sali, stringi forte un attimo in cima, scendi piano senza crollare.'
+            ]
+          },
+          {
+            title: 'Equilibrio con il Crunch Inverso',
+            items: [
+              'Crunch (classico o parziale): chiude dall\'alto (costole verso il bacino).',
+              'Crunch inverso: chiude dal basso (bacino verso le costole, staccando il sedere 5–10 cm).',
+              'Insieme lavorano tutto il retto dell\'addome in modo completo senza esagerare con l\'escursione della schiena.'
+            ]
+          }
+        ],
+        referenceImages: [
+          {
+            url: '/assets/exercises/crunch_salita_parziale.jpg',
+            label: 'Parte 1 • Crunch con Salita Parziale (circa 45°, NO Sit-Up Totale)'
+          },
+          {
+            url: '/assets/exercises/crunch_gambe_alzate.jpg',
+            label: 'Variante Crunch Corto — Massima Isolazione Addome Alto (Lombare a Terra)'
+          },
+          {
+            url: '/assets/exercises/crunch_inverso.jpg',
+            label: 'Parte 2 • Crunch Inverso — Partenza, Bacino Alto (5–10 cm) & Discesa Lenta'
+          }
+        ],
         videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/Xyd_fa5zoEU',
         videoTitle: 'Standard Crunch & Reverse Crunch Form',
         illustrationKey: 'crunch_superset'
