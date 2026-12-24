@@ -16,6 +16,11 @@ import { Exercise, StoredSetLog } from '../types/workout';
 import { ExerciseIllustration } from './ExerciseIllustration';
 import { InlineEditable } from './InlineEditable';
 import { preloadExerciseMedia } from '../utils/mediaPreloader';
+import {
+  getSavedCardPhotoIdx,
+  saveCardPhotoIdx,
+  saveLastRefIdx,
+} from '../utils/photoState';
 
 interface ExerciseCardProps {
   exercise: Exercise;
@@ -47,9 +52,32 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
   // Local state for countdown on time-based exercises (Tappeto, Plank, Cyclette, Vogatore)
   const [timeRemaining, setTimeRemaining] = useState<number>(exercise.timeDurationSeconds || 0);
   const [isTimerRunning, setIsTimerRunning] = useState<boolean>(false);
-  const [previewImgIdx, setPreviewImgIdx] = useState<number>(0);
+  const [previewImgIdx, setPreviewImgIdx] = useState<number>(() =>
+    getSavedCardPhotoIdx(exercise.id, exercise.referenceImages?.length || 0)
+  );
   const [imgRetryTick, setImgRetryTick] = useState<number>(0);
   const [imgFailed, setImgFailed] = useState<boolean>(false);
+
+  // Restore saved photo tab when exercise changes or syncs from modal
+  useEffect(() => {
+    setPreviewImgIdx(
+      getSavedCardPhotoIdx(exercise.id, exercise.referenceImages?.length || 0)
+    );
+  }, [exercise.id, exercise.referenceImages?.length]);
+
+  useEffect(() => {
+    const handlePhotoSync = (e: Event) => {
+      const detail = (e as CustomEvent<{ exerciseId: string; idx: number }>).detail;
+      if (detail && detail.exerciseId === exercise.id) {
+        const maxLen = exercise.referenceImages?.length || 0;
+        if (maxLen > 0) {
+          setPreviewImgIdx(Math.max(0, Math.min(maxLen - 1, detail.idx)));
+        }
+      }
+    };
+    window.addEventListener('ironroutine-photo-changed', handlePhotoSync);
+    return () => window.removeEventListener('ironroutine-photo-changed', handlePhotoSync);
+  }, [exercise.id, exercise.referenceImages?.length]);
 
   // Reset error state when image index or exercise changes
   useEffect(() => {
@@ -224,6 +252,8 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
                     onClick={(e) => {
                       e.stopPropagation();
                       setPreviewImgIdx(idx);
+                      saveCardPhotoIdx(exercise.id, idx);
+                      saveLastRefIdx(exercise.id, idx);
                     }}
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition whitespace-nowrap cursor-pointer ${
                       previewImgIdx === idx

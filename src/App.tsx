@@ -45,6 +45,7 @@ import {
 } from 'lucide-react';
 import { formatWorkoutDayForAI, copyTextToClipboard } from './utils/exportDayForAI';
 import { preloadWorkoutDaysMedia } from './utils/mediaPreloader';
+import { getSavedZoomedPhoto, clearSavedZoomedPhoto } from './utils/photoState';
 
 const STORAGE_KEY = 'ironroutine_user_logs_v1';
 
@@ -407,6 +408,27 @@ export default function App() {
 
   // Modal for technical guide & tutorial video
   const [activeExerciseModal, setActiveExerciseModal] = useState<Exercise | null>(null);
+
+  // Restore last zoomed photo if the user exited/reloaded the app while it was open
+  useEffect(() => {
+    const savedZoom = getSavedZoomedPhoto();
+    if (!savedZoom) return;
+    for (const day of workoutDays) {
+      const found = day.exercises.find((ex) => ex.id === savedZoom.exerciseId);
+      if (found) {
+        const hasImg =
+          found.referenceImages?.some((i) => i.url === savedZoom.url) ||
+          found.progressionImages?.some((i) => i.url === savedZoom.url);
+        if (hasImg) {
+          setSelectedDayId(day.id);
+          setActiveExerciseModal(found);
+          return;
+        }
+      }
+    }
+    clearSavedZoomedPhoto();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // History & Notes Modal state
   const [isHistoryModalOpen, setIsHistoryModalOpen] = useState(false);

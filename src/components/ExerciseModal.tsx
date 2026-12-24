@@ -20,6 +20,16 @@ import {
 import { Exercise } from '../types/workout';
 import { ExerciseIllustration } from './ExerciseIllustration';
 import { extractYoutubeId, preloadExerciseMedia } from '../utils/mediaPreloader';
+import {
+  getSavedProgressionIdx,
+  saveProgressionIdx,
+  getSavedLastRefIdx,
+  saveLastRefIdx,
+  saveCardPhotoIdx,
+  getSavedZoomedPhoto,
+  saveZoomedPhoto,
+  clearSavedZoomedPhoto,
+} from '../utils/photoState';
 
 interface ExerciseModalProps {
   exercise: Exercise | null;
@@ -37,6 +47,7 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
   const [videoReloadKey, setVideoReloadKey] = useState(0);
   const [activeVideoIndex, setActiveVideoIndex] = useState(0);
   const [activeProgressionIdx, setActiveProgressionIdx] = useState(0);
+  const [lastRefIdx, setLastRefIdx] = useState<number | null>(null);
   const [zoomedImage, setZoomedImage] = useState<{ url: string; label?: string } | null>(null);
   const [isVideoFullscreen, setIsVideoFullscreen] = useState(false);
   const [thumbErrorMap, setThumbErrorMap] = useState<Record<string, boolean>>({});
@@ -44,18 +55,62 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
     typeof navigator !== 'undefined' ? navigator.onLine : true
   );
   const fullscreenContainerRef = useRef<HTMLDivElement | null>(null);
+  const refImageBtnRefs = useRef<Record<number, HTMLButtonElement | null>>({});
 
   useEffect(() => {
     setActiveVideoIndex(0);
-    setActiveProgressionIdx(0);
     setIsVideoLoading(true);
     setIsSlowVideo(false);
     setVideoReloadKey(0);
-    setZoomedImage(null);
     setIsVideoFullscreen(false);
     setThumbErrorMap({});
+
     if (exercise) {
+      const savedProg = getSavedProgressionIdx(
+        exercise.id,
+        exercise.progressionImages?.length || 0
+      );
+      setActiveProgressionIdx(savedProg);
+
+      const savedRef = getSavedLastRefIdx(
+        exercise.id,
+        exercise.referenceImages?.length || 0
+      );
+      setLastRefIdx(savedRef);
+
+      const savedZoom = getSavedZoomedPhoto();
+      if (savedZoom && savedZoom.exerciseId === exercise.id) {
+        const refIdx = exercise.referenceImages?.findIndex((i) => i.url === savedZoom.url) ?? -1;
+        const progIdx = exercise.progressionImages?.findIndex((i) => i.url === savedZoom.url) ?? -1;
+        if (refIdx >= 0 || progIdx >= 0) {
+          setZoomedImage({ url: savedZoom.url, label: savedZoom.label });
+          if (progIdx >= 0) {
+            setActiveProgressionIdx(progIdx);
+          }
+          if (refIdx >= 0) {
+            setLastRefIdx(refIdx);
+          }
+        } else {
+          clearSavedZoomedPhoto();
+          setZoomedImage(null);
+        }
+      } else {
+        setZoomedImage(null);
+        if (savedRef !== null && savedRef > 0) {
+          window.setTimeout(() => {
+            refImageBtnRefs.current[savedRef]?.scrollIntoView({
+              behavior: 'smooth',
+              block: 'center',
+            });
+          }, 120);
+        }
+      }
+
       preloadExerciseMedia(exercise);
+    } else {
+      setActiveProgressionIdx(0);
+      setLastRefIdx(null);
+      setZoomedImage(null);
     }
   }, [exercise?.id]);
 
@@ -99,6 +154,7 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
         if (isVideoFullscreen) {
           setIsVideoFullscreen(false);
         } else if (zoomedImage) {
+          clearSavedZoomedPhoto();
           setZoomedImage(null);
         }
       }
@@ -122,6 +178,33 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
   const youtubeThumbUrl = currentVideoId
     ? `https://i.ytimg.com/vi/${currentVideoId}/mqdefault.jpg`
     : null;
+
+  const openZoomedImage = (img: { url: string; label?: string }) => {
+    setZoomedImage(img);
+    saveZoomedPhoto({ exerciseId: exercise.id, url: img.url, label: img.label });
+  };
+
+  const closeZoomedImage = () => {
+    clearSavedZoomedPhoto();
+    setZoomedImage(null);
+  };
+
+  const handleOpenReferenceZoom = (img: { url: string; label?: string }, idx: number) => {
+    setLastRefIdx(idx);
+    saveLastRefIdx(exercise.id, idx);
+    saveCardPhotoIdx(exercise.id, idx);
+    window.dispatchEvent(
+      new CustomEvent('ironroutine-photo-changed', {
+        detail: { exerciseId: exercise.id, idx },
+      })
+    );
+    openZoomedImage(img);
+  };
+
+  const handleSelectProgressionIdx = (idx: number) => {
+    setActiveProgressionIdx(idx);
+    saveProgressionIdx(exercise.id, idx);
+  };
 
   const openVideoFullscreen = (idx?: number) => {
     if (typeof idx === 'number') {
@@ -211,9 +294,16 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
                 {exercise.referenceImages.map((img, idx) => (
                   <button
                     key={idx}
+                    ref={(el) => {
+                      refImageBtnRefs.current[idx] = el;
+                    }}
                     type="button"
-                    onClick={() => setZoomedImage(img)}
-                    className="group w-full rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 hover:border-emerald-500/60 transition text-left cursor-pointer block shadow-lg"
+                    onClick={() => handleOpenReferenceZoom(img, idx)}
+                    className={`group w-full rounded-2xl overflow-hidden bg-zinc-900 border transition text-left cursor-pointer block shadow-lg ${
+                      lastRefIdx === idx
+                        ? 'border-emerald-500 ring-1 ring-emerald-500/40'
+                        : 'border-zinc-800 hover:border-emerald-500/60'
+                    }`}
                   >
                     <div className="w-full bg-[#f4f4f2] flex items-center justify-center">
                       <img
@@ -228,10 +318,17 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
                       <span className="text-xs font-bold text-zinc-200 truncate">
                         {img.label || `Immagine ${idx + 1}`}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[11px] text-emerald-400 font-semibold shrink-0">
-                        <ZoomIn className="w-3.5 h-3.5 group-hover:scale-110 transition" />
-                        <span>Ingrandisci</span>
-                      </span>
+                      <div className="flex items-center gap-2 shrink-0">
+                        {lastRefIdx === idx && (
+                          <span className="text-[10px] font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 rounded-md">
+                            Ultima
+                          </span>
+                        )}
+                        <span className="inline-flex items-center gap-1 text-[11px] text-emerald-400 font-semibold">
+                          <ZoomIn className="w-3.5 h-3.5 group-hover:scale-110 transition" />
+                          <span>Ingrandisci</span>
+                        </span>
+                      </div>
                     </div>
                   </button>
                 ))}
@@ -274,7 +371,7 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
                   <button
                     key={idx}
                     type="button"
-                    onClick={() => setActiveProgressionIdx(idx)}
+                    onClick={() => handleSelectProgressionIdx(idx)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 border ${
                       activeProgressionIdx === idx
                         ? 'bg-amber-500 text-black border-amber-400 shadow-sm'
@@ -293,7 +390,7 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
                   <div className="rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-950 shadow-lg">
                     <button
                       type="button"
-                      onClick={() => setZoomedImage({ url: currentStep.url, label: currentStep.stepLabel })}
+                      onClick={() => openZoomedImage({ url: currentStep.url, label: currentStep.stepLabel })}
                       className="w-full block cursor-pointer group relative bg-[#f4f4f2]"
                     >
                       <img
@@ -313,7 +410,7 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
                       <button
                         type="button"
                         disabled={activeProgressionIdx === 0}
-                        onClick={() => setActiveProgressionIdx((i) => Math.max(0, i - 1))}
+                        onClick={() => handleSelectProgressionIdx(Math.max(0, activeProgressionIdx - 1))}
                         className="px-3 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 disabled:opacity-35 text-xs font-bold text-white cursor-pointer disabled:cursor-not-allowed"
                       >
                         ← Precedente
@@ -324,7 +421,7 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
                       <button
                         type="button"
                         disabled={activeProgressionIdx >= exercise.progressionImages.length - 1}
-                        onClick={() => setActiveProgressionIdx((i) => Math.min(exercise.progressionImages!.length - 1, i + 1))}
+                        onClick={() => handleSelectProgressionIdx(Math.min(exercise.progressionImages!.length - 1, activeProgressionIdx + 1))}
                         className="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-35 text-xs font-bold text-black cursor-pointer disabled:cursor-not-allowed"
                       >
                         Successiva →
@@ -715,7 +812,7 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
           className="fixed inset-0 z-[70] bg-black/95 flex flex-col items-center justify-center p-4 animate-fade-in"
           onClick={(e) => {
             e.stopPropagation();
-            setZoomedImage(null);
+            closeZoomedImage();
           }}
         >
           <div className="w-full max-w-4xl flex items-center justify-between mb-3">
@@ -724,7 +821,7 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
             </span>
             <button
               type="button"
-              onClick={() => setZoomedImage(null)}
+              onClick={closeZoomedImage}
               className="p-2 rounded-xl bg-zinc-900 border border-zinc-700 text-white hover:bg-zinc-800 cursor-pointer"
               aria-label="Chiudi immagine ingrandita"
             >
