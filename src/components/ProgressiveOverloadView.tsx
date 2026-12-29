@@ -87,10 +87,16 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
   const [confirmDeleteDate, setConfirmDeleteDate] = useState<string | null>(null);
   const [confirmDeleteExerciseId, setConfirmDeleteExerciseId] = useState<string | null>(null);
 
+  // Move / change date state for the active saved day
+  const [isChangeDateOpen, setIsChangeDateOpen] = useState(false);
+  const [newDayDateValue, setNewDayDateValue] = useState(getTodayIsoDate());
+  const [dateConflictTarget, setDateConflictTarget] = useState<string | null>(null);
+
   // Per-exercise editing state inside Sovraccarico Progressivo
   const [editingExerciseId, setEditingExerciseId] = useState<string | null>(null);
   const [draftSets, setDraftSets] = useState<StoredSetLog[]>([]);
   const [draftExerciseNote, setDraftExerciseNote] = useState('');
+  const [draftExerciseDate, setDraftExerciseDate] = useState(getTodayIsoDate());
   const [openDraftSetNoteIdx, setOpenDraftSetNoteIdx] = useState<number | null>(null);
 
   const selectedDay = useMemo(
@@ -143,6 +149,8 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
     setConfirmDeleteDate(null);
     setConfirmDeleteExerciseId(null);
     setOpenDraftSetNoteIdx(null);
+    setIsChangeDateOpen(false);
+    setDateConflictTarget(null);
   }, [selectedDayId, activeDate]);
 
   const selectDate = (isoDate: string) => {
@@ -241,12 +249,14 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
       : buildSnapshotFromHome(ex).sets;
     setDraftSets(baseSets);
     setDraftExerciseNote(existing?.exerciseNote || '');
+    setDraftExerciseDate(activeDate || getTodayIsoDate());
     setOpenDraftSetNoteIdx(null);
     setEditingExerciseId(ex.id);
   };
 
   const commitEditSnapshot = (ex: Exercise) => {
-    const targetDate = activeDate || getTodayIsoDate();
+    const originalDate = activeDate || getTodayIsoDate();
+    const targetDate = draftExerciseDate || originalDate;
     const cleanedSets: StoredSetLog[] = draftSets.map((s) => {
       const cleanedNote = s.note?.trim() || undefined;
       return {
@@ -257,32 +267,87 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
       };
     });
     const cleanedExNote = draftExerciseNote.trim() || undefined;
-    const existingExercises = store[selectedDayId]?.[targetDate]?.exercises || {};
-    const nextStore: ProgressiveOverloadStore = {
-      ...store,
-      [selectedDayId]: {
-        ...(store[selectedDayId] || {}),
-        [targetDate]: {
-          date: targetDate,
-          exercises: {
-            ...existingExercises,
-            [ex.id]: {
-              exerciseId: ex.id,
-              exerciseName: ex.name,
-              sets: cleanedSets,
-              ...(cleanedExNote ? { exerciseNote: cleanedExNote } : {}),
-              savedAt: Date.now(),
-              savedTimeLabel: getCurrentTimeLabel(),
-              isTimeBased: ex.isTimeBased,
-            },
-          },
+    const currentDayMap = { ...(store[selectedDayId] || {}) };
+    const existingTargetExercises = currentDayMap[targetDate]?.exercises || {};
+
+    currentDayMap[targetDate] = {
+      date: targetDate,
+      exercises: {
+        ...existingTargetExercises,
+        [ex.id]: {
+          exerciseId: ex.id,
+          exerciseName: ex.name,
+          sets: cleanedSets,
+          ...(cleanedExNote ? { exerciseNote: cleanedExNote } : {}),
+          savedAt: Date.now(),
+          savedTimeLabel: getCurrentTimeLabel(),
+          isTimeBased: ex.isTimeBased,
         },
       },
+    };
+
+    // If the user moved this single exercise to a different date, remove it from the old date
+    if (targetDate !== originalDate && currentDayMap[originalDate]) {
+      const nextOldExercises = { ...currentDayMap[originalDate].exercises };
+      delete nextOldExercises[ex.id];
+      if (Object.keys(nextOldExercises).length === 0) {
+        delete currentDayMap[originalDate];
+      } else {
+        currentDayMap[originalDate] = {
+          ...currentDayMap[originalDate],
+          exercises: nextOldExercises,
+        };
+      }
+    }
+
+    const nextStore: ProgressiveOverloadStore = {
+      ...store,
+      [selectedDayId]: currentDayMap,
     };
     onUpdateStore(nextStore);
     selectDate(targetDate);
     setEditingExerciseId(null);
     setOpenDraftSetNoteIdx(null);
+  };
+
+  const handleMoveWholeDayDate = (fromDate: string, toDate: string, allowMerge = false) => {
+    if (!fromDate || !toDate || fromDate === toDate) {
+      setIsChangeDateOpen(false);
+      setDateConflictTarget(null);
+      return;
+    }
+    const currentDayMap = { ...(store[selectedDayId] || {}) };
+    const sourceEntry = currentDayMap[fromDate];
+    if (!sourceEntry) return;
+
+    const existingTarget = currentDayMap[toDate];
+    if (
+      existingTarget &&
+      existingTarget.exercises &&
+      Object.keys(existingTarget.exercises).length > 0 &&
+      !allowMerge
+    ) {
+      setDateConflictTarget(toDate);
+      return;
+    }
+
+    currentDayMap[toDate] = {
+      date: toDate,
+      exercises: {
+        ...(existingTarget?.exercises || {}),
+        ...sourceEntry.exercises,
+      },
+    };
+    delete currentDayMap[fromDate];
+
+    const nextStore: ProgressiveOverloadStore = {
+      ...store,
+      [selectedDayId]: currentDayMap,
+    };
+    onUpdateStore(nextStore);
+    setIsChangeDateOpen(false);
+    setDateConflictTarget(null);
+    selectDate(toDate);
   };
 
   const handleDeleteDate = (isoDate: string) => {
@@ -580,10 +645,22 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
               {activeDate ? (
                 <div className="space-y-1">
                   <div className="flex items-center justify-center gap-2 flex-wrap">
-                    <span className="inline-flex items-center gap-1.5 text-sm sm:text-base font-black text-white">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCustomDateOpen(false);
+                        setConfirmDeleteDate(null);
+                        setDateConflictTarget(null);
+                        setNewDayDateValue(activeDate);
+                        setIsChangeDateOpen((v) => !v);
+                      }}
+                      className="inline-flex items-center gap-1.5 text-sm sm:text-base font-black text-white hover:text-amber-300 transition cursor-pointer rounded-xl px-2 py-0.5 hover:bg-zinc-900/80"
+                      title="Tocca per cambiare questa data"
+                    >
                       <Calendar className="w-4 h-4 text-amber-400 shrink-0" />
                       <span>{formatItalianWeekdayDate(activeDate)}</span>
-                    </span>
+                      <Pencil className="w-3.5 h-3.5 text-zinc-500" />
+                    </button>
                   </div>
                   <div className="flex items-center justify-center gap-2 flex-wrap text-[11px]">
                     <span className="px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-500/35 text-amber-300 font-black">
@@ -641,10 +718,34 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
               })}
             </div>
 
-            <div className="flex items-center gap-1.5 ml-auto">
+            <div className="flex items-center gap-1.5 ml-auto flex-wrap">
+              {activeDate && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCustomDateOpen(false);
+                    setConfirmDeleteDate(null);
+                    setDateConflictTarget(null);
+                    setNewDayDateValue(activeDate);
+                    setIsChangeDateOpen((v) => !v);
+                  }}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-bold transition cursor-pointer ${
+                    isChangeDateOpen
+                      ? 'bg-amber-500 text-black border-amber-400'
+                      : 'bg-zinc-900 hover:bg-zinc-800 border-zinc-800 hover:border-amber-500/40 text-zinc-200 hover:text-amber-300'
+                  }`}
+                  title="Sposta questo salvataggio a un'altra data"
+                >
+                  <Calendar className="w-3 h-3" />
+                  <span>Cambia data</span>
+                </button>
+              )}
+
               <button
                 type="button"
                 onClick={() => {
+                  setIsChangeDateOpen(false);
+                  setDateConflictTarget(null);
                   setCustomDateValue(getTodayIsoDate());
                   setCustomDateOpen((v) => !v);
                 }}
@@ -657,7 +758,11 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
               {activeDate && confirmDeleteDate !== activeDate && (
                 <button
                   type="button"
-                  onClick={() => setConfirmDeleteDate(activeDate)}
+                  onClick={() => {
+                    setIsChangeDateOpen(false);
+                    setCustomDateOpen(false);
+                    setConfirmDeleteDate(activeDate);
+                  }}
                   className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-zinc-900 hover:bg-rose-950/40 border border-zinc-800 hover:border-rose-500/40 text-zinc-400 hover:text-rose-400 text-[11px] font-bold transition cursor-pointer"
                   title="Elimina l'intera data salvata"
                 >
@@ -667,6 +772,72 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
               )}
             </div>
           </div>
+
+          {/* Inline Change Saved Date Picker */}
+          {activeDate && isChangeDateOpen && (
+            <div className="pt-2.5 border-t border-amber-500/30 space-y-2 animate-fade-in">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="text-[11px] text-amber-200 font-semibold">
+                    Sposta il salvataggio del <strong>{formatItalianShortDate(activeDate)}</strong> alla data:
+                  </span>
+                  <input
+                    type="date"
+                    value={newDayDateValue}
+                    onChange={(e) => {
+                      setNewDayDateValue(e.target.value);
+                      setDateConflictTarget(null);
+                    }}
+                    className="bg-zinc-900 border border-zinc-700 rounded-lg px-2.5 py-1 text-xs font-mono text-white focus:outline-none focus:border-amber-500"
+                  />
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsChangeDateOpen(false);
+                      setDateConflictTarget(null);
+                    }}
+                    className="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white text-xs font-semibold cursor-pointer"
+                  >
+                    Annulla
+                  </button>
+                  <button
+                    type="button"
+                    disabled={!newDayDateValue || newDayDateValue === activeDate}
+                    onClick={() => handleMoveWholeDayDate(activeDate, newDayDateValue, false)}
+                    className="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-40 disabled:cursor-not-allowed text-black text-xs font-black cursor-pointer"
+                  >
+                    Salva nuova data
+                  </button>
+                </div>
+              </div>
+
+              {dateConflictTarget && (
+                <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/35 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                  <span className="text-amber-200">
+                    La data <strong>{formatItalianShortDate(dateConflictTarget)}</strong> ha già degli esercizi salvati per {selectedDay.dayName}. Vuoi unirli insieme?
+                  </span>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setDateConflictTarget(null)}
+                      className="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-300 font-semibold cursor-pointer"
+                    >
+                      Scegli altra data
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleMoveWholeDayDate(activeDate, dateConflictTarget, true)}
+                      className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-black cursor-pointer"
+                    >
+                      Unisci al {formatItalianShortDate(dateConflictTarget)}
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Inline Save Current Day with Date Picker */}
           {customDateOpen && (
@@ -1020,6 +1191,20 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
                   <div className="px-4 sm:px-5 pb-4 pt-2 border-t border-zinc-900">
                     {isEditing ? (
                       <div className="space-y-2.5">
+                        {/* Inline Date Editor for single exercise */}
+                        <div className="flex items-center justify-between gap-2 flex-wrap px-2.5 py-2 rounded-xl bg-zinc-900/70 border border-zinc-800">
+                          <label className="text-[11px] font-bold text-zinc-300 inline-flex items-center gap-1.5">
+                            <Calendar className="w-3.5 h-3.5 text-amber-400" />
+                            <span>Data salvataggio:</span>
+                          </label>
+                          <input
+                            type="date"
+                            value={draftExerciseDate}
+                            onChange={(e) => setDraftExerciseDate(e.target.value)}
+                            className="bg-zinc-950 border border-zinc-700 focus:border-amber-500 rounded-lg px-2.5 py-1 text-xs font-mono font-bold text-white focus:outline-none"
+                          />
+                        </div>
+
                         {!exercise.isTimeBased && (
                           <>
                             {draftSets.length > 1 && draftSets[0]?.weight && (
