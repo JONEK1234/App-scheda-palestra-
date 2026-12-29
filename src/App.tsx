@@ -66,6 +66,7 @@ import {
   getLatestSavedDateForExercise,
   formatItalianShortDate,
   getWeekNumberForDate,
+  reorderArrayItem,
 } from './utils/progressiveOverload';
 
 const STORAGE_KEY = 'ironroutine_user_logs_v1';
@@ -679,6 +680,30 @@ export default function App() {
     });
   };
 
+  // Reorder sets of an exercise by moving fromIndex to toIndex
+  const handleReorderSetLog = (
+    exerciseId: string,
+    fromIndex: number,
+    toIndex: number
+  ) => {
+    setLogs((prev) => {
+      const exercise = workoutDays.flatMap((d) => d.exercises).find((e) => e.id === exerciseId);
+      const setsCount = exercise ? (exercise.isTimeBased ? 1 : exercise.setsCount) : Math.max(fromIndex, toIndex) + 1;
+      const baseList = prev[exerciseId] ? [...prev[exerciseId]] : [];
+      while (baseList.length < setsCount) {
+        baseList.push({
+          weight: exercise?.defaultWeightKg !== undefined ? String(exercise.defaultWeightKg) : '',
+          reps: exercise ? String(exercise.defaultReps).split('+')[0].trim() : '',
+          completed: false,
+        });
+      }
+      return {
+        ...prev,
+        [exerciseId]: reorderArrayItem(baseList, fromIndex, toIndex),
+      };
+    });
+  };
+
   // Apply a weight to all sets of an exercise
   const handleApplyWeightToAllSets = (exerciseId: string, weight: string) => {
     setLogs((prev) => {
@@ -1070,6 +1095,7 @@ export default function App() {
                   exerciseIndex={index}
                   setLogs={currentExerciseLogs}
                   onUpdateSetLog={handleUpdateSetLog}
+                  onReorderSetLog={handleReorderSetLog}
                   onApplyWeightToAllSets={handleApplyWeightToAllSets}
                   onOpenTutorial={(ex) => setActiveExerciseModal(ex)}
                   onTriggerRestTimer={handleTriggerRestTimer}

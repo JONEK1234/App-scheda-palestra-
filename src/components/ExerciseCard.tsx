@@ -30,6 +30,7 @@ interface ExerciseCardProps {
   exerciseIndex: number;
   setLogs: StoredSetLog[];
   onUpdateSetLog: (exerciseId: string, setIndex: number, log: Partial<StoredSetLog>) => void;
+  onReorderSetLog?: (exerciseId: string, fromIndex: number, toIndex: number) => void;
   onApplyWeightToAllSets?: (exerciseId: string, weight: string) => void;
   onOpenTutorial: (exercise: Exercise) => void;
   onTriggerRestTimer: (restSeconds: number) => void;
@@ -48,6 +49,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
   exerciseIndex,
   setLogs,
   onUpdateSetLog,
+  onReorderSetLog,
   onApplyWeightToAllSets,
   onOpenTutorial,
   onTriggerRestTimer,
@@ -494,12 +496,45 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
                   }`}
                 >
                   <div className="grid grid-cols-12 gap-2 items-center px-3 py-2">
-                    {/* Set Name */}
-                    <div className="col-span-3 flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-zinc-700 shrink-0" />
-                      <span className="text-xs font-bold text-zinc-200 truncate">
-                        Serie {sIdx + 1}
-                      </span>
+                    {/* Set Name / Reorder selector */}
+                    <div className="col-span-3 flex items-center gap-1 min-w-0">
+                      <span className="w-2 h-2 rounded-full bg-zinc-700 shrink-0 hidden sm:inline-block" />
+                      {exercise.setsCount > 1 && onReorderSetLog ? (
+                        <label
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-zinc-200"
+                          title="Cambia numero per spostare la serie"
+                        >
+                          <span className="hidden sm:inline">Serie</span>
+                          <span className="sm:hidden">S</span>
+                          <select
+                            value={sIdx + 1}
+                            onChange={(e) => {
+                              const targetPos = parseInt(e.target.value, 10) - 1;
+                              if (Number.isNaN(targetPos) || targetPos === sIdx) return;
+                              onReorderSetLog(exercise.id, sIdx, targetPos);
+                              setOpenSetNoteIdx((prevNote) => {
+                                if (prevNote === null) return null;
+                                if (prevNote === sIdx) return targetPos;
+                                if (sIdx < targetPos && prevNote > sIdx && prevNote <= targetPos) return prevNote - 1;
+                                if (sIdx > targetPos && prevNote >= targetPos && prevNote < sIdx) return prevNote + 1;
+                                return prevNote;
+                              });
+                            }}
+                            aria-label={`Posizione serie ${sIdx + 1}`}
+                            className="bg-zinc-950 border border-zinc-700 focus:border-amber-500 rounded-md px-1.5 py-0.5 text-xs font-mono font-black text-amber-300 focus:outline-none cursor-pointer"
+                          >
+                            {Array.from({ length: exercise.setsCount }).map((_, optIdx) => (
+                              <option key={optIdx} value={optIdx + 1}>
+                                {optIdx + 1}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                      ) : (
+                        <span className="text-xs font-bold text-zinc-200 truncate">
+                          Serie {sIdx + 1}
+                        </span>
+                      )}
                     </div>
 
                     {/* Weight Input with quick stepper buttons */}

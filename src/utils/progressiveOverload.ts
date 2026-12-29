@@ -403,18 +403,56 @@ export function applyDeltaToSets(
   });
 }
 
+export function formatSetDisplay(weight?: string, reps?: string): {
+  weightLabel: string;
+  repsLabel: string;
+  isBodyweight: boolean;
+  isEmpty: boolean;
+} {
+  const cleanW = (weight || '').trim();
+  const cleanR = (reps || '').trim();
+
+  if (!cleanW && !cleanR) {
+    return { weightLabel: '-', repsLabel: '-', isBodyweight: false, isEmpty: true };
+  }
+  if (!cleanW && cleanR) {
+    return { weightLabel: 'Corpo libero', repsLabel: cleanR, isBodyweight: true, isEmpty: false };
+  }
+  return {
+    weightLabel: `${cleanW} kg`,
+    repsLabel: cleanR || '-',
+    isBodyweight: false,
+    isEmpty: false,
+  };
+}
+
+export function reorderArrayItem<T>(arr: T[], fromIdx: number, toIdx: number): T[] {
+  if (fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || fromIdx >= arr.length || toIdx >= arr.length) {
+    return arr;
+  }
+  const next = [...arr];
+  const [moved] = next.splice(fromIdx, 1);
+  next.splice(toIdx, 0, moved);
+  return next;
+}
+
 export function summarizeSetsCompact(sets: StoredSetLog[], isTimeBased?: boolean): string {
   if (!sets || sets.length === 0) return '-';
-  if (isTimeBased) return sets[0]?.reps || '-';
+  if (isTimeBased) return (sets[0]?.reps || '').trim() || '-';
 
-  const first = sets[0];
-  const allSame = sets.every((s) => s.weight === first.weight && s.reps === first.reps);
-  const wLabel = first.weight ? `${first.weight} kg` : 'CL';
+  const formatted = sets.map((s) => formatSetDisplay(s.weight, s.reps));
+  if (formatted.every((f) => f.isEmpty)) return '-';
+
+  const first = formatted[0];
+  const allSame = formatted.every(
+    (f) => f.weightLabel === first.weightLabel && f.repsLabel === first.repsLabel
+  );
   if (allSame) {
-    return `${sets.length}×${first.reps || '-'} · ${wLabel}`;
+    const shortW = first.isBodyweight ? 'Corpo libero' : first.weightLabel;
+    return `${sets.length}×${first.repsLabel} · ${shortW}`;
   }
-  return sets
-    .map((s) => `${s.weight ? `${s.weight}kg` : 'CL'}×${s.reps || '-'}`)
+  return formatted
+    .map((f) => (f.isEmpty ? '-' : `${f.isBodyweight ? 'CL' : f.weightLabel.replace(' kg', 'kg')}×${f.repsLabel}`))
     .join(' / ');
 }
 

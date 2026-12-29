@@ -39,11 +39,13 @@ import {
   formatItalianWeekdayDate,
   formatPlanDeltaSummary,
   formatRelativeDaysLabel,
+  formatSetDisplay,
   getCurrentTimeLabel,
   getNextOccurrenceForWeekday,
   getSortedDatesForDay,
   getTodayIsoDate,
   getWeekNumberForDate,
+  reorderArrayItem,
 } from '../utils/progressiveOverload';
 import { NextSessionPlanner } from './NextSessionPlanner';
 
@@ -1255,9 +1257,44 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
                               }`}
                             >
                               <div className="grid grid-cols-12 gap-1.5 items-center px-2.5 sm:px-3 py-2">
-                                <span className="col-span-3 text-xs font-bold text-zinc-200 truncate">
-                                  {exercise.isTimeBased ? 'Tempo' : `Serie ${sIdx + 1}`}
-                                </span>
+                                <div className="col-span-3 flex items-center gap-1 min-w-0">
+                                  {exercise.isTimeBased || draftSets.length <= 1 ? (
+                                    <span className="text-xs font-bold text-zinc-200 truncate">
+                                      {exercise.isTimeBased ? 'Tempo' : `Serie ${sIdx + 1}`}
+                                    </span>
+                                  ) : (
+                                    <label
+                                      className="inline-flex items-center gap-1 text-[11px] font-bold text-zinc-300"
+                                      title="Cambia numero per spostare la serie"
+                                    >
+                                      <span className="hidden sm:inline">Serie</span>
+                                      <span className="sm:hidden">S</span>
+                                      <select
+                                        value={sIdx + 1}
+                                        onChange={(e) => {
+                                          const targetPos = parseInt(e.target.value, 10) - 1;
+                                          if (Number.isNaN(targetPos) || targetPos === sIdx) return;
+                                          setDraftSets((prev) => reorderArrayItem(prev, sIdx, targetPos));
+                                          setOpenDraftSetNoteIdx((prevNote) => {
+                                            if (prevNote === null) return null;
+                                            if (prevNote === sIdx) return targetPos;
+                                            if (sIdx < targetPos && prevNote > sIdx && prevNote <= targetPos) return prevNote - 1;
+                                            if (sIdx > targetPos && prevNote >= targetPos && prevNote < sIdx) return prevNote + 1;
+                                            return prevNote;
+                                          });
+                                        }}
+                                        aria-label={`Posizione serie ${sIdx + 1}`}
+                                        className="bg-zinc-950 border border-zinc-700 focus:border-amber-500 rounded-md px-1.5 py-0.5 text-xs font-mono font-black text-amber-300 focus:outline-none cursor-pointer"
+                                      >
+                                        {draftSets.map((_, optIdx) => (
+                                          <option key={optIdx} value={optIdx + 1}>
+                                            {optIdx + 1}
+                                          </option>
+                                        ))}
+                                      </select>
+                                    </label>
+                                  )}
+                                </div>
                                 {exercise.isTimeBased ? (
                                   <div className="col-span-6 flex justify-center">
                                     <input
@@ -1533,6 +1570,10 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
 
                         {snapshot.sets.map((s, sIdx) => {
                           const hasSetNote = Boolean(s.note && s.note.trim().length > 0);
+                          const { weightLabel, repsLabel, isBodyweight, isEmpty } = formatSetDisplay(
+                            s.weight,
+                            s.reps
+                          );
                           return (
                             <div
                               key={sIdx}
@@ -1561,7 +1602,7 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
                                   </span>
                                 </div>
 
-                                {/* Box 2: Carico (kg) */}
+                                {/* Box 2: Carico (kg) / Corpo libero / - */}
                                 <div
                                   className={`col-span-5 rounded-xl border px-2 py-2.5 flex items-center justify-center ${
                                     s.completed
@@ -1569,12 +1610,20 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
                                       : 'bg-zinc-950/90 border-zinc-700/80'
                                   }`}
                                 >
-                                  <span className="font-mono text-xs sm:text-sm font-black text-white whitespace-nowrap">
-                                    {s.weight ? `${s.weight} kg` : 'Corpo libero'}
+                                  <span
+                                    className={`whitespace-nowrap ${
+                                      isEmpty
+                                        ? 'font-mono text-sm font-bold text-zinc-500'
+                                        : isBodyweight
+                                        ? 'text-xs font-black text-sky-300'
+                                        : 'font-mono text-xs sm:text-sm font-black text-white'
+                                    }`}
+                                  >
+                                    {weightLabel}
                                   </span>
                                 </div>
 
-                                {/* Box 3: Reps */}
+                                {/* Box 3: Reps / - */}
                                 <div
                                   className={`col-span-3 rounded-xl border px-2 py-2.5 flex items-center justify-center ${
                                     s.completed
@@ -1582,8 +1631,14 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
                                       : 'bg-zinc-950/90 border-zinc-700/80'
                                   }`}
                                 >
-                                  <span className="font-mono text-xs sm:text-sm font-black text-white whitespace-nowrap">
-                                    {s.reps || '-'}
+                                  <span
+                                    className={`font-mono whitespace-nowrap ${
+                                      repsLabel === '-'
+                                        ? 'text-sm font-bold text-zinc-500'
+                                        : 'text-xs sm:text-sm font-black text-white'
+                                    }`}
+                                  >
+                                    {repsLabel}
                                   </span>
                                 </div>
                               </div>
