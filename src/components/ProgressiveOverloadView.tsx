@@ -1505,12 +1505,16 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
                         </button>
                       </div>
                     ) : exercise.isTimeBased ? (
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between bg-zinc-900/60 px-3.5 py-2.5 rounded-xl border border-zinc-800/80">
-                          <span className="text-xs font-bold text-zinc-300">Durata salvata</span>
-                          <span className="font-mono text-sm font-black text-white">
-                            {snapshot.sets[0]?.reps || exercise.defaultReps}
-                          </span>
+                      <div className="space-y-2.5">
+                        <div className="rounded-2xl bg-zinc-900/50 border border-zinc-800/90 p-2 grid grid-cols-12 gap-2 items-stretch">
+                          <div className="col-span-7 rounded-xl bg-zinc-950/90 border border-zinc-800 px-3 py-2.5 flex items-center">
+                            <span className="text-xs font-bold text-zinc-300">Durata salvata</span>
+                          </div>
+                          <div className="col-span-5 rounded-xl bg-zinc-950/90 border border-zinc-700/80 px-3 py-2.5 flex items-center justify-center">
+                            <span className="font-mono text-sm font-black text-white">
+                              {snapshot.sets[0]?.reps || exercise.defaultReps}
+                            </span>
+                          </div>
                         </div>
                         {hasExerciseNote && (
                           <div className="px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-start gap-2 text-xs text-amber-200">
@@ -1520,11 +1524,11 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
                         )}
                       </div>
                     ) : (
-                      <div className="space-y-2">
-                        <div className="grid grid-cols-12 gap-2 text-[11px] font-bold uppercase tracking-wider text-zinc-400 px-2 pb-0.5">
-                          <span className="col-span-4">Serie</span>
-                          <span className="col-span-4 text-center">Carico (kg)</span>
-                          <span className="col-span-4 text-right">Reps</span>
+                      <div className="space-y-2.5">
+                        <div className="grid grid-cols-12 gap-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-zinc-400 px-2 pb-0.5">
+                          <span className="col-span-4 text-center">Serie</span>
+                          <span className="col-span-5 text-center">Carico (kg)</span>
+                          <span className="col-span-3 text-center">Reps</span>
                         </div>
 
                         {snapshot.sets.map((s, sIdx) => {
@@ -1532,35 +1536,62 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
                           return (
                             <div
                               key={sIdx}
-                              className={`rounded-xl border overflow-hidden ${
+                              className={`rounded-2xl border p-2 transition-colors ${
                                 s.completed
-                                  ? 'bg-emerald-950/20 border-emerald-500/30 text-white'
-                                  : 'bg-zinc-900/60 border-zinc-800/80 text-zinc-200'
+                                  ? 'bg-emerald-950/20 border-emerald-500/35'
+                                  : 'bg-zinc-900/50 border-zinc-800/90'
                               }`}
                             >
-                              <div className="grid grid-cols-12 gap-2 items-center px-3 py-2">
-                                <div className="col-span-4 flex items-center gap-1.5">
+                              <div className="grid grid-cols-12 gap-2 items-stretch">
+                                {/* Box 1: Serie */}
+                                <div
+                                  className={`col-span-4 rounded-xl border px-2 py-2.5 flex items-center justify-center gap-1.5 ${
+                                    s.completed
+                                      ? 'bg-emerald-950/35 border-emerald-500/35'
+                                      : 'bg-zinc-950/90 border-zinc-800'
+                                  }`}
+                                >
                                   <span
                                     className={`w-2 h-2 rounded-full shrink-0 ${
-                                      s.completed ? 'bg-emerald-400' : 'bg-zinc-700'
+                                      s.completed ? 'bg-emerald-400' : 'bg-zinc-600'
                                     }`}
                                   />
-                                  <span className="text-xs font-bold text-zinc-200">
+                                  <span className="text-xs font-bold text-zinc-100 whitespace-nowrap">
                                     Serie {sIdx + 1}
                                   </span>
                                 </div>
-                                <div className="col-span-4 text-center font-mono text-xs sm:text-sm font-black text-white">
-                                  {s.weight ? `${s.weight} kg` : 'Corpo libero'}
+
+                                {/* Box 2: Carico (kg) */}
+                                <div
+                                  className={`col-span-5 rounded-xl border px-2 py-2.5 flex items-center justify-center ${
+                                    s.completed
+                                      ? 'bg-emerald-950/30 border-emerald-500/35'
+                                      : 'bg-zinc-950/90 border-zinc-700/80'
+                                  }`}
+                                >
+                                  <span className="font-mono text-xs sm:text-sm font-black text-white whitespace-nowrap">
+                                    {s.weight ? `${s.weight} kg` : 'Corpo libero'}
+                                  </span>
                                 </div>
-                                <div className="col-span-4 text-right font-mono text-xs sm:text-sm font-bold text-zinc-200">
-                                  {s.reps || '-'}
+
+                                {/* Box 3: Reps */}
+                                <div
+                                  className={`col-span-3 rounded-xl border px-2 py-2.5 flex items-center justify-center ${
+                                    s.completed
+                                      ? 'bg-emerald-950/30 border-emerald-500/35'
+                                      : 'bg-zinc-950/90 border-zinc-700/80'
+                                  }`}
+                                >
+                                  <span className="font-mono text-xs sm:text-sm font-black text-white whitespace-nowrap">
+                                    {s.reps || '-'}
+                                  </span>
                                 </div>
                               </div>
 
-                              {/* Per-set note shown ONLY if non-empty */}
+                              {/* Per-set note inside its own crisp box, shown ONLY if non-empty */}
                               {hasSetNote && (
-                                <div className="px-3 pb-2 pt-0.5 flex items-start gap-1.5 text-[11px] text-amber-300/95">
-                                  <MessageSquare className="w-3 h-3 shrink-0 mt-0.5" />
+                                <div className="mt-2 px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-start gap-1.5 text-[11px] text-amber-200">
+                                  <MessageSquare className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
                                   <span className="leading-snug">{s.note}</span>
                                 </div>
                               )}
