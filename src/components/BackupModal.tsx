@@ -13,7 +13,21 @@ import {
   Share2,
   HardDrive
 } from 'lucide-react';
-import { NoteEntry, WorkoutSessionLogs, WorkoutCustomizations, GymSubscriptionState } from '../types/workout';
+import {
+  NoteEntry,
+  WorkoutSessionLogs,
+  WorkoutCustomizations,
+  GymSubscriptionState,
+  ProgressiveOverloadStore,
+  OverloadWeekConfig,
+  ProgressionPlanStore,
+} from '../types/workout';
+import {
+  PROGRESSIVE_STORE_KEY,
+  WEEK_CONFIG_KEY,
+  EXERCISE_NOTES_KEY,
+  PROGRESSION_PLANS_KEY,
+} from '../utils/progressiveOverload';
 
 interface BackupModalProps {
   isOpen: boolean;
@@ -34,6 +48,10 @@ interface BackupModalProps {
     workoutPeriods?: any;
     weightPeriods?: any;
     gymSubscription?: GymSubscriptionState;
+    progressiveOverload?: ProgressiveOverloadStore;
+    overloadWeekConfig?: OverloadWeekConfig;
+    exerciseNotes?: Record<string, string>;
+    progressionPlans?: ProgressionPlanStore;
   }) => void;
 }
 
@@ -94,14 +112,39 @@ export const BackupModal: React.FC<BackupModalProps> = ({
       if (weightPRaw) weightPeriods = JSON.parse(weightPRaw);
     } catch {}
 
+    let progressiveOverload = undefined;
+    let overloadWeekConfig = undefined;
+    let exerciseNotes = undefined;
+
     try {
       const subRaw = localStorage.getItem('ironroutine_gym_subscription_v1');
       if (subRaw) activeSubscription = JSON.parse(subRaw);
     } catch {}
 
+    try {
+      const progRaw = localStorage.getItem(PROGRESSIVE_STORE_KEY);
+      if (progRaw) progressiveOverload = JSON.parse(progRaw);
+    } catch {}
+
+    try {
+      const wkRaw = localStorage.getItem(WEEK_CONFIG_KEY);
+      if (wkRaw) overloadWeekConfig = JSON.parse(wkRaw);
+    } catch {}
+
+    try {
+      const exNotesRaw = localStorage.getItem(EXERCISE_NOTES_KEY);
+      if (exNotesRaw) exerciseNotes = JSON.parse(exNotesRaw);
+    } catch {}
+
+    let progressionPlans = undefined;
+    try {
+      const plansRaw = localStorage.getItem(PROGRESSION_PLANS_KEY);
+      if (plansRaw) progressionPlans = JSON.parse(plansRaw);
+    } catch {}
+
     return {
       appName: 'IronRoutine PRO',
-      version: '2.1',
+      version: '2.3',
       exportDate: new Date().toISOString(),
       exportDateFormatted: `${new Date().toLocaleDateString('it-IT')} ${new Date().toLocaleTimeString('it-IT')}`,
       data: {
@@ -115,6 +158,10 @@ export const BackupModal: React.FC<BackupModalProps> = ({
         workoutPeriods,
         weightPeriods,
         gymSubscription: activeSubscription,
+        progressiveOverload,
+        overloadWeekConfig,
+        exerciseNotes,
+        progressionPlans,
       }
     };
   };
@@ -219,6 +266,10 @@ export const BackupModal: React.FC<BackupModalProps> = ({
       workoutPeriods: data.workoutPeriods,
       weightPeriods: data.weightPeriods,
       gymSubscription: data.gymSubscription,
+      progressiveOverload: data.progressiveOverload,
+      overloadWeekConfig: data.overloadWeekConfig,
+      exerciseNotes: data.exerciseNotes,
+      progressionPlans: data.progressionPlans,
     });
 
     setStatusMessage({
@@ -331,7 +382,7 @@ export const BackupModal: React.FC<BackupModalProps> = ({
                   <li>Tutti i carichi e ripetizioni registrati per ciascuna serie</li>
                   <li>Il tuo peso corporeo attuale ({bodyWeight} kg)</li>
                   <li>Tutte le note, cronologia e riflessioni muscolari ({notes.length} note)</li>
-                  <li>Tutti i parametri di "Un Mese Dopo", cardio e annotazioni</li>
+                  <li>Sovraccarico Progressivo (storico date, settimane, note e piani prossima sessione)</li>
                 </ul>
               </div>
 

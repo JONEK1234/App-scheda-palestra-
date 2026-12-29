@@ -53,9 +53,49 @@ export interface StoredSetLog {
   reps: string;
   weight: string;
   completed: boolean;
+  note?: string;
 }
 
 export type WorkoutSessionLogs = Record<string, StoredSetLog[]>; // exerciseId -> sets
+
+export interface ProgressiveExerciseSnapshot {
+  exerciseId: string;
+  exerciseName: string;
+  sets: StoredSetLog[];
+  exerciseNote?: string;
+  savedAt: number;
+  savedTimeLabel?: string;
+  isTimeBased?: boolean;
+}
+
+export interface ProgressiveDayEntry {
+  date: string; // "YYYY-MM-DD"
+  exercises: Record<string, ProgressiveExerciseSnapshot>;
+}
+
+export type ProgressiveOverloadStore = Record<DayOfWeekId, Record<string, ProgressiveDayEntry>>;
+
+export interface OverloadWeekConfig {
+  anchorDate: string; // "YYYY-MM-DD"
+  anchorWeek: number; // >= 1
+}
+
+export type ProgressionPlanStatus = 'pending' | 'done' | 'postponed';
+
+export type ProgressionPlanMode = 'reps' | 'weight' | 'both' | 'maintain';
+
+export interface ExerciseProgressionTarget {
+  exerciseId: string;
+  targetDate: string; // "YYYY-MM-DD" (es. prossimo Lunedì)
+  mode: ProgressionPlanMode;
+  deltaReps?: number; // es. +2, +4
+  deltaWeightKg?: number; // es. +1, +2, +2.5, +5
+  note?: string; // nota opzionale per la prossima sessione
+  status: ProgressionPlanStatus;
+  updatedAt: number;
+}
+
+export type ProgressionPlanStore = Record<DayOfWeekId, Record<string, ExerciseProgressionTarget>>;
 
 export interface NoteEntry {
   id: string;
@@ -90,7 +130,7 @@ export interface MonthlyProgressSnapshot {
   annotations: DayMonthlyAnnotation[];
 }
 
-export type ActiveViewMode = 'workout' | 'notes' | 'month-after' | 'weight' | 'subscription';
+export type ActiveViewMode = 'workout' | 'notes' | 'progressive' | 'weight' | 'subscription';
 
 export interface WorkoutCustomizations {
   appTitle?: string;

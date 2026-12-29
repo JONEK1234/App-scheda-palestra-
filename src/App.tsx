@@ -13,14 +13,17 @@ import {
   ActiveViewMode,
   WorkoutCustomizations,
   WorkoutDay,
-  GymSubscriptionState
+  GymSubscriptionState,
+  ProgressiveOverloadStore,
+  OverloadWeekConfig,
+  ProgressionPlanStore
 } from './types/workout';
 import { INITIAL_NOTES } from './data/notesData';
 import { Header } from './components/Header';
 import { BodyWeightWidget } from './components/BodyWeightWidget';
 import { HistoryModal } from './components/HistoryModal';
 import { FullPageNotesView } from './components/FullPageNotesView';
-import { MonthAfterView } from './components/MonthAfterView';
+import { ProgressiveOverloadView } from './components/ProgressiveOverloadView';
 import { FullPageWeightView } from './components/FullPageWeightView';
 import { FullPageSubscriptionView } from './components/FullPageSubscriptionView';
 import { BackupModal } from './components/BackupModal';
@@ -46,6 +49,24 @@ import {
 import { formatWorkoutDayForAI, copyTextToClipboard } from './utils/exportDayForAI';
 import { preloadWorkoutDaysMedia } from './utils/mediaPreloader';
 import { getSavedZoomedPhoto, clearSavedZoomedPhoto } from './utils/photoState';
+import {
+  PROGRESSIVE_STORE_KEY,
+  WEEK_CONFIG_KEY,
+  EXERCISE_NOTES_KEY,
+  loadProgressiveStore,
+  saveProgressiveStore,
+  loadWeekConfig,
+  saveWeekConfig,
+  loadExerciseNotes,
+  saveExerciseNotes,
+  loadProgressionPlans,
+  saveProgressionPlans,
+  getTodayIsoDate,
+  getCurrentTimeLabel,
+  getLatestSavedDateForExercise,
+  formatItalianShortDate,
+  getWeekNumberForDate,
+} from './utils/progressiveOverload';
 
 const STORAGE_KEY = 'ironroutine_user_logs_v1';
 
@@ -113,7 +134,7 @@ export default function App() {
   // Stored sets and logs: exerciseId -> StoredSetLog[]
   const [logs, setLogs] = useState<WorkoutSessionLogs>(() => getInitialWorkoutLogs());
 
-  // Active full-screen view mode: workout, notes hub, or month-after progression
+  // Active full-screen view mode: workout, notes hub, progressive overload, weight, or subscription
   const [viewMode, setViewMode] = useState<ActiveViewMode>('workout');
 
   // Notes state (ordered from newest to oldest)
@@ -218,6 +239,143 @@ export default function App() {
     try {
       localStorage.setItem(GYM_SUBSCRIPTION_STORAGE_KEY, JSON.stringify(next));
     } catch {}
+  };
+
+  // Progressive Overload Store, Automatic Week Counter & Optional Exercise Notes
+  const [progressiveStore, setProgressiveStore] = useState<ProgressiveOverloadStore>(() =>
+    loadProgressiveStore()
+  );
+  const [weekConfig, setWeekConfig] = useState<OverloadWeekConfig>(() => loadWeekConfig());
+  const [exerciseNotes, setExerciseNotes] = useState<Record<string, string>>(() =>
+    loadExerciseNotes()
+  );
+  const [progressionPlans, setProgressionPlans] = useState<ProgressionPlanStore>(() =>
+    loadProgressionPlans()
+  );
+
+  const handleUpdateProgressiveStore = (next: ProgressiveOverloadStore) => {
+    setProgressiveStore(next);
+    saveProgressiveStore(next);
+  };
+
+  const handleUpdateWeekConfig = (next: OverloadWeekConfig) => {
+    setWeekConfig(next);
+    saveWeekConfig(next);
+  };
+
+  const handleUpdateProgressionPlans = (next: ProgressionPlanStore) => {
+    setProgressionPlans(next);
+    saveProgressionPlans(next);
+  };
+
+  const handleApplyTargetToHome = (exerciseId: string, nextSets: StoredSetLog[]) => {
+    setLogs((prev) => ({
+      ...prev,
+      [exerciseId]: nextSets,
+    }));
+  };
+
+  const handleUpdateExerciseNote = (exerciseId: string, note: string) => {
+    setExerciseNotes((prev) => {
+      const next = { ...prev };
+      if (note.length === 0) {
+        delete next[exerciseId];
+      } else {
+        next[exerciseId] = note;
+      }
+      saveExerciseNotes(next);
+      return next;
+    });
+  };
+
+  const handleSaveExerciseToProgressive = (exercise: Exercise) => {
+    const todayIso = getTodayIsoDate();
+    const setsCount = exercise.isTimeBased ? 1 : exercise.setsCount;
+    const rawLogs = logs[exercise.id] || [];
+    const sets: StoredSetLog[] = Array.from({ length: setsCount }).map((_, idx) => {
+      const s = rawLogs[idx];
+      const cleanedNote = s?.note?.trim() || undefined;
+      return {
+        weight: s?.weight ?? (exercise.defaultWeightKg !== undefined ? String(exercise.defaultWeightKg) : ''),
+        reps: s?.reps ?? String(exercise.defaultReps).split('+')[0].trim(),
+        completed: Boolean(s?.completed),
+        ...(cleanedNote ? { note: cleanedNote } : {}),
+      };
+    });
+    const cleanedExNote = exerciseNotes[exercise.id]?.trim() || undefined;
+    const existingExercises = progressiveStore[selectedDayId]?.[todayIso]?.exercises || {};
+    const nextStore: ProgressiveOverloadStore = {
+      ...progressiveStore,
+      [selectedDayId]: {
+        ...(progressiveStore[selectedDayId] || {}),
+        [todayIso]: {
+          date: todayIso,
+          exercises: {
+            ...existingExercises,
+            [exercise.id]: {
+              exerciseId: exercise.id,
+              exerciseName: exercise.name,
+              sets,
+              ...(cleanedExNote ? { exerciseNote: cleanedExNote } : {}),
+              savedAt: Date.now(),
+              savedTimeLabel: getCurrentTimeLabel(),
+              isTimeBased: exercise.isTimeBased,
+            },
+          },
+        },
+      },
+    };
+    handleUpdateProgressiveStore(nextStore);
+  };
+
+  const [allSavedDayId, setAllSavedDayId] = useState<DayOfWeekId | null>(null);
+
+  const handleSaveAllDayToProgressive = (day: WorkoutDay) => {
+    const todayIso = getTodayIsoDate();
+    const timeLabel = getCurrentTimeLabel();
+    const existingExercises = progressiveStore[day.id]?.[todayIso]?.exercises || {};
+    const mergedExercises = { ...existingExercises };
+
+    day.exercises.forEach((exercise) => {
+      const setsCount = exercise.isTimeBased ? 1 : exercise.setsCount;
+      const rawLogs = logs[exercise.id] || [];
+      const sets: StoredSetLog[] = Array.from({ length: setsCount }).map((_, idx) => {
+        const s = rawLogs[idx];
+        const cleanedNote = s?.note?.trim() || undefined;
+        return {
+          weight: s?.weight ?? (exercise.defaultWeightKg !== undefined ? String(exercise.defaultWeightKg) : ''),
+          reps: s?.reps ?? String(exercise.defaultReps).split('+')[0].trim(),
+          completed: Boolean(s?.completed),
+          ...(cleanedNote ? { note: cleanedNote } : {}),
+        };
+      });
+      const cleanedExNote = exerciseNotes[exercise.id]?.trim() || undefined;
+      mergedExercises[exercise.id] = {
+        exerciseId: exercise.id,
+        exerciseName: exercise.name,
+        sets,
+        ...(cleanedExNote ? { exerciseNote: cleanedExNote } : {}),
+        savedAt: Date.now(),
+        savedTimeLabel: timeLabel,
+        isTimeBased: exercise.isTimeBased,
+      };
+    });
+
+    const nextStore: ProgressiveOverloadStore = {
+      ...progressiveStore,
+      [day.id]: {
+        ...(progressiveStore[day.id] || {}),
+        [todayIso]: {
+          date: todayIso,
+          exercises: mergedExercises,
+        },
+      },
+    };
+    handleUpdateProgressiveStore(nextStore);
+    setAllSavedDayId(day.id);
+    window.setTimeout(() => {
+      setAllSavedDayId((prev) => (prev === day.id ? null : prev));
+    }, 2500);
   };
 
   const [workoutCustomizations, setWorkoutCustomizations] = useState<WorkoutCustomizations>(() => {
@@ -351,6 +509,10 @@ export default function App() {
     workoutPeriods?: any;
     weightPeriods?: any;
     gymSubscription?: GymSubscriptionState;
+    progressiveOverload?: ProgressiveOverloadStore;
+    overloadWeekConfig?: OverloadWeekConfig;
+    exerciseNotes?: Record<string, string>;
+    progressionPlans?: ProgressionPlanStore;
   }) => {
     if (restored.logs) {
       setLogs(restored.logs);
@@ -403,6 +565,19 @@ export default function App() {
     }
     if (restored.gymSubscription && restored.gymSubscription.expiryDate) {
       handleUpdateGymSubscription(restored.gymSubscription);
+    }
+    if (restored.progressiveOverload && typeof restored.progressiveOverload === 'object') {
+      handleUpdateProgressiveStore(restored.progressiveOverload);
+    }
+    if (restored.overloadWeekConfig && restored.overloadWeekConfig.anchorDate) {
+      handleUpdateWeekConfig(restored.overloadWeekConfig);
+    }
+    if (restored.exerciseNotes && typeof restored.exerciseNotes === 'object') {
+      setExerciseNotes(restored.exerciseNotes);
+      saveExerciseNotes(restored.exerciseNotes);
+    }
+    if (restored.progressionPlans && typeof restored.progressionPlans === 'object') {
+      handleUpdateProgressionPlans(restored.progressionPlans);
     }
   };
 
@@ -598,20 +773,35 @@ export default function App() {
     );
   }
 
-  // 2. FULL-SCREEN "UN MESE DOPO" PROGRESSION & TIMER VIEW (Replaces whole screen)
-  if (viewMode === 'month-after') {
+  // 1.5 FULL-SCREEN PROGRESSIVE OVERLOAD VIEW
+  if (viewMode === 'progressive') {
     return (
-      <MonthAfterView
-        days={workoutDays}
-        currentLogs={logs}
-        activeDayId={selectedDayId}
-        onBackToWorkout={() => setViewMode('workout')}
-        bodyWeight={bodyWeight}
-      />
+      <>
+        <ProgressiveOverloadView
+          days={workoutDays}
+          initialDayId={selectedDayId}
+          currentLogs={logs}
+          currentExerciseNotes={exerciseNotes}
+          store={progressiveStore}
+          weekConfig={weekConfig}
+          plans={progressionPlans}
+          onUpdateStore={handleUpdateProgressiveStore}
+          onUpdateWeekConfig={handleUpdateWeekConfig}
+          onUpdatePlans={handleUpdateProgressionPlans}
+          onApplyTargetToHome={handleApplyTargetToHome}
+          onBackToWorkout={() => setViewMode('workout')}
+          onOpenTutorial={(ex) => setActiveExerciseModal(ex)}
+        />
+        <ExerciseModal
+          exercise={activeExerciseModal}
+          onClose={() => setActiveExerciseModal(null)}
+          accentColor={currentDay.accentColor}
+        />
+      </>
     );
   }
 
-  // 3. FULL-SCREEN BODY WEIGHT VIEW (Replaces whole screen, dedicated page like MonthAfterView)
+  // 2. FULL-SCREEN BODY WEIGHT VIEW (Replaces whole screen)
   if (viewMode === 'weight') {
     return (
       <FullPageWeightView
@@ -692,13 +882,13 @@ export default function App() {
 
       {/* Main Container */}
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 py-5 space-y-6">
-        {/* Permanent iPhone-Style Body Weight Widget with Notes, Un Mese Dopo and Weight Section buttons */}
+        {/* Permanent iPhone-Style Body Weight Widget with Notes, Sovraccarico Progressivo and Weight Section buttons */}
         <BodyWeightWidget
           weight={bodyWeight}
           onUpdateWeight={handleUpdateBodyWeight}
           hasNotesForDay={hasNotesForDay}
           onOpenNotes={() => setViewMode('notes')}
-          onOpenMonthAfter={() => setViewMode('month-after')}
+          onOpenProgressiveOverload={() => setViewMode('progressive')}
           onOpenWeightView={() => setViewMode('weight')}
           activeDayName={currentDay.dayName}
         />
@@ -736,6 +926,14 @@ export default function App() {
                     onChange={(val) => handleUpdateDayField(currentDay.id, 'estimatedDuration', val)}
                   />
                 </span>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('progressive')}
+                  className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500/20 border border-amber-500/35 text-amber-300 hover:bg-amber-500/30 transition cursor-pointer"
+                  title="Vedi o imposta numero settimana nel Sovraccarico Progressivo"
+                >
+                  Settimana #{getWeekNumberForDate(getTodayIsoDate(), weekConfig)}
+                </button>
               </div>
 
               <InlineEditable
@@ -776,27 +974,52 @@ export default function App() {
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={handleCopyDayForAI}
-                className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition active:scale-[0.98] cursor-pointer ${
-                  copiedDayId === currentDay.id
-                    ? 'bg-emerald-500/20 border-emerald-500/60 text-emerald-300 shadow-lg shadow-emerald-950/30'
-                    : 'bg-zinc-900 hover:bg-zinc-800 border-zinc-700/80 hover:border-zinc-500 text-zinc-100 shadow-md'
-                }`}
-              >
-                {copiedDayId === currentDay.id ? (
-                  <>
-                    <Check className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>Scheda {currentDay.dayName} copiata!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-4 h-4 text-red-400 shrink-0" />
-                    <span>Copia {currentDay.dayName} per AI</span>
-                  </>
-                )}
-              </button>
+              <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+                <button
+                  type="button"
+                  onClick={() => handleSaveAllDayToProgressive(currentDay)}
+                  className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black border transition active:scale-[0.98] cursor-pointer shadow-md ${
+                    allSavedDayId === currentDay.id
+                      ? 'bg-emerald-500 border-emerald-400 text-black'
+                      : 'bg-emerald-600 hover:bg-emerald-500 border-emerald-500/80 text-white'
+                  }`}
+                  title={`Salva subito tutti gli esercizi di ${currentDay.dayName} nel Sovraccarico Progressivo`}
+                >
+                  {allSavedDayId === currentDay.id ? (
+                    <>
+                      <Check className="w-4 h-4 stroke-[3] shrink-0" />
+                      <span>Salvati tutti ({currentDay.exercises.length})!</span>
+                    </>
+                  ) : (
+                    <>
+                      <TrendingUp className="w-4 h-4 shrink-0" />
+                      <span>Salva tutto ({currentDay.dayName})</span>
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleCopyDayForAI}
+                  className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition active:scale-[0.98] cursor-pointer ${
+                    copiedDayId === currentDay.id
+                      ? 'bg-emerald-500/20 border-emerald-500/60 text-emerald-300 shadow-lg shadow-emerald-950/30'
+                      : 'bg-zinc-900 hover:bg-zinc-800 border-zinc-700/80 hover:border-zinc-500 text-zinc-100 shadow-md'
+                  }`}
+                >
+                  {copiedDayId === currentDay.id ? (
+                    <>
+                      <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                      <span>Scheda {currentDay.dayName} copiata!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-4 h-4 text-red-400 shrink-0" />
+                      <span>Copia {currentDay.dayName} per AI</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
           </div>
 
@@ -831,6 +1054,14 @@ export default function App() {
           <div className="space-y-4">
             {currentDay.exercises.map((exercise, index) => {
               const currentExerciseLogs = logs[exercise.id] || [];
+              const latestSavedDate = getLatestSavedDateForExercise(
+                progressiveStore,
+                currentDay.id,
+                exercise.id
+              );
+              const lastSavedLabel = latestSavedDate
+                ? `${formatItalianShortDate(latestSavedDate)} • S#${getWeekNumberForDate(latestSavedDate, weekConfig)}`
+                : null;
 
               return (
                 <ExerciseCard
@@ -845,6 +1076,10 @@ export default function App() {
                   accentColor={currentDay.accentColor}
                   isInlineEditing={isInlineEditing}
                   onUpdateExerciseField={handleUpdateExerciseField}
+                  exerciseNote={exerciseNotes[exercise.id] || ''}
+                  onUpdateExerciseNote={handleUpdateExerciseNote}
+                  onSaveToProgressive={handleSaveExerciseToProgressive}
+                  lastSavedLabel={lastSavedLabel}
                 />
               );
             })}

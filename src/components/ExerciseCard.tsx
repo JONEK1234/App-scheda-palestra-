@@ -10,7 +10,10 @@ import {
   Dumbbell, 
   Flame, 
   ChevronRight, 
-  Pencil 
+  Pencil,
+  Save,
+  MessageSquare,
+  StickyNote
 } from 'lucide-react';
 import { Exercise, StoredSetLog } from '../types/workout';
 import { ExerciseIllustration } from './ExerciseIllustration';
@@ -34,6 +37,10 @@ interface ExerciseCardProps {
   onEditExerciseText?: (exercise: Exercise) => void;
   isInlineEditing?: boolean;
   onUpdateExerciseField?: (exerciseId: string, field: string, value: string) => void;
+  exerciseNote?: string;
+  onUpdateExerciseNote?: (exerciseId: string, note: string) => void;
+  onSaveToProgressive?: (exercise: Exercise) => void;
+  lastSavedLabel?: string | null;
 }
 
 export const ExerciseCard: React.FC<ExerciseCardProps> = ({
@@ -48,6 +55,10 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
   onEditExerciseText,
   isInlineEditing = false,
   onUpdateExerciseField,
+  exerciseNote = '',
+  onUpdateExerciseNote,
+  onSaveToProgressive,
+  lastSavedLabel = null,
 }) => {
   // Local state for countdown on time-based exercises (Tappeto, Plank, Cyclette, Vogatore)
   const [timeRemaining, setTimeRemaining] = useState<number>(exercise.timeDurationSeconds || 0);
@@ -57,6 +68,18 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
   );
   const [imgRetryTick, setImgRetryTick] = useState<number>(0);
   const [imgFailed, setImgFailed] = useState<boolean>(false);
+  const [openSetNoteIdx, setOpenSetNoteIdx] = useState<number | null>(null);
+  const [isExerciseNoteOpen, setIsExerciseNoteOpen] = useState<boolean>(false);
+  const [justSaved, setJustSaved] = useState<boolean>(false);
+
+  const handleSaveExercise = () => {
+    if (!onSaveToProgressive) return;
+    onSaveToProgressive(exercise);
+    setJustSaved(true);
+    setOpenSetNoteIdx(null);
+    setIsExerciseNoteOpen(false);
+    window.setTimeout(() => setJustSaved(false), 2200);
+  };
 
   // Restore saved photo tab when exercise changes or syncs from modal
   useEffect(() => {
@@ -388,22 +411,22 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
                 <RotateCcw className="w-3.5 h-3.5" />
               </button>
 
-              <button
-                onClick={() => {
-                  const nowCompleted = !(setLogs[0]?.completed);
-                  onUpdateSetLog(exercise.id, 0, { completed: nowCompleted });
-                }}
-                className={`p-1.5 rounded-lg border text-xs font-bold transition flex items-center gap-1 ${
-                  setLogs[0]?.completed
-                    ? 'bg-emerald-500 text-black border-emerald-400'
-                    : 'bg-zinc-800 text-zinc-300 border-zinc-700 hover:text-white'
-                }`}
-                title="Segna come completato"
-              >
-                <Check className="w-4 h-4 stroke-[3]" />
-              </button>
+                <button
+                  onClick={() => {
+                    const nowCompleted = !(setLogs[0]?.completed);
+                    onUpdateSetLog(exercise.id, 0, { completed: nowCompleted });
+                  }}
+                  className={`p-1.5 rounded-lg border text-xs font-bold transition flex items-center gap-1 ${
+                    setLogs[0]?.completed
+                      ? 'bg-emerald-500 text-black border-emerald-400'
+                      : 'bg-zinc-800 text-zinc-300 border-zinc-700 hover:text-white'
+                  }`}
+                  title="Segna come completato"
+                >
+                  <Check className="w-4 h-4 stroke-[3]" />
+                </button>
+              </div>
             </div>
-          </div>
         ) : (
           /* Sets & Reps Table */
           <div className="space-y-2.5">
@@ -455,99 +478,151 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
               const currentLog = setLogs[sIdx] || {
                 weight: exercise.defaultWeightKg !== undefined ? String(exercise.defaultWeightKg) : '',
                 reps: String(exercise.defaultReps).split('+')[0].trim(),
-                completed: false
+                completed: false,
+                note: '',
               };
+              const hasSetNote = Boolean(currentLog.note && currentLog.note.trim().length > 0);
+              const isSetNoteExpanded = openSetNoteIdx === sIdx;
 
               return (
                 <div
                   key={sIdx}
-                  className={`grid grid-cols-12 gap-2 items-center px-3 py-2 rounded-xl transition border ${
+                  className={`rounded-xl transition border overflow-hidden ${
                     currentLog.completed
                       ? 'bg-emerald-950/20 border-emerald-500/30 text-white'
                       : 'bg-zinc-900/60 border-zinc-800/80 text-zinc-200'
                   }`}
                 >
-                  {/* Set Name */}
-                  <div className="col-span-3 flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-zinc-700" />
-                    <span className="text-xs font-bold text-zinc-200">
-                      Serie {sIdx + 1}
-                    </span>
-                  </div>
+                  <div className="grid grid-cols-12 gap-2 items-center px-3 py-2">
+                    {/* Set Name */}
+                    <div className="col-span-3 flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-zinc-700 shrink-0" />
+                      <span className="text-xs font-bold text-zinc-200 truncate">
+                        Serie {sIdx + 1}
+                      </span>
+                    </div>
 
-                  {/* Weight Input with quick stepper buttons */}
-                  <div className="col-span-4 sm:col-span-3 flex items-center justify-center gap-1">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const currentVal = parseFloat(currentLog.weight || '0') || 0;
-                        const nextVal = Math.max(0, currentVal - 1);
-                        onUpdateSetLog(exercise.id, sIdx, { weight: nextVal === 0 ? '' : String(nextVal) });
-                      }}
-                      className="w-5 h-5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white flex items-center justify-center text-xs font-bold cursor-pointer"
-                      title="-1 kg"
-                    >
-                      -
-                    </button>
-                    <input
-                      type="text"
-                      inputMode="decimal"
-                      placeholder={exercise.defaultWeightKg !== undefined ? String(exercise.defaultWeightKg) : 'kg'}
-                      value={currentLog.weight}
-                      onChange={(e) =>
-                        onUpdateSetLog(exercise.id, sIdx, { weight: e.target.value })
-                      }
-                      className="w-12 sm:w-14 text-center bg-zinc-950/80 border border-zinc-800 focus:border-red-500 rounded-lg py-1 text-xs font-mono font-bold text-white focus:outline-none"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const currentVal = parseFloat(currentLog.weight || '0') || 0;
-                        const nextVal = currentVal + 1;
-                        onUpdateSetLog(exercise.id, sIdx, { weight: String(nextVal) });
-                      }}
-                      className="w-5 h-5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white flex items-center justify-center text-xs font-bold cursor-pointer"
-                      title="+1 kg"
-                    >
-                      +
-                    </button>
-                  </div>
-
-                  {/* Reps Input */}
-                  <div className="col-span-3 sm:col-span-3 flex justify-center">
-                    <div className="relative w-full max-w-[70px]">
+                    {/* Weight Input with quick stepper buttons */}
+                    <div className="col-span-4 sm:col-span-3 flex items-center justify-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const currentVal = parseFloat(currentLog.weight || '0') || 0;
+                          const nextVal = Math.max(0, currentVal - 1);
+                          onUpdateSetLog(exercise.id, sIdx, { weight: nextVal === 0 ? '' : String(nextVal) });
+                        }}
+                        className="w-5 h-5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white flex items-center justify-center text-xs font-bold cursor-pointer"
+                        title="-1 kg"
+                      >
+                        -
+                      </button>
                       <input
                         type="text"
-                        placeholder={String(exercise.defaultReps)}
-                        value={currentLog.reps}
+                        inputMode="decimal"
+                        placeholder={exercise.defaultWeightKg !== undefined ? String(exercise.defaultWeightKg) : 'kg'}
+                        value={currentLog.weight}
                         onChange={(e) =>
-                          onUpdateSetLog(exercise.id, sIdx, { reps: e.target.value })
+                          onUpdateSetLog(exercise.id, sIdx, { weight: e.target.value })
                         }
-                        className="w-full text-center bg-zinc-950/80 border border-zinc-800 focus:border-red-500 rounded-lg py-1 text-xs font-mono font-bold text-white focus:outline-none"
+                        className="w-12 sm:w-14 text-center bg-zinc-950/80 border border-zinc-800 focus:border-red-500 rounded-lg py-1 text-xs font-mono font-bold text-white focus:outline-none"
                       />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const currentVal = parseFloat(currentLog.weight || '0') || 0;
+                          const nextVal = currentVal + 1;
+                          onUpdateSetLog(exercise.id, sIdx, { weight: String(nextVal) });
+                        }}
+                        className="w-5 h-5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white flex items-center justify-center text-xs font-bold cursor-pointer"
+                        title="+1 kg"
+                      >
+                        +
+                      </button>
+                    </div>
+
+                    {/* Reps Input */}
+                    <div className="col-span-3 sm:col-span-3 flex justify-center">
+                      <div className="relative w-full max-w-[70px]">
+                        <input
+                          type="text"
+                          placeholder={String(exercise.defaultReps)}
+                          value={currentLog.reps}
+                          onChange={(e) =>
+                            onUpdateSetLog(exercise.id, sIdx, { reps: e.target.value })
+                          }
+                          className="w-full text-center bg-zinc-950/80 border border-zinc-800 focus:border-red-500 rounded-lg py-1 text-xs font-mono font-bold text-white focus:outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Note Toggle + Complete Checkbox */}
+                    <div className="col-span-2 sm:col-span-3 flex items-center justify-end gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setOpenSetNoteIdx(isSetNoteExpanded ? null : sIdx)}
+                        className={`w-7 h-7 rounded-lg flex items-center justify-center transition cursor-pointer border ${
+                          hasSetNote || isSetNoteExpanded
+                            ? 'bg-amber-500/20 border-amber-500/40 text-amber-300'
+                            : 'bg-zinc-900 border-zinc-800 text-zinc-500 hover:text-zinc-200'
+                        }`}
+                        title={hasSetNote ? 'Modifica nota serie' : 'Aggiungi nota serie'}
+                        aria-label={`Nota serie ${sIdx + 1}`}
+                      >
+                        <MessageSquare className="w-3.5 h-3.5" />
+                      </button>
+
+                      <button
+                        onClick={() => {
+                          const newCompleted = !currentLog.completed;
+                          onUpdateSetLog(exercise.id, sIdx, { completed: newCompleted });
+                          if (newCompleted) {
+                            onTriggerRestTimer(exercise.defaultRestSeconds);
+                          }
+                        }}
+                        className={`w-8 h-8 rounded-lg flex items-center justify-center transition active:scale-90 cursor-pointer ${
+                          currentLog.completed
+                            ? 'bg-emerald-500 text-black shadow-md shadow-emerald-500/30'
+                            : 'bg-zinc-800 text-zinc-400 hover:text-white hover:bg-zinc-700 border border-zinc-700'
+                        }`}
+                        aria-label={`Completata serie ${sIdx + 1}`}
+                      >
+                        <Check className="w-4 h-4 stroke-[3]" />
+                      </button>
                     </div>
                   </div>
 
-                  {/* Complete Checkbox & Rest trigger */}
-                  <div className="col-span-2 sm:col-span-3 flex items-center justify-end gap-1.5">
-                    <button
-                      onClick={() => {
-                        const newCompleted = !currentLog.completed;
-                        onUpdateSetLog(exercise.id, sIdx, { completed: newCompleted });
-                        if (newCompleted) {
-                          onTriggerRestTimer(exercise.defaultRestSeconds);
+                  {/* Per-set note input (only when expanded) or saved note display (only when non-empty) */}
+                  {isSetNoteExpanded ? (
+                    <div className="px-3 pb-2.5 pt-1 border-t border-zinc-800/60 flex items-center gap-2 bg-zinc-950/50">
+                      <input
+                        type="text"
+                        autoFocus
+                        value={currentLog.note || ''}
+                        onChange={(e) =>
+                          onUpdateSetLog(exercise.id, sIdx, { note: e.target.value })
                         }
-                      }}
-                      className={`w-8 h-8 rounded-lg flex items-center justify-center transition active:scale-90 cursor-pointer ${
-                        currentLog.completed
-                          ? 'bg-emerald-500 text-black shadow-md shadow-emerald-500/30'
-                          : 'bg-zinc-800 text-zinc-400 hover:text-white hover:bg-zinc-700 border border-zinc-700'
-                      }`}
-                      aria-label={`Completata serie ${sIdx + 1}`}
+                        onKeyDown={(e) => e.key === 'Enter' && setOpenSetNoteIdx(null)}
+                        placeholder={`Nota per serie ${sIdx + 1} (es. ultimo sforzo, fermo 1")...`}
+                        className="flex-1 bg-zinc-900 border border-zinc-700 focus:border-amber-500 rounded-lg px-2.5 py-1 text-[11px] text-zinc-100 placeholder:text-zinc-500 focus:outline-none"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setOpenSetNoteIdx(null)}
+                        className="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] font-bold text-zinc-200 cursor-pointer"
+                      >
+                        Ok
+                      </button>
+                    </div>
+                  ) : hasSetNote ? (
+                    <button
+                      type="button"
+                      onClick={() => setOpenSetNoteIdx(sIdx)}
+                      className="w-full text-left px-3 pb-2 pt-0.5 flex items-start gap-1.5 text-[11px] text-amber-300/90 hover:text-amber-200 cursor-pointer"
                     >
-                      <Check className="w-4 h-4 stroke-[3]" />
+                      <MessageSquare className="w-3 h-3 shrink-0 mt-0.5" />
+                      <span className="leading-snug">{currentLog.note}</span>
                     </button>
-                  </div>
+                  ) : null}
                 </div>
               );
             })}
@@ -559,7 +634,6 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
                 <span>Recupero consigliato: <strong>{exercise.defaultRestSeconds}s</strong></span>
               </span>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] text-zinc-400">💾 Salvataggio kg automatico</span>
                 <button
                   onClick={() => onTriggerRestTimer(exercise.defaultRestSeconds)}
                   className="text-red-400 hover:text-red-300 font-semibold cursor-pointer"
@@ -567,6 +641,103 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
                   Avvia timer ({exercise.defaultRestSeconds}s)
                 </button>
               </div>
+            </div>
+          </div>
+        )}
+
+        {/* Optional Exercise Note + Save to Sovraccarico Progressivo Bar */}
+        {(onSaveToProgressive || onUpdateExerciseNote) && (
+          <div className="mt-3 pt-2.5 border-t border-zinc-900 space-y-2">
+            {/* Show exercise note input when opened */}
+            {isExerciseNoteOpen && onUpdateExerciseNote ? (
+              <div className="flex flex-col gap-1.5 bg-zinc-900/70 border border-amber-500/30 rounded-xl p-2.5">
+                <textarea
+                  rows={2}
+                  autoFocus
+                  value={exerciseNote}
+                  onChange={(e) => onUpdateExerciseNote(exercise.id, e.target.value)}
+                  placeholder={`Nota per ${exercise.name} (opzionale)...`}
+                  className="w-full bg-zinc-950 border border-zinc-800 focus:border-amber-500 rounded-lg px-2.5 py-1.5 text-xs text-zinc-100 placeholder:text-zinc-500 focus:outline-none resize-none"
+                />
+                <div className="flex items-center justify-between">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onUpdateExerciseNote(exercise.id, '');
+                      setIsExerciseNoteOpen(false);
+                    }}
+                    className="text-[11px] text-zinc-400 hover:text-rose-400 cursor-pointer"
+                  >
+                    Rimuovi nota
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setIsExerciseNoteOpen(false)}
+                    className="px-3 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-white cursor-pointer"
+                  >
+                    Chiudi
+                  </button>
+                </div>
+              </div>
+            ) : exerciseNote.trim().length > 0 && onUpdateExerciseNote ? (
+              <button
+                type="button"
+                onClick={() => setIsExerciseNoteOpen(true)}
+                className="w-full text-left px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-start gap-2 text-xs text-amber-200 hover:border-amber-400/50 transition cursor-pointer"
+              >
+                <StickyNote className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                <span className="leading-snug flex-1">{exerciseNote}</span>
+              </button>
+            ) : null}
+
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <div className="flex items-center gap-2 min-w-0">
+                {onUpdateExerciseNote && !isExerciseNoteOpen && (
+                  <button
+                    type="button"
+                    onClick={() => setIsExerciseNoteOpen(true)}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold border transition cursor-pointer ${
+                      exerciseNote.trim().length > 0
+                        ? 'bg-amber-500/15 border-amber-500/35 text-amber-300 hover:bg-amber-500/25'
+                        : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
+                    }`}
+                  >
+                    <StickyNote className="w-3 h-3" />
+                    <span>{exerciseNote.trim().length > 0 ? 'Modifica nota' : '+ Nota'}</span>
+                  </button>
+                )}
+
+                {lastSavedLabel && (
+                  <span className="text-[10px] text-zinc-400 truncate">
+                    Salvato: <strong className="text-zinc-200">{lastSavedLabel}</strong>
+                  </span>
+                )}
+              </div>
+
+              {onSaveToProgressive && (
+                <button
+                  type="button"
+                  onClick={handleSaveExercise}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-black transition active:scale-95 cursor-pointer shadow-sm ${
+                    justSaved
+                      ? 'bg-emerald-500 text-black'
+                      : 'bg-emerald-600 hover:bg-emerald-500 text-white'
+                  }`}
+                  title="Salva kg, reps e note di oggi nel Sovraccarico Progressivo"
+                >
+                  {justSaved ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 stroke-[3]" />
+                      <span>Salvato!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Save className="w-3.5 h-3.5" />
+                      <span>Salva</span>
+                    </>
+                  )}
+                </button>
+              )}
             </div>
           </div>
         )}

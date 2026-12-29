@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { Scale, Plus, Minus, Edit3, Check, TrendingUp, Sparkles, FileText, Clock, Calendar } from 'lucide-react';
+import { Scale, Plus, Minus, Edit3, Check, TrendingUp, FileText, Calendar } from 'lucide-react';
 
 interface BodyWeightWidgetProps {
   weight: string;
   onUpdateWeight: (newWeight: string) => void;
   hasNotesForDay?: boolean;
   onOpenNotes?: () => void;
-  onOpenMonthAfter?: () => void;
+  onOpenProgressiveOverload?: () => void;
   onOpenWeightView?: () => void;
   activeDayName?: string;
 }
@@ -16,7 +16,7 @@ export const BodyWeightWidget: React.FC<BodyWeightWidgetProps> = ({
   onUpdateWeight,
   hasNotesForDay = false,
   onOpenNotes,
-  onOpenMonthAfter,
+  onOpenProgressiveOverload,
   onOpenWeightView,
   activeDayName = 'Lunedì',
 }) => {
@@ -134,7 +134,7 @@ export const BodyWeightWidget: React.FC<BodyWeightWidgetProps> = ({
           </div>
         </div>
 
-        {/* Right: Schematic Controls (iPhone Style Stepper & Edit) + Note & Un Mese Dopo */}
+        {/* Right: Schematic Controls (iPhone Style Stepper & Edit) + Note */}
         <div className="w-full sm:w-auto flex flex-col sm:items-end gap-2.5">
           {isEditing ? (
             <div className="flex items-center gap-2 bg-zinc-900 border border-red-500/50 p-2 rounded-2xl w-full sm:w-auto shadow-lg animate-fade-in">
@@ -242,16 +242,16 @@ export const BodyWeightWidget: React.FC<BodyWeightWidgetProps> = ({
                 </button>
               )}
 
-              {/* "Un Mese Dopo" Button with timer icon */}
-              {onOpenMonthAfter && (
+              {/* "Sovraccarico Progressivo" Button */}
+              {onOpenProgressiveOverload && (
                 <button
                   type="button"
-                  onClick={onOpenMonthAfter}
+                  onClick={onOpenProgressiveOverload}
                   className="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 hover:text-white text-xs font-bold flex items-center gap-1.5 transition active:scale-95 cursor-pointer shadow-sm"
-                  title="Apri Sezione 'Un Mese Dopo' (Confronto pesi e countdown)"
+                  title="Apri Sovraccarico Progressivo (Cronologia per giorno e settimane)"
                 >
-                  <Clock className="w-3.5 h-3.5 text-amber-400" />
-                  <span className="whitespace-nowrap">Un Mese Dopo</span>
+                  <TrendingUp className="w-3.5 h-3.5 text-amber-400" />
+                  <span className="whitespace-nowrap">Sovraccarico Progressivo</span>
                 </button>
               )}
             </div>
