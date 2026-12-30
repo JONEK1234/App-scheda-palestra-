@@ -284,7 +284,7 @@ export const BackupModal: React.FC<BackupModalProps> = ({
       style={{ WebkitOverflowScrolling: 'touch' }}
     >
       {/* Top Sticky Header */}
-      <header className="sticky top-0 z-30 bg-zinc-950/95 border-b border-zinc-800 backdrop-blur-md px-4 sm:px-6 py-3.5 shrink-0 shadow-lg">
+      <header className="sticky top-0 z-30 bg-zinc-950/95 border-b border-zinc-800 backdrop-blur-md px-4 sm:px-6 pb-3.5 safe-top-header shrink-0 shadow-lg">
         <div className="max-w-3xl mx-auto flex items-center justify-between gap-3">
           <button
             type="button"

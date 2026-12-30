@@ -45,8 +45,8 @@ export const Header: React.FC<HeaderProps> = ({
   const isSoon = daysRemaining >= 0 && daysRemaining <= 7;
 
   return (
-    <header className="sticky top-0 z-30 bg-zinc-950/90 border-b border-zinc-800/80 backdrop-blur-md">
-      <div className="max-w-4xl mx-auto px-4 py-3">
+    <header className="sticky top-0 z-30 bg-zinc-950/95 border-b border-zinc-800/80 backdrop-blur-md safe-top-header-compact">
+      <div className="max-w-4xl mx-auto px-4 pb-3">
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
           {/* Logo, Brand & Clickable Subscription Expiration Date */}
           <div className="flex items-center justify-between gap-2.5 min-w-0">

@@ -1,1 +1,20 @@
 @import "tailwindcss";
+
+/* Safe-area spacing for iPhone Dynamic Island / notch / standalone PWA */
+.safe-top-header {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 0.875rem);
+}
+
+.safe-top-header-compact {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
+}
+
+.safe-top-modal {
+  padding-top: max(env(safe-area-inset-top, 0px), 0.75rem);
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 0.75rem);
+}
+
+.safe-bottom-pad {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 2rem);
+}
+

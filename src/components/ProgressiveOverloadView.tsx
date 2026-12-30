@@ -407,7 +407,7 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
       style={{ WebkitOverflowScrolling: 'touch' }}
     >
       {/* Top Sticky Header */}
-      <header className="sticky top-0 z-30 bg-zinc-950/95 border-b border-zinc-800 backdrop-blur-md px-4 sm:px-6 py-3.5 shadow-lg">
+      <header className="sticky top-0 z-30 bg-zinc-950/95 border-b border-zinc-800 backdrop-blur-md px-4 sm:px-6 pb-3.5 safe-top-header shadow-lg">
         <div className="max-w-4xl mx-auto flex items-center justify-between gap-2.5">
           <button
             type="button"
@@ -441,7 +441,7 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
         </div>
       </header>
 
-      <main className="flex-1 max-w-4xl w-full mx-auto px-4 pt-5 pb-12 space-y-5">
+      <main className="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-4 pt-3.5 pb-10 space-y-3.5">
         {/* Mobile Title */}
         <div className="sm:hidden flex items-center gap-2 px-1">
           <TrendingUp className="w-5 h-5 text-amber-400 shrink-0" />
@@ -901,7 +901,7 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
         </div>
 
         {/* Hero Summary Card (Same graphic style as Home Hero) */}
-        <div className="relative rounded-3xl bg-gradient-to-br from-zinc-900 via-zinc-950 to-black border border-zinc-800 p-5 sm:p-6 shadow-2xl overflow-hidden">
+        <div className="relative rounded-2xl bg-gradient-to-br from-zinc-900 via-zinc-950 to-black border border-zinc-700/80 p-3.5 sm:p-4 shadow-xl overflow-hidden">
           <div
             className="absolute -top-24 -right-24 w-64 h-64 rounded-full blur-3xl opacity-20 pointer-events-none"
             style={{ backgroundColor: selectedDay.accentColor }}
@@ -1006,7 +1006,7 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
             </div>
           </div>
         ) : (
-          <div className="space-y-4">
+          <div className="space-y-3">
             {selectedDay.exercises.map((exercise, exIdx) => {
               const snapshot = activeEntry?.exercises[exercise.id];
               const prevSnapshot = previousEntry?.exercises[exercise.id];
@@ -1027,33 +1027,33 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
                 >
                   {/* Top Banner if Superset */}
                   {exercise.isSuperset && (
-                    <div className="bg-gradient-to-r from-red-950/80 to-zinc-900 border-b border-red-500/30 px-3.5 py-1.5 flex items-center justify-between text-xs">
+                    <div className="bg-gradient-to-r from-red-950/80 to-zinc-900 border-b border-red-500/30 px-3 py-1 flex items-center justify-between text-[11px]">
                       <div className="flex items-center gap-1.5 text-red-400 font-bold tracking-wide">
-                        <Layers className="w-3.5 h-3.5" />
+                        <Layers className="w-3 h-3" />
                         <span>SUPERSET</span>
                       </div>
-                      <span className="text-[11px] text-zinc-400 truncate max-w-[220px]">
+                      <span className="text-[10px] text-zinc-400 truncate max-w-[210px]">
                         {exercise.supersetNote || 'Esegui in sequenza senza pausa'}
                       </span>
                     </div>
                   )}
 
                   {/* Card Header (Matches Home ExerciseCard) */}
-                  <div className="p-4 sm:p-5 flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
-                    <div className="flex items-start gap-3.5 flex-1 min-w-0">
+                  <div className="px-3.5 py-2.5 sm:px-4 sm:py-3 flex flex-col sm:flex-row gap-2 items-start sm:items-center justify-between">
+                    <div className="flex items-start gap-2.5 flex-1 min-w-0">
                       <div
-                        className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 font-bold text-sm ${
+                        className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 font-bold text-xs ${
                           snapshot
                             ? 'bg-emerald-500 text-black shadow-md shadow-emerald-500/20'
                             : 'bg-zinc-900 border border-zinc-800 text-zinc-500'
                         }`}
                       >
-                        {snapshot ? <Check className="w-5 h-5 stroke-[3]" /> : exIdx + 1}
+                        {snapshot ? <Check className="w-4 h-4 stroke-[3]" /> : exIdx + 1}
                       </div>
 
                       <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 flex-wrap mb-1">
-                          <span className="px-2 py-0.5 rounded-md bg-zinc-900 border border-zinc-800 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                        <div className="flex items-center gap-1.5 flex-wrap mb-0.5">
+                          <span className="px-1.5 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-[9px] font-bold uppercase tracking-wider text-zinc-400">
                             {exercise.category}
                           </span>
                           <span
@@ -1100,12 +1100,12 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
                             )}
                         </div>
 
-                        <h3 className="text-base sm:text-lg font-bold text-white tracking-tight leading-snug">
+                        <h3 className="text-[15px] sm:text-base font-bold text-white tracking-tight leading-snug">
                           {exercise.name}
                         </h3>
 
                         {snapshot?.savedTimeLabel && (
-                          <span className="text-[11px] text-zinc-400 inline-flex items-center gap-1 mt-0.5">
+                          <span className="text-[10px] text-zinc-400 inline-flex items-center gap-1 mt-0.5">
                             <Clock className="w-3 h-3 text-zinc-500" />
                             <span>Salvato il {formatItalianShortDate(activeDate)} alle {snapshot.savedTimeLabel}</span>
                           </span>
@@ -1124,10 +1124,10 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
                             startEditSnapshot(exercise, snapshot);
                           }
                         }}
-                        className={`p-2 rounded-xl border transition cursor-pointer ${
+                        className={`p-1.5 rounded-lg border transition cursor-pointer ${
                           isEditing
                             ? 'bg-amber-500 text-black border-amber-400'
-                            : 'bg-zinc-900 hover:bg-zinc-800 border-zinc-800 text-zinc-400 hover:text-amber-400'
+                            : 'bg-zinc-900 hover:bg-zinc-800 border-zinc-700 text-zinc-300 hover:text-amber-400'
                         }`}
                         title={isEditing ? 'Annulla modifica' : 'Modifica dati e note'}
                       >
@@ -1142,10 +1142,10 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
                               confirmDeleteExerciseId === exercise.id ? null : exercise.id
                             )
                           }
-                          className={`p-2 rounded-xl border transition cursor-pointer ${
+                          className={`p-1.5 rounded-lg border transition cursor-pointer ${
                             confirmDeleteExerciseId === exercise.id
                               ? 'bg-rose-600 text-white border-rose-500'
-                              : 'bg-zinc-900 hover:bg-rose-950/40 border-zinc-800 hover:border-rose-500/40 text-zinc-400 hover:text-rose-400'
+                              : 'bg-zinc-900 hover:bg-rose-950/40 border-zinc-700 hover:border-rose-500/40 text-zinc-300 hover:text-rose-400'
                           }`}
                           title="Elimina questo salvataggio"
                         >
@@ -1156,7 +1156,7 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
                       <button
                         type="button"
                         onClick={() => onOpenTutorial(exercise)}
-                        className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 text-xs font-semibold hover:text-white transition cursor-pointer"
+                        className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 text-[11px] font-semibold hover:text-white transition cursor-pointer"
                       >
                         <HelpCircle className="w-3.5 h-3.5 text-red-500" />
                         <span>Guida</span>
@@ -1190,7 +1190,7 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
                   )}
 
                   {/* Body: Edit Mode, Saved Read View, or Unsaved State */}
-                  <div className="px-4 sm:px-5 pb-5 pt-3 border-t border-zinc-700/70">
+                  <div className="px-3 sm:px-4 pb-3.5 pt-2 border-t border-zinc-700/70">
                     {isEditing ? (
                       <div className="space-y-2.5">
                         {/* Inline Date Editor for single exercise */}
@@ -1542,27 +1542,27 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
                         </button>
                       </div>
                     ) : exercise.isTimeBased ? (
-                      <div className="space-y-2.5">
-                        <div className="rounded-2xl bg-zinc-900/90 border-2 border-zinc-600/75 p-2 grid grid-cols-12 gap-2 items-stretch">
-                          <div className="col-span-7 rounded-xl bg-zinc-950 border border-zinc-500/75 px-3 py-2.5 flex items-center">
+                      <div className="space-y-1.5">
+                        <div className="rounded-xl bg-zinc-900/90 border-2 border-zinc-600/75 p-1.5 grid grid-cols-12 gap-1.5 items-stretch">
+                          <div className="col-span-7 rounded-lg bg-zinc-950 border border-zinc-500/75 px-2.5 py-1.5 flex items-center">
                             <span className="text-xs font-bold text-zinc-100">Durata salvata</span>
                           </div>
-                          <div className="col-span-5 rounded-xl bg-zinc-950 border border-zinc-500/75 px-3 py-2.5 flex items-center justify-center">
-                            <span className="font-mono text-sm font-black text-white">
+                          <div className="col-span-5 rounded-lg bg-zinc-950 border border-zinc-500/75 px-2.5 py-1.5 flex items-center justify-center">
+                            <span className="font-mono text-xs sm:text-sm font-black text-white">
                               {snapshot.sets[0]?.reps || exercise.defaultReps}
                             </span>
                           </div>
                         </div>
                         {hasExerciseNote && (
-                          <div className="px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-400/55 flex items-start gap-2 text-xs text-amber-100">
+                          <div className="px-2.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/55 flex items-start gap-1.5 text-[11px] text-amber-100">
                             <StickyNote className="w-3.5 h-3.5 text-amber-300 shrink-0 mt-0.5" />
                             <span className="leading-snug">{snapshot.exerciseNote}</span>
                           </div>
                         )}
                       </div>
                     ) : (
-                      <div className="space-y-2.5">
-                        <div className="grid grid-cols-12 gap-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-zinc-300 px-2 pb-0.5">
+                      <div className="space-y-1.5">
+                        <div className="grid grid-cols-12 gap-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-300 px-1.5">
                           <span className="col-span-4 text-center">Serie</span>
                           <span className="col-span-5 text-center">Carico (kg)</span>
                           <span className="col-span-3 text-center">Reps</span>
@@ -1577,34 +1577,34 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
                           return (
                             <div
                               key={sIdx}
-                              className={`rounded-2xl border-2 p-2 transition-colors ${
+                              className={`rounded-xl border-2 p-1.5 transition-colors ${
                                 s.completed
                                   ? 'bg-emerald-950/30 border-emerald-500/65'
                                   : 'bg-zinc-900/90 border-zinc-600/75'
                               }`}
                             >
-                              <div className="grid grid-cols-12 gap-2 items-stretch">
+                              <div className="grid grid-cols-12 gap-1.5 items-stretch">
                                 {/* Box 1: Serie */}
                                 <div
-                                  className={`col-span-4 rounded-xl border px-2 py-2.5 flex items-center justify-center gap-1.5 ${
+                                  className={`col-span-4 rounded-lg border px-1.5 py-1.5 flex items-center justify-center gap-1.5 ${
                                     s.completed
                                       ? 'bg-emerald-950/55 border-emerald-400/65'
                                       : 'bg-zinc-950 border-zinc-500/75'
                                   }`}
                                 >
                                   <span
-                                    className={`w-2 h-2 rounded-full shrink-0 ${
+                                    className={`w-1.5 h-1.5 rounded-full shrink-0 ${
                                       s.completed ? 'bg-emerald-400' : 'bg-zinc-400'
                                     }`}
                                   />
-                                  <span className="text-xs font-bold text-white whitespace-nowrap">
+                                  <span className="text-[11px] sm:text-xs font-bold text-white whitespace-nowrap">
                                     Serie {sIdx + 1}
                                   </span>
                                 </div>
 
                                 {/* Box 2: Carico (kg) / Corpo libero / - */}
                                 <div
-                                  className={`col-span-5 rounded-xl border px-2 py-2.5 flex items-center justify-center ${
+                                  className={`col-span-5 rounded-lg border px-1.5 py-1.5 flex items-center justify-center ${
                                     s.completed
                                       ? 'bg-emerald-950/55 border-emerald-400/65'
                                       : 'bg-zinc-950 border-zinc-500/75'
@@ -1613,9 +1613,9 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
                                   <span
                                     className={`whitespace-nowrap ${
                                       isEmpty
-                                        ? 'font-mono text-sm font-bold text-zinc-400'
+                                        ? 'font-mono text-xs sm:text-sm font-bold text-zinc-400'
                                         : isBodyweight
-                                        ? 'text-xs font-black text-sky-300'
+                                        ? 'text-[11px] sm:text-xs font-black text-sky-300'
                                         : 'font-mono text-xs sm:text-sm font-black text-white'
                                     }`}
                                   >
@@ -1625,7 +1625,7 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
 
                                 {/* Box 3: Reps / - */}
                                 <div
-                                  className={`col-span-3 rounded-xl border px-2 py-2.5 flex items-center justify-center ${
+                                  className={`col-span-3 rounded-lg border px-1.5 py-1.5 flex items-center justify-center ${
                                     s.completed
                                       ? 'bg-emerald-950/55 border-emerald-400/65'
                                       : 'bg-zinc-950 border-zinc-500/75'
@@ -1634,7 +1634,7 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
                                   <span
                                     className={`font-mono whitespace-nowrap ${
                                       repsLabel === '-'
-                                        ? 'text-sm font-bold text-zinc-400'
+                                        ? 'text-xs sm:text-sm font-bold text-zinc-400'
                                         : 'text-xs sm:text-sm font-black text-white'
                                     }`}
                                   >
@@ -1645,8 +1645,8 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
 
                               {/* Per-set note inside its own crisp box, shown ONLY if non-empty */}
                               {hasSetNote && (
-                                <div className="mt-2 px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-400/55 flex items-start gap-1.5 text-[11px] text-amber-100">
-                                  <MessageSquare className="w-3.5 h-3.5 text-amber-300 shrink-0 mt-0.5" />
+                                <div className="mt-1.5 px-2.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/55 flex items-start gap-1.5 text-[11px] text-amber-100">
+                                  <MessageSquare className="w-3 h-3 text-amber-300 shrink-0 mt-0.5" />
                                   <span className="leading-snug">{s.note}</span>
                                 </div>
                               )}
@@ -1656,7 +1656,7 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
 
                         {/* Exercise note shown ONLY if non-empty */}
                         {hasExerciseNote && (
-                          <div className="px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-400/55 flex items-start gap-2 text-xs text-amber-100">
+                          <div className="px-2.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/55 flex items-start gap-1.5 text-[11px] text-amber-100">
                             <StickyNote className="w-3.5 h-3.5 text-amber-300 shrink-0 mt-0.5" />
                             <span className="leading-snug">{snapshot.exerciseNote}</span>
                           </div>

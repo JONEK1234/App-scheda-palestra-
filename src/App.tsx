@@ -641,6 +641,11 @@ export default function App() {
     }
   }, [logs]);
 
+  // Always start full-screen views at the very top so top navigation is immediately accessible
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [viewMode]);
+
   // Current active workout day data
   const currentDay = workoutDays.find((d) => d.id === selectedDayId) || workoutDays[0];
 
@@ -876,7 +881,7 @@ export default function App() {
 
       {/* Sticky Banner when Inline Editing is Active */}
       {isInlineEditing && (
-        <div className="sticky top-[58px] z-30 bg-amber-950/95 border-b border-amber-500/60 backdrop-blur-md px-4 py-3 shadow-2xl animate-fade-in">
+        <div className="sticky top-0 z-40 bg-amber-950/95 border-b border-amber-500/60 backdrop-blur-md px-4 pb-3 safe-top-header-compact shadow-2xl animate-fade-in">
           <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping" />

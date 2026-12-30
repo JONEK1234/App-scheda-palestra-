@@ -245,7 +245,7 @@ export const FullPageNotesView: React.FC<FullPageNotesViewProps> = ({
     return (
       <div className="min-h-screen bg-[#09090b] text-zinc-100 flex flex-col selection:bg-red-600 selection:text-white">
         {/* Full-width Top Navigation Bar */}
-        <header className="sticky top-0 z-30 bg-zinc-950/95 border-b border-zinc-800 backdrop-blur-md px-4 sm:px-6 py-3.5">
+        <header className="sticky top-0 z-30 bg-zinc-950/95 border-b border-zinc-800 backdrop-blur-md px-4 sm:px-6 pb-3.5 safe-top-header">
           <div className="max-w-4xl mx-auto flex items-center justify-between gap-3">
             <button
               onClick={() => setSelectedNote(null)}
@@ -763,7 +763,7 @@ export const FullPageNotesView: React.FC<FullPageNotesViewProps> = ({
   return (
     <div className="min-h-screen bg-[#09090b] text-zinc-100 flex flex-col selection:bg-red-600 selection:text-white">
       {/* Top Navigation Header */}
-      <header className="sticky top-0 z-30 bg-zinc-950/95 border-b border-zinc-800 backdrop-blur-md px-4 sm:px-6 py-3.5">
+      <header className="sticky top-0 z-30 bg-zinc-950/95 border-b border-zinc-800 backdrop-blur-md px-4 sm:px-6 pb-3.5 safe-top-header">
         <div className="max-w-4xl mx-auto flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <button
@@ -1359,7 +1359,7 @@ export const FullPageNotesView: React.FC<FullPageNotesViewProps> = ({
           style={{ WebkitOverflowScrolling: 'touch' }}
         >
           {/* Top Sticky Header */}
-          <header className="sticky top-0 z-30 bg-zinc-950/95 border-b border-zinc-800 backdrop-blur-md px-4 sm:px-6 py-3.5 shrink-0 shadow-lg">
+          <header className="sticky top-0 z-30 bg-zinc-950/95 border-b border-zinc-800 backdrop-blur-md px-4 sm:px-6 pb-3.5 safe-top-header shrink-0 shadow-lg">
             <div className="max-w-3xl mx-auto flex items-center justify-between gap-3">
               <button
                 type="button"

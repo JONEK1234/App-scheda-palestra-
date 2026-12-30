@@ -236,9 +236,9 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md overflow-y-auto animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 safe-top-modal bg-black/85 backdrop-blur-md overflow-y-auto animate-fade-in">
       <div
-        className="w-full max-w-2xl bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden relative my-auto max-h-[92vh] flex flex-col"
+        className="w-full max-w-2xl bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden relative my-auto max-h-[88dvh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Bar */}
@@ -650,7 +650,7 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
           onClick={(e) => e.stopPropagation()}
         >
           {/* Top Exit & Controls Bar */}
-          <header className="shrink-0 bg-zinc-950/95 border-b border-zinc-800 px-3 sm:px-5 py-3 flex items-center justify-between gap-2">
+          <header className="shrink-0 bg-zinc-950/95 border-b border-zinc-800 px-3 sm:px-5 pb-3 safe-top-header-compact flex items-center justify-between gap-2">
             <button
               type="button"
               onClick={exitVideoFullscreen}
@@ -809,7 +809,7 @@ export const ExerciseModal: React.FC<ExerciseModalProps> = ({
       {/* Fullscreen Image Zoom Lightbox */}
       {zoomedImage && (
         <div
-          className="fixed inset-0 z-[70] bg-black/95 flex flex-col items-center justify-center p-4 animate-fade-in"
+          className="fixed inset-0 z-[70] bg-black/95 flex flex-col items-center justify-center p-4 safe-top-modal animate-fade-in"
           onClick={(e) => {
             e.stopPropagation();
             closeZoomedImage();
