@@ -397,6 +397,18 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
     }
   };
 
+  const activeExerciseIds = useMemo(
+    () => new Set(selectedDay.exercises.map((ex) => ex.id)),
+    [selectedDay.exercises]
+  );
+
+  const archivedSnapshots = useMemo(() => {
+    if (!activeEntry?.exercises) return [] as ProgressiveExerciseSnapshot[];
+    return Object.values(activeEntry.exercises).filter(
+      (snap) => snap && !activeExerciseIds.has(snap.exerciseId)
+    );
+  }, [activeEntry, activeExerciseIds]);
+
   const savedExercisesCount = activeEntry
     ? selectedDay.exercises.filter((ex) => Boolean(activeEntry.exercises[ex.id])).length
     : 0;
@@ -929,7 +941,9 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
               </h2>
               <p className="text-xs sm:text-sm text-zinc-400">
                 {activeDate
-                  ? `${savedExercisesCount} su ${selectedDay.exercises.length} esercizi registrati il ${formatItalianShortDate(activeDate)}`
+                  ? archivedSnapshots.length > 0
+                    ? `${savedExercisesCount + archivedSnapshots.length} esercizi registrati il ${formatItalianShortDate(activeDate)} (include ${archivedSnapshots.length} ${archivedSnapshots.length === 1 ? 'precedente' : 'precedenti'})`
+                    : `${savedExercisesCount} su ${selectedDay.exercises.length} esercizi registrati il ${formatItalianShortDate(activeDate)}`
                   : 'Premi "Salva" su un esercizio dalla Home per iniziare a tracciare i tuoi progressi'}
               </p>
             </div>
@@ -1656,6 +1670,219 @@ export const ProgressiveOverloadView: React.FC<ProgressiveOverloadViewProps> = (
 
                         {/* Exercise note shown ONLY if non-empty */}
                         {hasExerciseNote && (
+                          <div className="px-2.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/55 flex items-start gap-1.5 text-[11px] text-amber-100">
+                            <StickyNote className="w-3.5 h-3.5 text-amber-300 shrink-0 mt-0.5" />
+                            <span className="leading-snug">{snapshot.exerciseNote}</span>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+
+            {/* Archived / Replaced Exercises preserved from older dates (e.g. Dips su Panca) */}
+            {archivedSnapshots.map((snapshot) => {
+              const prevSnap = previousEntry?.exercises[snapshot.exerciseId];
+              const delta = computeExerciseDelta(snapshot, prevSnap);
+              const hasExNote = Boolean(snapshot.exerciseNote && snapshot.exerciseNote.trim().length > 0);
+              const isConfirmingDel = confirmDeleteExerciseId === snapshot.exerciseId;
+
+              return (
+                <div
+                  key={`archived-${snapshot.exerciseId}`}
+                  className="relative rounded-2xl border-2 border-zinc-600/80 bg-[#111114] transition-all overflow-hidden shadow-xl shadow-black/50"
+                >
+                  <div className="px-3.5 py-2.5 sm:px-4 sm:py-3 flex flex-col sm:flex-row gap-2 items-start sm:items-center justify-between">
+                    <div className="flex items-start gap-2.5 flex-1 min-w-0">
+                      <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 font-bold text-xs bg-emerald-500 text-black shadow-md shadow-emerald-500/20">
+                        <Check className="w-4 h-4 stroke-[3]" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-1.5 flex-wrap mb-0.5">
+                          <span className="px-1.5 py-0.5 rounded bg-zinc-800 border border-zinc-600 text-[9px] font-bold uppercase tracking-wider text-amber-300">
+                            Esercizio precedente
+                          </span>
+                          {delta && (
+                            <span
+                              className={`px-2 py-0.5 rounded-md text-[10px] font-black inline-flex items-center gap-1 border ${
+                                delta.direction === 'up'
+                                  ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300'
+                                  : delta.direction === 'down'
+                                  ? 'bg-rose-500/15 border-rose-500/35 text-rose-300'
+                                  : 'bg-zinc-900 border-zinc-700 text-zinc-400'
+                              }`}
+                            >
+                              {delta.direction === 'up' ? (
+                                <TrendingUp className="w-3 h-3" />
+                              ) : delta.direction === 'down' ? (
+                                <TrendingDown className="w-3 h-3" />
+                              ) : null}
+                              <span>{delta.label}</span>
+                            </span>
+                          )}
+                        </div>
+                        <h3 className="text-[15px] sm:text-base font-bold text-white tracking-tight leading-snug">
+                          {snapshot.exerciseName}
+                        </h3>
+                        {snapshot.savedTimeLabel && (
+                          <span className="text-[10px] text-zinc-400 inline-flex items-center gap-1 mt-0.5">
+                            <Clock className="w-3 h-3 text-zinc-500" />
+                            <span>Salvato il {formatItalianShortDate(activeDate)} alle {snapshot.savedTimeLabel}</span>
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setConfirmDeleteExerciseId(isConfirmingDel ? null : snapshot.exerciseId)
+                        }
+                        className={`p-1.5 rounded-lg border transition cursor-pointer ${
+                          isConfirmingDel
+                            ? 'bg-rose-600 text-white border-rose-500'
+                            : 'bg-zinc-900 hover:bg-rose-950/40 border-zinc-700 hover:border-rose-500/40 text-zinc-300 hover:text-rose-400'
+                        }`}
+                        title="Elimina questo salvataggio"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  {isConfirmingDel && (
+                    <div className="mx-3.5 mb-2.5 p-2.5 rounded-xl bg-rose-950/30 border border-rose-500/40 flex items-center justify-between gap-2 text-xs">
+                      <span className="text-rose-200 font-semibold">
+                        Eliminare il salvataggio storico di <strong>{snapshot.exerciseName}</strong>?
+                      </span>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => setConfirmDeleteExerciseId(null)}
+                          className="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-200 font-semibold cursor-pointer"
+                        >
+                          Annulla
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteExerciseSnapshot(activeDate, snapshot.exerciseId)}
+                          className="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-black cursor-pointer"
+                        >
+                          Elimina
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="px-3 sm:px-4 pb-3.5 pt-2 border-t border-zinc-700/70">
+                    {snapshot.isTimeBased ? (
+                      <div className="space-y-1.5">
+                        <div className="rounded-xl bg-zinc-900/90 border-2 border-zinc-600/75 p-1.5 grid grid-cols-12 gap-1.5 items-stretch">
+                          <div className="col-span-7 rounded-lg bg-zinc-950 border border-zinc-500/75 px-2.5 py-1.5 flex items-center">
+                            <span className="text-xs font-bold text-zinc-100">Durata salvata</span>
+                          </div>
+                          <div className="col-span-5 rounded-lg bg-zinc-950 border border-zinc-500/75 px-2.5 py-1.5 flex items-center justify-center">
+                            <span className="font-mono text-xs sm:text-sm font-black text-white">
+                              {snapshot.sets[0]?.reps || '-'}
+                            </span>
+                          </div>
+                        </div>
+                        {hasExNote && (
+                          <div className="px-2.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/55 flex items-start gap-1.5 text-[11px] text-amber-100">
+                            <StickyNote className="w-3.5 h-3.5 text-amber-300 shrink-0 mt-0.5" />
+                            <span className="leading-snug">{snapshot.exerciseNote}</span>
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="space-y-1.5">
+                        <div className="grid grid-cols-12 gap-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-300 px-1.5">
+                          <span className="col-span-4 text-center">Serie</span>
+                          <span className="col-span-5 text-center">Carico (kg)</span>
+                          <span className="col-span-3 text-center">Reps</span>
+                        </div>
+                        {snapshot.sets.map((s, sIdx) => {
+                          const hasSetNote = Boolean(s.note && s.note.trim().length > 0);
+                          const { weightLabel, repsLabel, isBodyweight, isEmpty } = formatSetDisplay(
+                            s.weight,
+                            s.reps
+                          );
+                          return (
+                            <div
+                              key={sIdx}
+                              className={`rounded-xl border-2 p-1.5 ${
+                                s.completed
+                                  ? 'bg-emerald-950/30 border-emerald-500/65'
+                                  : 'bg-zinc-900/90 border-zinc-600/75'
+                              }`}
+                            >
+                              <div className="grid grid-cols-12 gap-1.5 items-stretch">
+                                <div
+                                  className={`col-span-4 rounded-lg border px-1.5 py-1.5 flex items-center justify-center gap-1.5 ${
+                                    s.completed
+                                      ? 'bg-emerald-950/55 border-emerald-400/65'
+                                      : 'bg-zinc-950 border-zinc-500/75'
+                                  }`}
+                                >
+                                  <span
+                                    className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                                      s.completed ? 'bg-emerald-400' : 'bg-zinc-400'
+                                    }`}
+                                  />
+                                  <span className="text-[11px] sm:text-xs font-bold text-white whitespace-nowrap">
+                                    Serie {sIdx + 1}
+                                  </span>
+                                </div>
+                                <div
+                                  className={`col-span-5 rounded-lg border px-1.5 py-1.5 flex items-center justify-center ${
+                                    s.completed
+                                      ? 'bg-emerald-950/55 border-emerald-400/65'
+                                      : 'bg-zinc-950 border-zinc-500/75'
+                                  }`}
+                                >
+                                  <span
+                                    className={`whitespace-nowrap ${
+                                      isEmpty
+                                        ? 'font-mono text-xs sm:text-sm font-bold text-zinc-400'
+                                        : isBodyweight
+                                        ? 'text-[11px] sm:text-xs font-black text-sky-300'
+                                        : 'font-mono text-xs sm:text-sm font-black text-white'
+                                    }`}
+                                  >
+                                    {weightLabel}
+                                  </span>
+                                </div>
+                                <div
+                                  className={`col-span-3 rounded-lg border px-1.5 py-1.5 flex items-center justify-center ${
+                                    s.completed
+                                      ? 'bg-emerald-950/55 border-emerald-400/65'
+                                      : 'bg-zinc-950 border-zinc-500/75'
+                                  }`}
+                                >
+                                  <span
+                                    className={`font-mono whitespace-nowrap ${
+                                      repsLabel === '-'
+                                        ? 'text-xs sm:text-sm font-bold text-zinc-400'
+                                        : 'text-xs sm:text-sm font-black text-white'
+                                    }`}
+                                  >
+                                    {repsLabel}
+                                  </span>
+                                </div>
+                              </div>
+                              {hasSetNote && (
+                                <div className="mt-1.5 px-2.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/55 flex items-start gap-1.5 text-[11px] text-amber-100">
+                                  <MessageSquare className="w-3 h-3 text-amber-300 shrink-0 mt-0.5" />
+                                  <span className="leading-snug">{s.note}</span>
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
+                        {hasExNote && (
                           <div className="px-2.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/55 flex items-start gap-1.5 text-[11px] text-amber-100">
                             <StickyNote className="w-3.5 h-3.5 text-amber-300 shrink-0 mt-0.5" />
                             <span className="leading-snug">{snapshot.exerciseNote}</span>

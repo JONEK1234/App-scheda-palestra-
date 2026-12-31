@@ -383,58 +383,72 @@ export const WORKOUT_DAYS: WorkoutDay[] = [
         illustrationKey: 'pushdown_bar'
       },
       {
-        id: 'g1_ex8',
-        name: 'Dips su Panca',
+        id: 'g1_ex8_pd1br',
+        name: 'Push Down a un braccio ai cavi',
         category: 'Tricipiti',
-        targetMuscles: ['Tricipite Brachiale (Principale)', 'Deltoide Anteriore (Supporto)', 'Gran Pettorale (Fasci inferiori)', 'Core'],
+        targetMuscles: ['Tricipite Brachiale (Target primario)', 'Core (Stabilità del tronco)', 'Deltoide / Scapole (Stabilizzazione)'],
         prescription: '3x12',
         setsCount: 3,
         defaultReps: 12,
-        defaultWeightKg: 'Corpo libero',
         defaultRestSeconds: 60,
-        gripType: 'Palmi sul bordo lungo della panca subito ai lati dei fianchi con dita rivolte in avanti; tutta la spinta parte dai palmi.',
-        setupDescription: 'Siediti sul bordo lungo della panca, mani ai lati dei fianchi con dita in avanti. Distendi le gambe sui talloni (o piega le ginocchia a 90° per alleggerire il carico). Stacca i glutei portando il bacino appena fuori dal bordo con braccia tese, petto aperto e spalle basse.',
+        gripType: 'Maniglia singola alla carrucola alta (oppure cavo senza attacco se usi la presa neutra/mano diretta).',
+        setupDescription: 'Mettiti di fronte alla carrucola alta con maniglia singola (o cavo senza attacco se usi la presa neutra/mano). Piedi alla larghezza delle spalle, ginocchia morbide, busto leggermente inclinato in avanti (10°–15°) e core compatto.',
         executionSteps: [
-          '1. Set-up vicino alla panca: Bacino appena oltre il bordo, braccia tese, petto aperto e spalle basse lontane dalle orecchie; talloni a terra (o ginocchia a 90° se vuoi renderlo più facile).',
-          '2. Discesa controllata fino a 90° (2–3 sec): Inspira e piega i gomiti puntandoli dritti indietro mentre la schiena sfiora la panca; fermati a 90° al gomito (bicipiti quasi paralleli al suolo, NON scendere oltre).',
-          '3. Spinta dai palmi: Espira e spingi forte con i palmi delle mani raddrizzando le braccia grazie ai tricipiti, lasciando i gomiti morbidi in cima senza bloccarli di scatto.'
+          'Set-up: Mettiti di fronte alla carrucola alta con maniglia singola (o cavo senza attacco se usi la presa neutra/mano). Piedi alla larghezza delle spalle, ginocchia morbide, busto leggermente inclinato in avanti (10°–15°) e core compatto.',
+          'Partenza: Porta il gomito bloccato al fianco con l\'avambraccio flesso a circa 90°.',
+          'Spinta: Estendi il braccio verso il basso fino quasi alla distensione completa, chiudendo con 1 secondo di squeeze sul tricipite.',
+          'Ritorno: Frena la risalita in 2–3 secondi fino a 90°, senza far salire il gomito verso l\'alto o in avanti.'
         ],
         keyTips: [
-          'Sfiora la panca con la schiena: più ti allontani in avanti dal bordo, più sposti pericolosamente il carico sulle spalle.',
-          'Gomiti puntati dritti indietro in un "corridoio stretto", mai aperti all\'esterno a "ali di pollo".',
-          'Progressione: ginocchia piegate a 90° (più facile) -> gambe tese sui talloni -> piedi rialzati su una seconda panca o disco sulle cosce (più difficile).'
+          'Tieni il gomito come perno: deve restare nello stesso punto nello spazio tra partenza e arrivo.',
+          'Usa un carico moderato (soprattutto se arriva dopo quello bilaterale): a un braccio l\'obiettivo è qualità, controllo e rifinitura, non forzare il PR.',
+          'Cura la simmetria: se un braccio cede prima, non compensare ruotando il busto o alzando la spalla; fermati lì e pareggia con l\'altro lato.',
+          'Mantieni le spalle basse: scapole stabili e collo libero, così il lavoro non scappa su trapezio o dorsali.'
         ],
         commonMistakes: [
-          'NON scendere oltre i 90° di gomito: iper-estende la spalla e rischia infiammazioni alla cuffia dei rotatori.',
-          'Allontanarsi col bacino dalla panca o incassare il collo tra le spalle.',
-          'Dondolare o aiutarsi dandosi slancio con gambe e bacino.'
+          'Non ruotare o inclinare il busto per dare slancio alla maniglia.',
+          'Non staccare il gomito dal fianco né aprirlo verso l\'esterno.',
+          'Non bloccare il gomito a scatto in fondo o far sbattere il pacco pesi in risalita.',
+          'Non esagerare col volume totale: se hai già fatto spinte/French Press e push down a due braccia, bastano poche serie mirate per non irritare gomiti e tendini.'
         ],
         detailedSections: [
           {
-            title: 'Accortezze Salva-Spalle & Progressioni',
+            title: '1. Come si fa a un braccio (Step-by-Step)',
             items: [
-              'Schiena a millimetri dal bordo: immagina di sfiorare la panca con la maglietta per tutta la serie.',
-              'Stop a 90° esatti: mai scendere fino a terra per non stressare la cuffia dei rotatori.',
-              'Scala difficoltà: ginocchia a 90° (facile) -> gambe tese sui talloni (medio) -> piedi su panca o disco sulle cosce (avanzato).'
+              'Set-up: Di fronte alla carrucola alta con maniglia singola (o cavo senza attacco per presa neutra/mano). Piedi alla larghezza delle spalle, ginocchia morbide, busto leggermente inclinato in avanti (10°–15°) e core compatto.',
+              'Partenza: Gomito bloccato al fianco con avambraccio flesso a circa 90°.',
+              'Spinta: Estendi il braccio verso il basso fino quasi alla distensione completa, chiudendo con 1 secondo di squeeze sul tricipite.',
+              'Ritorno: Frena la risalita in 2–3 secondi fino a 90°, senza far salire il gomito verso l\'alto o in avanti.'
             ]
           },
           {
-            title: 'Muscoli Allenati & Segnali di Esecuzione OK',
+            title: '2. Come viene meglio (Trucchi e raccomandazioni)',
             items: [
-              'Target principale: Tricipiti in massimo allungamento e spinta; supporto di deltoide anteriore, pettorale inferiore e core.',
-              'Fatto bene se: bruciano quasi solo i tricipiti, schiena aderente alla panca e zero dolore/pizzicore alle spalle.'
+              'Tieni il gomito come perno: deve restare nello stesso punto nello spazio tra partenza e arrivo.',
+              'Usa un carico moderato (soprattutto dopo quello bilaterale): qualità, controllo e rifinitura, non forzare il PR.',
+              'Cura la simmetria: se un braccio cede prima, non compensare ruotando il busto o alzando la spalla; fermati lì e pareggia con l\'altro lato.',
+              'Mantieni le spalle basse: scapole stabili e collo libero, così il lavoro non scappa su trapezio o dorsali.'
+            ]
+          },
+          {
+            title: '3. Cosa evitare',
+            items: [
+              'Non ruotare o inclinare il busto per dare slancio alla maniglia.',
+              'Non staccare il gomito dal fianco né aprirlo verso l\'esterno.',
+              'Non bloccare il gomito a scatto in fondo o far sbattere il pacco pesi in risalita.',
+              'Non esagerare col volume totale: dopo spinte/French Press e push down a due braccia, bastano poche serie mirate per non irritare gomiti e tendini.'
             ]
           }
         ],
         referenceImages: [
           {
-            url: '/assets/exercises/dips_panca.jpg',
-            label: 'Dips su Panca — Schiena Vicina al Bordo, Gomiti Indietro & Stop a 90°'
+            url: '/assets/exercises/pushdown_un_braccio.jpg',
+            label: 'Push Down a un braccio — Gomito al Fianco & Estensione Controllata'
           }
         ],
-        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/7WDWtGntRuk',
-        videoTitle: 'Dips su Panca — Tecnica Salva-Spalle',
-        illustrationKey: 'bench_dips'
+        videoTutorialUrl: 'https://www.youtube-nocookie.com/embed/fSauPZF25xQ',
+        videoTitle: 'Push Down a un braccio ai cavi — Tecnica & Controllo',
+        illustrationKey: 'pushdown_bar'
       },
       {
         id: 'g1_ex9',
